@@ -3,7 +3,7 @@ import { BthController, type BthMeta } from "@/components/bth/BthController";
 import { BthFooter } from "@/components/bth/BthFooter";
 import { BthHeader } from "@/components/bth/BthHeader";
 import { HomeMain } from "@/components/bth/HomeMain";
-import { PLAY_URL } from "@/components/bth/StoreButtons";
+import { APP_STORE_URL, PLAY_URL } from "@/components/bth/StoreButtons";
 import { SITE } from "@/lib/site";
 
 const META: BthMeta = {
@@ -35,7 +35,7 @@ const appJsonLd = {
   operatingSystem: "Android 10+, iOS 13+",
   applicationCategory: "HealthApplication",
   inLanguage: ["nb", "en"],
-  installUrl: PLAY_URL,
+  installUrl: [PLAY_URL, APP_STORE_URL],
   publisher: { "@type": "Organization", name: "Bo Konsept AS", url: SITE.url, email: SITE.email },
   creator: { "@type": "Organization", name: "BKR Tech Solutions", url: "https://bkrtechsolutions.com.pk" },
 };

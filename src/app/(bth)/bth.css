@@ -144,10 +144,6 @@ html[lang="en"] [data-l="no"] { display: none !important; }
 .store-txt { display: flex; flex-direction: column; line-height: 1.1; }
 .store-txt small { font-size: 11px; opacity: .78; letter-spacing: .02em; }
 .store-txt strong { font-size: 19px; font-weight: 600; letter-spacing: -.01em; }
-.store-btn.is-soon { background: #fff; color: var(--muted); border: 1px dashed var(--line-2); cursor: default; }
-.store-btn.is-soon:hover { transform: none; box-shadow: none; }
-.store-btn.is-soon svg { opacity: .55; }
-.store-txt small.soon { color: var(--amber-d); opacity: 1; font-weight: 600; }
 .store-row { display: flex; flex-wrap: wrap; gap: 14px; }
 
 /* ───────────────────────── Header ───────────────────────── */
@@ -805,9 +801,6 @@ html[lang="en"] [data-l="no"] { display: none !important; }
 .cta .lead { color: #C9ECEA; }
 .cta .store-row { margin-top: 30px; }
 .cta .store-btn { background: #fff; color: var(--ink); }
-.cta .store-btn.is-soon { background: rgba(255, 255, 255, .1); color: #E3F6F5; border-color: rgba(255, 255, 255, .4); }
-.cta .store-btn.is-soon svg { opacity: .8; }
-.cta .store-txt small.soon { color: #FCD34D; }
 .contact-list { display: grid; gap: 12px; position: relative; z-index: 1; }
 .contact-list a, .contact-list div {
   display: flex; align-items: center; gap: 14px;
@@ -950,7 +943,6 @@ h1, h2, h3 { font-weight: 600; }
   background: linear-gradient(180deg, #1C2C2E 0%, #0B1517 100%);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 16px 32px -18px rgba(11, 21, 23, .9);
 }
-.store-btn.is-soon { background: rgba(255, 255, 255, .7); box-shadow: none; }
 .res-link { background: linear-gradient(180deg, #0A9D9E 0%, var(--teal) 50%, #047A7B 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 10px 22px -12px rgba(5, 139, 140, .8); }
 
 /* Eyebrows become small badges */
@@ -1290,9 +1282,6 @@ html:not(.js) .panel + .panel { margin-top: 48px; }
 .doc-end .updated .ms { color: var(--teal-200); }
 .doc-end .store-row { margin-top: 26px; }
 .doc-end .store-btn { background: #fff; color: var(--ink); }
-.doc-end .store-btn.is-soon { background: rgba(255, 255, 255, .1); color: #E3F6F5; border-color: rgba(255, 255, 255, .4); }
-.doc-end .store-btn.is-soon svg { opacity: .8; }
-.doc-end .store-txt small.soon { color: #FCD34D; }
 .doc-end .btn-white { margin-top: 24px; }
 
 /* Privacy policy page */

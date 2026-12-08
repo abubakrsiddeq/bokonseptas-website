@@ -6,13 +6,13 @@ import { delay, Dots } from "../ui";
 
 export function Hero() {
   return (
-    <section className="relative isolate overflow-hidden bg-cream pt-32 pb-20 md:pt-40 lg:pb-28">
+    <section className="relative isolate overflow-hidden bg-cream pt-28 pb-12 md:pt-32 lg:pb-16">
       {/* background shapes */}
       <div aria-hidden="true" className="absolute -top-32 right-[-12%] -z-10 size-[640px] rounded-full bg-[radial-gradient(circle_at_center,rgb(78_180_178/0.22),transparent_65%)]" />
       <div aria-hidden="true" className="absolute bottom-[-30%] left-[-10%] -z-10 size-[520px] rounded-full bg-[radial-gradient(circle_at_center,rgb(255_182_163/0.25),transparent_65%)]" />
       <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-b from-transparent to-white" />
 
-      <div className="container-x grid items-center gap-14 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10">
+      <div className="container-x grid items-center gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10">
         <div className="relative">
           <Img
             src="/img/site/squiggle.png"
@@ -39,7 +39,7 @@ export function Hero() {
             med demens. Våre tjenester er basert på en dyp forståelse av de utfordringene og behovene både personer og
             deres pårørende står overfor.
           </p>
-          <div style={delay(4)} className="rise mt-9 flex flex-wrap items-center gap-3">
+          <div style={delay(4)} className="rise mt-8 flex flex-wrap items-center gap-3">
             <SmartLink href="/kontakt-oss/" className="btn btn-primary">
               Kontakt oss
               <ArrowRight size={18} />

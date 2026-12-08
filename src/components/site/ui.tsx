@@ -21,11 +21,11 @@ export function SectionHeader({
       data-reveal
       className={align === "center" ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}
     >
-      {eyebrow && <span className="eyebrow mb-4">{eyebrow}</span>}
+      {eyebrow && <span className="eyebrow mb-3">{eyebrow}</span>}
       <h2 id={id} className="section-title">
         {title}
       </h2>
-      {subtitle && <p className="mt-4 text-[17px] text-ink-soft">{subtitle}</p>}
+      {subtitle && <p className="mt-3 text-[17px] text-ink-soft">{subtitle}</p>}
     </div>
   );
 }

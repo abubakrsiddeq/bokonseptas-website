@@ -11,13 +11,13 @@ export function Footer() {
       <div aria-hidden="true" className="pointer-events-none absolute -top-40 -right-32 -z-10 size-[520px] rounded-full bg-brand/20 blur-3xl" />
       <div aria-hidden="true" className="pointer-events-none absolute -bottom-48 -left-40 -z-10 size-[460px] rounded-full bg-brand/10 blur-3xl" />
 
-      <div className="container-x pt-20 pb-10">
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.45fr_1fr_1.25fr_1fr_1.3fr] lg:gap-10">
-          <div className="max-w-sm">
+      <div className="container-x pt-14 pb-8 md:pt-16">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3 lg:grid-cols-[1.4fr_0.9fr_1.2fr_1fr_1.5fr] lg:gap-8">
+          <div className="col-span-2 max-w-sm lg:col-span-1">
             <SmartLink href="/" className="inline-block overflow-hidden rounded-2xl ring-1 ring-white/10" aria-label={SITE.shortName}>
-              <Img src="/img/site/logo-footer.png" alt="Bo Konsept AS" sizes="230px" className="h-auto w-[230px]" />
+              <Img src="/img/site/logo-footer.png" alt="Bo Konsept AS" sizes="230px" className="h-auto w-full max-w-[230px]" />
             </SmartLink>
-            <p className="mt-6 text-[15px] leading-relaxed text-sand/85">
+            <p className="mt-5 text-[15px] leading-relaxed text-sand/85">
               Bo konsept AS er et norskeid selskap etablert og drevet av helsepersonell med over 25 års erfaring innen
               omsorgstjenester.
             </p>
@@ -44,7 +44,11 @@ export function Footer() {
             ))}
           </FooterCol>
 
-          <FooterCol title="Juridisk">
+          <FooterCol
+            title="Juridisk"
+            className="col-span-2 md:col-span-1"
+            listClassName="grid grid-cols-2 gap-x-6 gap-y-2.5 md:block md:space-y-2.5"
+          >
             {FOOTER_LEGAL.map((l) => (
               <li key={l} className="text-[15px] text-sand/70">
                 {l}
@@ -52,12 +56,16 @@ export function Footer() {
             ))}
           </FooterCol>
 
-          <FooterCol title="Kontakt">
+          <FooterCol
+            title="Kontakt"
+            className="col-span-2 md:col-span-1 md:col-start-3 md:row-start-1 lg:col-start-auto lg:row-start-auto"
+          >
             <li>
               <span className="flex gap-3 text-[15px] text-sand/85">
                 <MapPin size={18} className="mt-1 shrink-0 text-brand-300" />
                 <span>
-                  {SITE.address.street}, <br />
+                  {/* keep the house number with the street name */}
+                  {SITE.address.street.replace(/ (\S+)$/, "\u00a0$1")}, <br />
                   {SITE.address.postalCode} {SITE.address.city}, {SITE.address.country}
                 </span>
               </span>
@@ -93,12 +101,22 @@ export function Footer() {
   );
 }
 
-function FooterCol({ title, children }: { title: string; children: React.ReactNode }) {
+function FooterCol({
+  title,
+  className,
+  listClassName = "space-y-2.5",
+  children,
+}: {
+  title: string;
+  className?: string;
+  listClassName?: string;
+  children: React.ReactNode;
+}) {
   return (
-    <div>
+    <div className={className}>
       <h3 className="text-[17px] font-semibold text-white">{title}</h3>
       <span aria-hidden="true" className="mt-3 block h-0.5 w-8 rounded-full bg-brand" />
-      <ul className="mt-5 space-y-3">{children}</ul>
+      <ul className={`mt-4 ${listClassName}`}>{children}</ul>
     </div>
   );
 }

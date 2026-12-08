@@ -29,14 +29,16 @@ export function ServiceCard({
   return (
     <div
       ref={ref}
-      className={`group relative flex h-full flex-col rounded-3xl bg-white/90 p-7 shadow-soft ring-1 backdrop-blur transition duration-500 ease-out-soft md:p-8 ${
+      className={`group relative flex flex-col rounded-3xl bg-white/90 p-6 shadow-soft ring-1 backdrop-blur transition duration-500 ease-out-soft md:p-7 ${
         open ? "shadow-lift ring-brand/30" : "ring-ink/[0.06] hover:-translate-y-1.5 hover:shadow-lift"
       }`}
     >
-      <span className="grid size-[72px] place-items-center rounded-[22px] bg-gradient-to-br from-brand to-[#6bd6d4] text-white shadow-glow transition-transform duration-500 ease-out-soft group-hover:scale-105 group-hover:-rotate-3">
-        {icon}
-      </span>
-      <h3 className="mt-6 text-[1.25rem] leading-snug font-semibold text-ink">{title}</h3>
+      <div className="flex items-center gap-4">
+        <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-brand to-[#6bd6d4] text-white shadow-glow transition-transform duration-500 ease-out-soft group-hover:scale-105 group-hover:-rotate-3">
+          {icon}
+        </span>
+        <h3 className="text-[1.15rem] leading-snug font-semibold text-wrap text-ink">{title}</h3>
+      </div>
 
       <div id={id} className="collapse-grid" data-open={open}>
         <div>
@@ -49,7 +51,7 @@ export function ServiceCard({
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen((o) => !o)}
-        className="mt-6 inline-flex items-center gap-2 self-start rounded-full bg-brand px-5 py-2.5 text-[14.5px] font-semibold text-white transition duration-300 hover:bg-ink aria-expanded:bg-ink"
+        className="mt-5 inline-flex items-center gap-2 self-start rounded-full bg-brand px-5 py-2.5 text-[14.5px] font-semibold text-white transition duration-300 hover:bg-ink aria-expanded:bg-ink"
       >
         Les mer
         <ChevronDown size={17} className={`transition-transform duration-500 ${open ? "rotate-180" : ""}`} />

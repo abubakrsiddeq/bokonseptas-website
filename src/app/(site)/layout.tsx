@@ -80,7 +80,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <body>
         <a
           href="#innhold"
-          className="fixed top-3 left-3 z-[60] -translate-y-24 rounded-xl bg-ink px-4 py-2.5 text-white transition-transform focus:translate-y-0"
+          className="sr-only rounded-xl bg-ink text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2.5"
         >
           Hopp til innhold
         </a>

@@ -1,4 +1,5 @@
 import { Img } from "@/components/Img";
+import { APP_STORE_URL, PLAY_URL } from "./StoreButtons";
 
 // Footer shared by the three Bo Trygt Hjemme pages.
 export function BthFooter({ base = "" }: { base?: string }) {
@@ -38,8 +39,14 @@ export function BthFooter({ base = "" }: { base?: string }) {
                 </a>
               </li>
               <li>
-                <a href="https://play.google.com/store/apps/details?id=com.bo_konsept_as.bo_trygt_hjemme" target="_blank" rel="noopener noreferrer">
+                <a href={PLAY_URL} target="_blank" rel="noopener noreferrer">
                   Google Play
+                  <span className="ms">arrow_outward</span>
+                </a>
+              </li>
+              <li>
+                <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer">
+                  App Store
                   <span className="ms">arrow_outward</span>
                 </a>
               </li>

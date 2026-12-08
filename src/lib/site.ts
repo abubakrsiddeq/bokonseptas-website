@@ -45,7 +45,16 @@ export const MAIN_NAV: NavItem[] = [
           { label: "Portal", href: "https://portal.bokonseptas.no", external: true },
         ],
       },
-      { label: "Fagjulekalender", href: "https://fagjulekalender.bokonseptas.no/", external: true },
+      {
+        label: "Fagjulekalender",
+        href: "https://fagjulekalender.bokonseptas.no/",
+        external: true,
+        children: [
+          { label: "Slik fungerer det", href: "https://fagjulekalender.bokonseptas.no/#how-h", external: true },
+          { label: "Logg inn", href: "https://fagjulekalender.bokonseptas.no/logg-inn", external: true },
+          { label: "Profil", href: "https://fagjulekalender.bokonseptas.no/profil", external: true },
+        ],
+      },
     ],
   },
 ];

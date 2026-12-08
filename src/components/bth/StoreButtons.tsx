@@ -1,4 +1,5 @@
 export const PLAY_URL = "https://play.google.com/store/apps/details?id=com.bo_konsept_as.bo_trygt_hjemme";
+export const APP_STORE_URL = "https://apps.apple.com/no/app/bo-trygt-hjemme/id6821284389";
 
 export function PlayButton() {
   return (
@@ -18,9 +19,9 @@ export function PlayButton() {
   );
 }
 
-export function AppStoreSoon() {
+export function AppStoreButton() {
   return (
-    <span className="store-btn is-soon" aria-disabled="true">
+    <a className="store-btn" href={APP_STORE_URL} target="_blank" rel="noopener noreferrer">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path
           fill="currentColor"
@@ -28,12 +29,10 @@ export function AppStoreSoon() {
         />
       </svg>
       <span className="store-txt">
-        <small className="soon">
-          <span data-l="no">Kommer snart</span>
-          <span data-l="en">Coming soon</span>
-        </small>
+        <small data-l="no">Last ned på</small>
+        <small data-l="en">Download on the</small>
         <strong>App Store</strong>
       </span>
-    </span>
+    </a>
   );
 }

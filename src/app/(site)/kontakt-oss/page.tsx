@@ -31,7 +31,7 @@ export default function ContactPage() {
       <PageHero title="Kontakt oss" />
 
       <section className="pb-24">
-        <div className="container-x -mt-4 grid items-start gap-8 lg:grid-cols-[1.25fr_0.75fr] lg:gap-10">
+        <div className="container-x relative z-10 -mt-4 grid items-start gap-8 lg:grid-cols-[1.25fr_0.75fr] lg:gap-10">
           <div data-reveal className="relative overflow-hidden rounded-[2rem] bg-brand-50 p-7 ring-1 ring-brand/15 md:p-11">
             <div aria-hidden="true" className="absolute -top-20 -right-20 size-56 rounded-full bg-white/60 blur-2xl" />
             <h2 className="relative text-[clamp(1.8rem,1.3rem+1.6vw,2.4rem)] font-semibold text-ink">Ta kontakt!</h2>

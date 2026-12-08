@@ -26,28 +26,30 @@ const ITEMS = [
 
 export function WhyUs() {
   return (
-    <section className="relative overflow-hidden bg-brand/[0.05] py-24 md:py-32">
+    <section className="relative overflow-hidden bg-brand/[0.05] py-14 md:py-20">
       <div aria-hidden="true" className="absolute -top-24 right-[-8%] size-[420px] rounded-full bg-brand/10 blur-3xl" />
       <div className="container-x relative">
         <SectionHeader
           title="Hvorfor velge oss?"
           subtitle="Ekspertpleie og innovative løsninger for demens og kognitive svekkelser."
         />
-        <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
           {ITEMS.map((item, i) => (
             <div
               key={item.title}
               data-reveal
               style={delay(i)}
-              className="group rounded-3xl bg-white p-7 text-center shadow-soft ring-1 ring-ink/[0.05] transition duration-500 ease-out-soft hover:-translate-y-2 hover:shadow-lift"
+              className="group flex items-start gap-4 rounded-3xl bg-white p-5 shadow-soft ring-1 ring-ink/[0.05] transition duration-500 ease-out-soft hover:-translate-y-2 hover:shadow-lift sm:block sm:p-6 sm:text-center"
             >
-              <span className="mx-auto grid size-24 place-items-center rounded-full bg-brand-50 ring-8 ring-brand-50/50 transition-transform duration-500 ease-out-soft group-hover:scale-110">
-                <Img src={item.icon} alt="" sizes="64px" className="size-16" />
+              <span className="grid size-16 shrink-0 place-items-center rounded-full bg-brand-50 ring-4 ring-brand-50/50 transition-transform duration-500 ease-out-soft group-hover:scale-110 sm:mx-auto sm:size-20 sm:ring-8">
+                <Img src={item.icon} alt="" sizes="56px" className="size-11 sm:size-14" />
               </span>
-              <h3 className="mt-6 text-[1.12rem] font-semibold text-ink transition-colors group-hover:text-brand-600">
-                {item.title}
-              </h3>
-              <p className="mt-3 text-[14.5px] leading-relaxed">{item.text}</p>
+              <div>
+                <h3 className="text-[1.08rem] font-semibold text-ink transition-colors group-hover:text-brand-600 sm:mt-5">
+                  {item.title}
+                </h3>
+                <p className="mt-1.5 text-[14.5px] leading-relaxed sm:mt-2.5">{item.text}</p>
+              </div>
             </div>
           ))}
         </div>

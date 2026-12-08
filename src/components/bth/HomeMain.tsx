@@ -1,7 +1,7 @@
 /* eslint-disable react/no-unescaped-entities -- text is kept exactly as on the original page */
 import type { CSSProperties } from "react";
 import { Img } from "@/components/Img";
-import { AppStoreSoon, PlayButton } from "./StoreButtons";
+import { APP_STORE_URL, AppStoreButton, PLAY_URL, PlayButton } from "./StoreButtons";
 
 // Content of https://bokonseptas.no/botrygthjemme/ – converted 1:1 from the original page.
 // Every text exists twice (data-l="no" / data-l="en"); CSS shows the active language.
@@ -39,7 +39,7 @@ export function HomeMain() {
             <div className="store-row reveal" style={{ "--d": "3" } as CSSProperties}>
               <PlayButton />
               {" "}
-              <AppStoreSoon />
+              <AppStoreButton />
             </div>
             <p className="hero-links reveal" style={{ "--d": "4" } as CSSProperties}>
               <a href="#funksjoner">
@@ -655,8 +655,8 @@ export function HomeMain() {
               <span className="icon-tile"><span className="ms">download</span></span>
               <h3 data-l="no">Last ned appen</h3>
               <h3 data-l="en">Download the app</h3>
-              <p data-l="no">Fra Google Play for Android. App Store for iPhone kommer snart.</p>
-              <p data-l="en">From Google Play for Android. The App Store for iPhone is coming soon.</p>
+              <p data-l="no">Fra Google Play for Android og App Store for iPhone.</p>
+              <p data-l="en">From Google Play for Android and the App Store for iPhone.</p>
             </li>
             <li className="step reveal" style={{ "--d": "1" } as CSSProperties}>
               <span className="step-n">02</span>
@@ -802,7 +802,7 @@ export function HomeMain() {
                   </li>
                 </ul>
                 <div className="foot">
-                  <a className="btn btn-primary btn-sm" href="https://play.google.com/store/apps/details?id=com.bo_konsept_as.bo_trygt_hjemme" target="_blank" rel="noopener noreferrer">
+                  <a className="btn btn-primary btn-sm" href={PLAY_URL} target="_blank" rel="noopener noreferrer">
                     <span className="ms">download</span>
                     <span data-l="no">Last ned på Google Play</span>
                     <span data-l="en">Get it on Google Play</span>
@@ -814,8 +814,8 @@ export function HomeMain() {
                   <span className="icon-tile sand"><span className="ms">phone_iphone</span></span>
                   <div>
                     <h3>iPhone (iOS)</h3>
-                    <small data-l="no">App Store – kommer snart</small>
-                    <small data-l="en">App Store – coming soon</small>
+                    <small data-l="no">Tilgjengelig på App Store</small>
+                    <small data-l="en">Available on the App Store</small>
                   </div>
                 </div>
                 <ul className="check-list">
@@ -836,11 +836,11 @@ export function HomeMain() {
                   </li>
                 </ul>
                 <div className="foot">
-                  <span className="tag rec">
-                    <span className="ms" style={{ fontSize: "16px" } as CSSProperties}>schedule</span>
-                    <span data-l="no">Kommer snart på App Store</span>
-                    <span data-l="en">Coming soon to the App Store</span>
-                  </span>
+                  <a className="btn btn-primary btn-sm" href={APP_STORE_URL} target="_blank" rel="noopener noreferrer">
+                    <span className="ms">download</span>
+                    <span data-l="no">Last ned på App Store</span>
+                    <span data-l="en">Download on the App Store</span>
+                  </a>
                 </div>
               </div>
             </div>
@@ -2117,12 +2117,12 @@ export function HomeMain() {
                 </summary>
                 <div className="acc-body">
                   <p data-l="no">
-                    Android 10 eller nyere via Google Play. iPhone med iOS 13 eller nyere – App Store-versjonen kommer snart. Se{" "}
+                    Android 10 eller nyere via Google Play. iPhone med iOS 13 eller nyere via App Store. Se{" "}
                     <a href="#veiledning">systemkravene</a>
                     {" "}for detaljer.
                   </p>
                   <p data-l="en">
-                    Android 10 or later via Google Play. iPhone with iOS 13 or later – the App Store version is coming soon. See the{" "}
+                    Android 10 or later via Google Play. iPhone with iOS 13 or later via the App Store. See the{" "}
                     <a href="#veiledning">system requirements</a>
                     {" "}for details.
                   </p>
@@ -2390,7 +2390,7 @@ export function HomeMain() {
               <div className="store-row">
                 <PlayButton />
                 {" "}
-                <AppStoreSoon />
+                <AppStoreButton />
               </div>
             </div>
             <div className="contact-list">

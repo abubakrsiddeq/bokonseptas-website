@@ -4,7 +4,7 @@ import { delay, SectionHeader } from "../ui";
 
 export function About() {
   return (
-    <section id="Omoss" className="relative py-24 md:py-32">
+    <section id="Omoss" className="relative py-14 md:py-20">
       <div className="container-x">
         <SectionHeader
           eyebrow="Om oss"
@@ -12,15 +12,15 @@ export function About() {
           subtitle="Norsk-eid omsorgsselskap med ekspertise på kognitiv svikt og demens."
         />
 
-        <div className="mt-16 grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
-          <div data-reveal className="card p-8 md:p-10">
+        <div className="mt-10 grid items-start gap-10 lg:grid-cols-2 lg:gap-12">
+          <div data-reveal className="card p-6 md:p-9">
             <p className="text-[16.5px] leading-[1.8]">
               <span className="font-semibold text-brand-600">Bo Konsept AS</span> er et norsk-eid selskap etablert og
               drevet av helsepersonell med mer enn <span className="font-semibold text-brand-600">25 års erfaring</span>{" "}
               innen omsorgstjenester. Vi har særlig kompetanse på kognitiv svikt og demensomsorg.
             </p>
 
-            <figure className="relative my-8 overflow-hidden rounded-3xl bg-gradient-to-br from-brand to-brand-600 p-7 text-white shadow-glow transition-transform duration-500 ease-out-soft hover:-translate-y-1 md:p-8">
+            <figure className="relative my-6 overflow-hidden rounded-3xl bg-gradient-to-br from-brand to-brand-600 p-6 text-white shadow-glow transition-transform duration-500 ease-out-soft hover:-translate-y-1 md:p-8">
               <Quote size={34} className="text-white/35" />
               <blockquote className="mt-3 text-[16.5px] leading-[1.7] font-medium">
                 Vi kan bidratil at mennesker med kognitiv svikt opplever trygghet, selvstendighet og økt livskvalitet,
@@ -37,7 +37,7 @@ export function About() {
             </p>
           </div>
 
-          <div data-reveal style={delay(2)} className="relative pb-24 lg:pb-0">
+          <div data-reveal style={delay(2)} className="relative mx-auto w-full max-w-[600px] lg:max-w-none">
             <div className="overflow-hidden rounded-[2rem] shadow-lift">
               <Img
                 src="/img/site/hvem-vi-er.png"
@@ -47,7 +47,7 @@ export function About() {
                 className="h-auto w-full transition-transform duration-700 ease-out-soft hover:scale-[1.03]"
               />
             </div>
-            <div className="absolute right-4 -bottom-2 left-4 rounded-3xl bg-white/95 p-6 shadow-lift ring-1 ring-ink/5 backdrop-blur-md transition-transform duration-500 hover:-translate-y-1 md:-right-6 md:left-auto md:w-[78%] lg:-bottom-16">
+            <div className="relative z-10 mx-3 -mt-14 rounded-3xl bg-white/95 p-5 md:p-6 shadow-lift ring-1 ring-ink/5 backdrop-blur-md transition-transform duration-500 hover:-translate-y-1 md:mr-[-1.5rem] md:ml-auto md:w-[78%] lg:-mt-20">
               <h3 className="flex items-center gap-2.5 text-lg font-semibold text-ink">
                 <span aria-hidden="true" className="h-6 w-1.5 rounded-full bg-gradient-to-b from-accent to-brand" />
                 Samfunnsfloke

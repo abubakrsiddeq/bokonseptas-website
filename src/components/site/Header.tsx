@@ -27,13 +27,16 @@ export function Header({ logo }: { logo: React.ReactNode }) {
   }, [mobileOpen]);
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ease-out-soft ${
-        scrolled || mobileOpen
-          ? "bg-white/85 shadow-[0_1px_0_rgb(33_70_83/0.06),0_10px_30px_-18px_rgb(33_70_83/0.35)] backdrop-blur-xl"
-          : "bg-transparent"
-      }`}
-    >
+    <header className="fixed inset-x-0 top-0 z-50">
+      {/* The frosted background is its own layer: backdrop-filter on <header> itself
+          would make the header the containing block of the fixed mobile menu,
+          squeezing the menu to 0px height. */}
+      <div
+        aria-hidden="true"
+        className={`absolute inset-0 -z-10 bg-white/85 shadow-[0_1px_0_rgb(33_70_83/0.06),0_10px_30px_-18px_rgb(33_70_83/0.35)] backdrop-blur-xl transition-opacity duration-500 ease-out-soft ${
+          scrolled || mobileOpen ? "opacity-100" : "opacity-0"
+        }`}
+      />
       <div
         className={`container-x flex items-center justify-between gap-6 transition-[height] duration-500 ${
           scrolled || mobileOpen ? "h-[72px]" : "h-[84px]"
@@ -115,8 +118,6 @@ function ProductsMenu({ item }: { item: NavItem }) {
     };
   }, [open]);
 
-  const [bth, ...rest] = item.children ?? [];
-
   return (
     <li
       ref={ref}
@@ -137,68 +138,87 @@ function ProductsMenu({ item }: { item: NavItem }) {
       </button>
 
       <div
-        className={`absolute top-full left-1/2 w-[min(520px,90vw)] -translate-x-1/2 pt-3 transition-all duration-300 ease-out-soft ${
+        className={`absolute top-full left-1/2 w-[min(560px,90vw)] -translate-x-1/2 pt-3 transition-all duration-300 ease-out-soft ${
           open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"
         }`}
       >
-        <div className="grid grid-cols-[1.25fr_1fr] gap-2 rounded-3xl bg-white p-2.5 shadow-lift ring-1 ring-ink/[0.07]">
-          {bth && (
-            <div className="rounded-2xl bg-gradient-to-br from-brand-50 to-white p-4 ring-1 ring-brand/15">
-              <SmartLink
-                href={bth.href}
-                className="group flex items-start gap-3 rounded-xl"
-                onClick={() => setOpen(false)}
-              >
-                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand text-white shadow-glow">
-                  <ShieldMini />
-                </span>
-                <span>
-                  <span className="flex items-center gap-1 font-semibold text-ink group-hover:text-brand-700">
-                    {bth.label}
-                    <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
-                  </span>
-                </span>
-              </SmartLink>
-              <ul className="mt-3 space-y-0.5 border-t border-brand/15 pt-3">
-                {bth.children?.map((c) => (
-                  <li key={c.label}>
-                    <SmartLink
-                      href={c.href}
-                      external={c.external}
-                      onClick={() => setOpen(false)}
-                      className="flex items-center justify-between rounded-lg px-2.5 py-2 text-[14.5px] text-ink/75 transition-colors hover:bg-white hover:text-ink"
-                    >
-                      {c.label}
-                      {c.external && <ArrowUpRight size={14} className="text-brand-700" />}
-                    </SmartLink>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-          <ul className="space-y-1 p-2">
-            {rest.map((c) => (
-              <li key={c.label}>
-                <SmartLink
-                  href={c.href}
-                  external={c.external}
-                  onClick={() => setOpen(false)}
-                  className="group flex items-start gap-3 rounded-2xl p-2.5 transition-colors hover:bg-cream"
-                >
-                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-sand text-ink">
-                    <CalendarMini />
-                  </span>
-                  <span className="flex items-center gap-1 pt-2 font-semibold text-ink">
-                    {c.label}
-                    {c.external && <ArrowUpRight size={14} className="text-brand-700" />}
-                  </span>
-                </SmartLink>
-              </li>
-            ))}
-          </ul>
+        <div className="grid grid-cols-2 gap-2 rounded-3xl bg-white p-2.5 shadow-lift ring-1 ring-ink/[0.07]">
+          {item.children?.map((product, i) => (
+            <ProductPanel
+              key={product.label}
+              product={product}
+              tone={i === 0 ? "brand" : "sand"}
+              onNavigate={() => setOpen(false)}
+            />
+          ))}
         </div>
       </div>
     </li>
+  );
+}
+
+const TONES = {
+  brand: {
+    panel: "from-brand-50 ring-brand/15",
+    tile: "bg-brand text-white shadow-glow",
+    divider: "border-brand/15",
+    icon: <ShieldMini />,
+  },
+  sand: {
+    panel: "from-sand/60 ring-sand-300/70",
+    tile: "bg-ink text-sand",
+    divider: "border-sand-300/80",
+    icon: <CalendarMini />,
+  },
+} as const;
+
+/** One product in the "Våre produkter" dropdown: its main link and its sub-pages */
+function ProductPanel({
+  product,
+  tone,
+  onNavigate,
+}: {
+  product: NavItem;
+  tone: keyof typeof TONES;
+  onNavigate: () => void;
+}) {
+  const t = TONES[tone];
+  return (
+    <div className={`flex flex-col rounded-2xl bg-gradient-to-br to-white p-4 ring-1 ${t.panel}`}>
+      <SmartLink
+        href={product.href}
+        external={product.external}
+        className="group flex items-center gap-3 rounded-xl"
+        onClick={onNavigate}
+      >
+        <span className={`grid size-10 shrink-0 place-items-center rounded-xl ${t.tile}`}>{t.icon}</span>
+        <span className="flex items-center gap-1 font-semibold text-ink group-hover:text-brand-700">
+          {product.label}
+          {product.external ? (
+            <ArrowUpRight size={15} className="text-brand-700" />
+          ) : (
+            <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
+          )}
+        </span>
+      </SmartLink>
+      {product.children && (
+        <ul className={`mt-3 space-y-0.5 border-t pt-3 ${t.divider}`}>
+          {product.children.map((c) => (
+            <li key={c.label}>
+              <SmartLink
+                href={c.href}
+                external={c.external}
+                onClick={onNavigate}
+                className="flex items-center justify-between rounded-lg px-2.5 py-2 text-[14.5px] text-ink/75 transition-colors hover:bg-white hover:text-ink"
+              >
+                {c.label}
+                {c.external && <ArrowUpRight size={14} className="text-brand-700" />}
+              </SmartLink>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
   );
 }
 
@@ -293,15 +313,19 @@ function MobileMenu({ open, onNavigate }: { open: boolean; onNavigate: () => voi
   );
 }
 
-const ShieldMini = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z" />
-    <path d="m9 12 2 2 4-4" />
-  </svg>
-);
-const CalendarMini = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
-    <path d="M3.5 10h17M8 3v4M16 3v4" />
-  </svg>
-);
+function ShieldMini() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z" />
+      <path d="m9 12 2 2 4-4" />
+    </svg>
+  );
+}
+function CalendarMini() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
+      <path d="M3.5 10h17M8 3v4M16 3v4" />
+    </svg>
+  );
+}

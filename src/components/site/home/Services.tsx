@@ -6,7 +6,7 @@ export function Services() {
   return (
     <section
       id="Våre-tjenester"
-      className="relative overflow-hidden bg-gradient-to-b from-white via-brand-50/70 to-white py-24 md:py-32"
+      className="relative overflow-hidden bg-gradient-to-b from-white via-brand-50/70 to-white py-14 md:py-20"
     >
       <div aria-hidden="true" className="absolute top-1/3 -left-40 size-[420px] rounded-full bg-brand/10 blur-3xl" />
       <div className="container-x relative">
@@ -16,9 +16,9 @@ export function Services() {
           subtitle="Spesialiserte tjenester for personer med kognitiv svikt."
         />
 
-        <div className="mt-16 grid items-start gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-          <div data-reveal className="h-full">
-            <ServiceCard icon={<Shield size={32} />} title="Bo Trygt Hjemme Applikasjon">
+        <div className="mt-10 grid items-start gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+          <div data-reveal>
+            <ServiceCard icon={<Shield size={26} />} title="Bo Trygt Hjemme Applikasjon">
               <FeatureList
                 items={[
                   "Spesialutviklet for personer med kognitiv svikt.",
@@ -29,8 +29,8 @@ export function Services() {
             </ServiceCard>
           </div>
 
-          <div data-reveal style={delay(1)} className="h-full">
-            <ServiceCard icon={<HomeIcon size={32} />} title="Boligtilpasning">
+          <div data-reveal style={delay(1)}>
+            <ServiceCard icon={<HomeIcon size={26} />} title="Boligtilpasning">
               <FeatureList
                 items={[
                   "Tilbud til personer med kognitive utfordringer uten fast bopel i Oslo.",
@@ -41,8 +41,8 @@ export function Services() {
             </ServiceCard>
           </div>
 
-          <div data-reveal style={delay(2)} className="h-full md:col-span-2 lg:col-span-1">
-            <ServiceCard icon={<Laptop size={32} />} title="Kompetanseportalen">
+          <div data-reveal style={delay(2)} className="md:col-span-2 lg:col-span-1">
+            <ServiceCard icon={<Laptop size={26} />} title="Kompetanseportalen">
               <div className="space-y-3">
                 <p className="font-semibold text-ink">Kompetansejulekalender for hjemmetjenesten</p>
                 <p>
