@@ -1,0 +1,395 @@
+<!doctype html>
+<!--
+  Password reset page for Bo Trygt Hjemme.
+  Hosted at https://bokonseptas.no/botrygythjemme-app/tilbakestill-passord/
+  (upload this file as tilbakestill-passord/index.html).
+
+  The reset email (supabase/templates/recovery.html) links here with
+  ?token_hash=…&type=recovery. On submit the page exchanges the token for a
+  short-lived session, sets the new password, and ends that session again.
+  No libraries: it talks to Supabase Auth's REST endpoints directly.
+-->
+<html lang="nb">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Tilbakestill passord – Bo Trygt Hjemme</title>
+    <style>
+      :root {
+        --bg: #f4fafa;
+        --card: #ffffff;
+        --border: #cde8e7;
+        --text: #1a2e2d;
+        --muted: #4a6665;
+        --field: #f8fcfc;
+        --primary: #1f7a75;
+        --primary-hover: #19635f;
+        --on-primary: #ffffff;
+        --focus: #3aafa9;
+        --error: #b3261e;
+        --error-bg: #fdecea;
+        --ok-bg: #e3f4f3;
+        --warn: #8a5300;
+        --warn-bg: #fff3e0;
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0e1918;
+          --card: #152322;
+          --border: #2a4241;
+          --text: #e6f2f1;
+          --muted: #a6c0bf;
+          --field: #0e1918;
+          --primary: #3aafa9;
+          --primary-hover: #52c3bd;
+          --on-primary: #04201e;
+          --focus: #7ececa;
+          --error: #ffb4ab;
+          --error-bg: #3b1a17;
+          --ok-bg: #173230;
+          --warn: #ffcc80;
+          --warn-bg: #352712;
+          color-scheme: dark;
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html, body { margin: 0; }
+      body {
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: grid;
+        place-items: center;
+        padding: 24px 16px;
+        background: var(--bg);
+        color: var(--text);
+        font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      .card {
+        width: 100%;
+        max-width: 420px;
+        padding: 32px 24px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px rgb(31 122 117 / 0.08);
+      }
+      @media (min-width: 480px) { .card { padding: 40px 36px; } }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 28px;
+        font-weight: 700;
+        font-size: 15px;
+        color: var(--primary);
+      }
+      .brand svg { flex: none; }
+
+      h1 {
+        margin: 0 0 8px;
+        font-size: 24px;
+        line-height: 1.25;
+        letter-spacing: -0.01em;
+      }
+      h1:focus { outline: none; }
+      p { margin: 0 0 12px; color: var(--muted); }
+
+      form { margin-top: 24px; }
+      .field { margin-bottom: 16px; }
+      label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600; }
+      input[type="password"], input[type="text"] {
+        width: 100%;
+        min-height: 48px;
+        padding: 12px 14px;
+        font: inherit;
+        color: var(--text);
+        background: var(--field);
+        border: 1.5px solid var(--border);
+        border-radius: 12px;
+      }
+      input:focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: 2px;
+        border-color: var(--focus);
+      }
+      input[aria-invalid="true"] { border-color: var(--error); }
+
+      .check {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0 0 20px;
+        font-weight: 500;
+        color: var(--muted);
+        cursor: pointer;
+      }
+      .check input { width: 18px; height: 18px; margin: 0; accent-color: var(--primary); }
+
+      .alert {
+        margin: 0 0 16px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        font-size: 14px;
+        color: var(--error);
+        background: var(--error-bg);
+      }
+
+      button {
+        width: 100%;
+        min-height: 50px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 12px 20px;
+        font: inherit;
+        font-weight: 700;
+        color: var(--on-primary);
+        background: var(--primary);
+        border: 0;
+        border-radius: 12px;
+        cursor: pointer;
+      }
+      button:hover:not(:disabled) { background: var(--primary-hover); }
+      button:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+      button:disabled { opacity: 0.7; cursor: progress; }
+
+      .spinner {
+        width: 18px;
+        height: 18px;
+        border: 2px solid currentColor;
+        border-right-color: transparent;
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+      }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2.4s; } }
+
+      .status-icon {
+        width: 56px;
+        height: 56px;
+        display: grid;
+        place-items: center;
+        margin-bottom: 20px;
+        border-radius: 50%;
+      }
+      .status-icon.ok { color: var(--primary); background: var(--ok-bg); }
+      .status-icon.warn { color: var(--warn); background: var(--warn-bg); }
+
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <div class="brand">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M4 14.5 16 4l12 10.5V27a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z" fill="currentColor" />
+          <path d="M16 23.5s-5-3-5-6.5a2.75 2.75 0 0 1 5-1.6 2.75 2.75 0 0 1 5 1.6c0 3.5-5 6.5-5 6.5z" fill="var(--card)" />
+        </svg>
+        Bo Trygt Hjemme
+      </div>
+
+      <section id="view-form" hidden>
+        <h1 tabindex="-1">Velg nytt passord</h1>
+        <p>Skriv inn det nye passordet to ganger. Det må ha minst 6 tegn.</p>
+
+        <form id="reset-form" novalidate>
+          <div class="field">
+            <label for="password">Nytt passord</label>
+            <input id="password" type="password" autocomplete="new-password" required />
+          </div>
+          <div class="field">
+            <label for="confirm">Gjenta nytt passord</label>
+            <input id="confirm" type="password" autocomplete="new-password" required />
+          </div>
+          <label class="check">
+            <input id="show-password" type="checkbox" />
+            Vis passord
+          </label>
+
+          <p id="form-error" class="alert" role="alert" hidden></p>
+
+          <button id="submit" type="submit">
+            <span class="spinner" hidden></span>
+            <span>Lagre nytt passord</span>
+          </button>
+        </form>
+      </section>
+
+      <section id="view-done" hidden>
+        <div class="status-icon ok" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+        </div>
+        <h1 tabindex="-1">Passordet er endret</h1>
+        <p>Du kan nå logge inn i Bo Trygt Hjemme-appen med det nye passordet.</p>
+        <p>Du kan lukke denne siden.</p>
+      </section>
+
+      <section id="view-invalid" hidden>
+        <div class="status-icon warn" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 7v6" /><path d="M12 17h.01" /></svg>
+        </div>
+        <h1 tabindex="-1">Lenken virker ikke</h1>
+        <p>Lenken er ugyldig, allerede brukt eller utløpt.</p>
+        <p>Åpne Bo Trygt Hjemme-appen, trykk «Glemt passord?» og be om en ny lenke.</p>
+      </section>
+
+      <noscript>
+        <p>Denne siden trenger JavaScript for å endre passordet. Slå på JavaScript og last inn siden på nytt.</p>
+      </noscript>
+    </main>
+
+    <script>
+      (() => {
+        // Public project URL and anon key, the same ones the app ships with.
+        const SUPABASE_URL = "https://rolwpfzfxjqiedbhqrkp.supabase.co";
+        const SUPABASE_ANON_KEY =
+          "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJvbHdwZnpmeGpxaWVkYmhxcmtwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzIzODQ1MjMsImV4cCI6MjA4Nzk2MDUyM30.kAS0ikL_E3DLebkJ9eX8lXCIQS5o5mbSX9lvZXP5o6Y";
+        // Same minimum as sign-up in the app.
+        const MIN_LENGTH = 6;
+
+        const $ = (id) => document.getElementById(id);
+        const form = $("reset-form");
+        const password = $("password");
+        const confirm = $("confirm");
+        const errorBox = $("form-error");
+        const submit = $("submit");
+
+        const params = new URLSearchParams(location.search);
+        const tokenHash = params.get("token_hash");
+        const linkType = params.get("type");
+        // Keep the one-time token out of the address bar and browser history.
+        if (location.search) history.replaceState(null, "", location.pathname);
+
+        // Set once the link is verified. Verifying uses the token up, so a
+        // retry after e.g. a too-weak password reuses this session instead.
+        let accessToken = null;
+
+        function show(viewId, moveFocus) {
+          for (const id of ["view-form", "view-done", "view-invalid"]) {
+            $(id).hidden = id !== viewId;
+          }
+          if (moveFocus) $(viewId).querySelector("h1").focus();
+        }
+
+        function fail(message, field) {
+          errorBox.textContent = message;
+          errorBox.hidden = false;
+          for (const input of [password, confirm]) {
+            input.setAttribute("aria-invalid", String(input === field));
+          }
+          if (field) field.focus();
+        }
+
+        function clearError() {
+          errorBox.hidden = true;
+          password.removeAttribute("aria-invalid");
+          confirm.removeAttribute("aria-invalid");
+        }
+
+        function setBusy(busy) {
+          submit.disabled = busy;
+          submit.querySelector(".spinner").hidden = !busy;
+          form.setAttribute("aria-busy", String(busy));
+        }
+
+        async function auth(path, { method = "POST", body, token } = {}) {
+          const headers = { apikey: SUPABASE_ANON_KEY, "Content-Type": "application/json" };
+          if (token) headers.Authorization = "Bearer " + token;
+          let res;
+          try {
+            res = await fetch(SUPABASE_URL + "/auth/v1/" + path, {
+              method,
+              headers,
+              body: body ? JSON.stringify(body) : undefined,
+            });
+          } catch {
+            throw { network: true };
+          }
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) throw { status: res.status, code: data.error_code || "" };
+          return data;
+        }
+
+        function messageFor(err) {
+          if (err.network) {
+            return "Fikk ikke kontakt med serveren. Sjekk internettforbindelsen og prøv igjen.";
+          }
+          if (err.status === 429) return "For mange forsøk. Vent litt og prøv igjen.";
+          if (err.code === "same_password") {
+            return "Det nye passordet må være forskjellig fra det gamle.";
+          }
+          if (err.code === "weak_password") {
+            return "Passordet er for svakt. Velg et lengre passord, gjerne med både bokstaver og tall.";
+          }
+          return "Noe gikk galt. Prøv igjen om litt.";
+        }
+
+        document.querySelector("#show-password").addEventListener("change", (e) => {
+          const type = e.target.checked ? "text" : "password";
+          password.type = type;
+          confirm.type = type;
+        });
+        password.addEventListener("input", clearError);
+        confirm.addEventListener("input", clearError);
+
+        form.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          clearError();
+          if (password.value.length < MIN_LENGTH) {
+            return fail("Passordet må ha minst " + MIN_LENGTH + " tegn.", password);
+          }
+          if (password.value !== confirm.value) {
+            return fail("Passordene er ikke like.", confirm);
+          }
+
+          setBusy(true);
+          try {
+            if (!accessToken) {
+              try {
+                const session = await auth("verify", {
+                  body: { type: "recovery", token_hash: tokenHash },
+                });
+                accessToken = session.access_token;
+              } catch (err) {
+                if (err.network || err.status === 429) throw err;
+                return show("view-invalid", true);
+              }
+            }
+
+            try {
+              await auth("user", {
+                method: "PUT",
+                body: { password: password.value },
+                token: accessToken,
+              });
+            } catch (err) {
+              // The short-lived session from the link has run out.
+              if (err.status === 401 || err.status === 403) return show("view-invalid", true);
+              throw err;
+            }
+
+            // Ends only the session this link opened; the person's phones
+            // stay signed in.
+            auth("logout?scope=local", { token: accessToken }).catch(() => {});
+            form.reset();
+            show("view-done", true);
+          } catch (err) {
+            fail(messageFor(err));
+          } finally {
+            setBusy(false);
+          }
+        });
+
+        show(tokenHash && linkType === "recovery" ? "view-form" : "view-invalid", false);
+      })();
+    </script>
+  </body>
+</html>

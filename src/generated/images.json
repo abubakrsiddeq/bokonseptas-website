@@ -1,0 +1,102 @@
+{
+  "/img/blog/alzheimers-blodprove.jpeg": {
+    "width": 960,
+    "height": 548,
+    "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADQAQCdASoQAAkAA4BaJbACdADJ8avVwAD+68HaR8HSy7zGRIl/zuZKlrSSXP57jMGloYygo8ekJRje2PMULtnE9/rj2CrieVAAAA=="
+  },
+  "/img/blog/bard-amundsen.jpeg": {
+    "width": 231,
+    "height": 231,
+    "blur": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAABQAgCdASoQABAAA4BaJQBOj+AC4Djk27FKtsAA/u1dHZeSEbn10kC/YQFc1mOGrJ164S8nh+yJyW1rY9gnMzBsBUyMI73u3QlAEV2lbPKM1F2sranx3LKAdqN68vNWcbtobXAA"
+  },
+  "/img/blog/en-ny-aera-alzheimers.png": {
+    "width": 1920,
+    "height": 1080,
+    "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADQAQCdASoQAAkAA4BaJZQCdAC8/koSAAD+j4bLAsvhRSlQe9W6fcNBdUExVAXY+Rqv4EKC4XB84aNApcitGK7OSoAAAA=="
+  },
+  "/img/blog/forebygging-i-demensomsorgen.png": {
+    "width": 1920,
+    "height": 1080,
+    "blur": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAAAwAgCdASoQAAkAA4BaJYwCdAEeoiMgGTQIAAD+tlO+dND2HBmiDQsCBsRZdIk7QF3gUhJJpsoI464w3AzVufwA"
+  },
+  "/img/blog/hva-er-delirium.png": {
+    "width": 1920,
+    "height": 1080,
+    "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAAAQAgCdASoQAAkAA4BaJYgCdAEURw3IfFRwAP7qxuxVWmjJmnqPKypq5RgHwPobHLv23BcQw136St/LYvoYlXmkn4wbWYu0boAAAA=="
+  },
+  "/img/blog/nar-ordene-ikke-strekker-til.png": {
+    "width": 1920,
+    "height": 1080,
+    "blur": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAACwAQCdASoQAAkAA4BaJQBOgBxm4eYYAPYAzmt0zibejAWAbfbj0M8GZghmYdqP4qTHTvv6BgSfV3k/V1vJWQAA"
+  },
+  "/img/blog/oskar-hansson.jpeg": {
+    "width": 760,
+    "height": 426,
+    "blur": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADwAQCdASoQAAkAA4BaJZQCdADdKe+OCfAA/vScjz/NVl6Og+Q+5GnjhLxhEz2GkQ8socA/Sf+QSvzqGLVvPMvAAAA="
+  },
+  "/img/bth/app-logo.png": {
+    "width": 256,
+    "height": 256,
+    "blur": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAABQAgCdASoQABAAA4BaJYgAD4kQg4DS5Oj50HAA/vgZ5HPLyF9klK6uF8Y+chlNS6d0bpxAOn2ndqXVLTOKQ3bS/4iTDEjFxQk+XhJ+mhgYBqoVP/Ebhv5C8Cra3JeAErq7k0ZUQWrW7PfzwAA="
+  },
+  "/img/bth/bkr-symbol-light.png": {
+    "width": 346,
+    "height": 120,
+    "blur": "data:image/webp;base64,UklGRuwAAABXRUJQVlA4WAoAAAAQAAAADwAABQAAQUxQSGEAAAAA8Pz/114sAAMAWsb6/P/THf+jYOf03C4MrPrK/KiV9pnX3qf7paru2+5IV/yzk/6LgKe48deItv9PAG6b9/+PCfCAZOX07S+t+CmjslP/oAPs/v/Ta+wpAtPbt7oAb/+SAFZQOCBkAAAA8AEAnQEqEAAGAAOAWiWwAnQBF1Yk5FOAAP7ZX8ReItR9SI1svfFQpF1umlytY+tAgIpNfmfL/yJ+/cD9tQThWZH3fheu3oezvR6zduhJ6ffyb/yro0OH30za9wkMGbv+AAAAAA=="
+  },
+  "/img/bth/bkr-symbol.png": {
+    "width": 346,
+    "height": 120,
+    "blur": "data:image/webp;base64,UklGRtQAAABXRUJQVlA4WAoAAAAQAAAADwAABQAAQUxQSGEAAAAA8Pz/114sAAMAWsb6/P/THf+iYef03C8Mq/rJ/KiW9pnX3qf7pqru2+1IV/yyk/6LgKe38deItf9PAG6b9v+PCfCAZOX07S+t+CijslP/oAPs/v/Ta+wpAtPbt7oAb/+RAFZQOCBMAAAAEAIAnQEqEAAGAAOAWiWwAnQ4kkEMILCPAAD+2V+OMcXqAh1p8W5gPfaBA/5IrVyjmZ3o9ecuzNn7+Tf+Vcao1sFw17MgQQEt4AAAAA=="
+  },
+  "/img/bth/bokonsept-logo.png": {
+    "width": 480,
+    "height": 166,
+    "blur": "data:image/webp;base64,UklGRuwAAABXRUJQVlA4WAoAAAAQAAAADwAABQAAQUxQSGEAAAAAAAYbDgAAAQIBAQICAgICARlhLmM6AAIAAQAAAAAAAABwjTCQlw+AOV1JREI/P1FIe7OevbYmm4COeot2gZGWUA+i3rM6CjIsJS4PAQEZDgAADDEeAAECAgICAQABAAEAAFZQOCBkAAAAEAIAnQEqEAAGAAOAWiWwAnQGKoVYmVEumAD+fqbhldqmZ/9jo8bWog2O5Dt6224g75WhzB0t3XPZEYwqUQ55HqgvdGzsT/09iSp5FUpScKFm53/srl1833mUAInNfHBTuDTAAA=="
+  },
+  "/img/site/bred-erfaring.png": {
+    "width": 500,
+    "height": 500,
+    "blur": "data:image/webp;base64,UklGRk4BAABXRUJQVlA4WAoAAAAQAAAADwAADwAAQUxQSLQAAAABgGzbtulonRujl5Rt27ZtxUarbNsfHf1CREwAgCgAjZBSyNnbtqGSCTXR4PBwKFqBJGA6rvM7HI7GQx2AotXr70RW9yN1CAjujW1YGlxbdyRg9E5OrY+csjroMwCKJW/A/t9E3DuNAqHQ1+9uaQh3BbMRQHDvOxaW9117CEm1X7sHB443IamixWWtrLZ46pFkzuG1vvb1kQMUIBRceG/uLx4dVzkIKKrONwezcwe3zsoSMgZWUDggdAAAABACAJ0BKhAAEAADgFolsAJ0OIA3hgiFgXQA/dFnIWqXeppJtncbi/ZjcOXup/J0WSGnj8jgCFUpEvV+kCBIrMHmPKpV6ZYu3HDWGcQBpiAoSO13Sq6MQ/5WWJ+aU/m/BzuL3a/Kv7zvFuQXaeXxG1l15EAA"
+  },
+  "/img/site/fremtidsrettede-losninger.png": {
+    "width": 500,
+    "height": 500,
+    "blur": "data:image/webp;base64,UklGRmoBAABXRUJQVlA4WAoAAAAQAAAADwAADwAAQUxQSL8AAAABgBjJtmlr1n628W3btm3bRh6/ftRPKUTEBJBXSEjkN8PvclcHUT5Rcf5xM3syjkBEjlZ3p4/cPe6dfgzjbKip/72vf3OsexNhHNQvDm80jPyvZzeFKD8Ymxi93ajdbjjawUHgtnz1bmb3LztfeXfpg9BzYuW3Y+nj5Pfy6DqIaDjsvz29jT10v/1UI4ydxr2DRs/N9d4OBsZ1e2Z4dXu4su08R6Sv9ncT6d296xQi10nb42sLTvJLRjCISflKBABWUDgghAAAADACAJ0BKhAAEAADgFolsAJ0MEiIhMp2ZpEAAM3cp7VApn6bFWaMk8e60eK59ojmbVP5Ymv9/xG7qdJPG7AEGQhTiqAx7/O+8Q+5R2TcVaevW96Wyxeqk5tBLwi+tXzb4KqWrQGiKb8i8qWDPj/xfZf93lfO6faNRXGfcpZ3llEfDolAAA=="
+  },
+  "/img/site/hero.png": {
+    "width": 651,
+    "height": 750,
+    "blur": "data:image/webp;base64,UklGRo4BAABXRUJQVlA4WAoAAAAQAAAADwAAEQAAQUxQSLcAAAABgGLb2rLl+Q1NDgNwdycxAagaHZLT3B0SSZNl10by5Nrd5X2f56LvGCJiAigg0UrJm89n6yMNOb5kyX57C3A/BgMQnEZQJa7cevAJ1lornIfYS2IzRPD3J/qsFHsJ/kdjktwPoGFQSP43EJN6KgDDZI42oA0Y+1HvEAPBfQU0jB5GoUwYuyvQJhpTS2YKWcP4/E8+MEsZLEoEIqwY6x5E1RABAMFruytZrJQ5d/3CL3dbzYFktRAAVlA4ILAAAACQBACdASoQABIAPu1iqU2ppaOiMAgBMB2JbACdDsACDU1p5Ze/yL/Me3fbjugA+FeYh86Ks2h1VDpMiAH7aOoYHhZLcgKQggl7bfbCNRnEPl7jmXKG8E/SuPd4uo8fW0HlxGrLW+2Ey2Z3AudpnNt/08HZZE1vn4Bf/CWNktR8xGGi/tZyftaFJPvz50/DalQHp6Hsq0whfAG2gCmGIB2jHjpgpzPJrqErX6wleQAAAA=="
+  },
+  "/img/site/hvem-vi-er.png": {
+    "width": 1000,
+    "height": 840,
+    "blur": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADwAQCdASoQAA0AA4BaJYwCdIIjF7C96QAA/vDMcd4d9a34LLyxLo4J68diGWLNqeWaM/pDg5u5Vr1kdmk5ZxClU3S0v7Jw0FQR7U9i/U1u4nz7qxnwOF/AAAA="
+  },
+  "/img/site/innovasjon-i-omsorg.png": {
+    "width": 500,
+    "height": 500,
+    "blur": "data:image/webp;base64,UklGRl4BAABXRUJQVlA4WAoAAAAQAAAADwAADwAAQUxQSMIAAAABgCDbtulonxc7adu2bdu2bWMA7p70T+YQEROAVQKJ2MKVlOlDMUTm1XvrSD6KYgi8dSbPMB2HsbhouWZ/lrzWKIHN8o5K3+2wQgeNhUDaQ2FxHa1v9rIO/2gqpPfiWvcddno3HLRmg8aDBUvDYTO8VBicEiL0OkBvRtowvW9hJMrGh8I1f/9V4YHxMoR/jHBf089H50iYcS/kdEHu3sJFC4amIvCMNbeezuQUdgy0tYx6AFdKQlw2GH9SigtAWCVAAFZQOCB2AAAA0AEAnQEqEAAQAAOAWiWwAnQGLIwP6DgA2+ws71gOyftRuoV+tYmD7o5CaYowB3j8z2UJTn9DPmmiYKPS0B6VhQaZHVaiQ+ZitT7vTCzbp70TrFLxR8WiPT/ysyfTKVi5/cgk66/5H5FAZFsDBY3fMW27ZwAAAA=="
+  },
+  "/img/site/kvalifisert-personell.png": {
+    "width": 500,
+    "height": 500,
+    "blur": "data:image/webp;base64,UklGRmABAABXRUJQVlA4WAoAAAAQAAAADwAADwAAQUxQSMgAAAABgGTbtmlnnftt24xt27Zt1JyUVM9IA1JmN92EiJgAAFGI4mcRpDyJEqXkG1Jjz2eddgRAqJi6zZVGpo4GG9ZrEJiwVHQ2NQ16Iw9thzaQPm//0PDwSHX9Z++8DuhztbW1tTcuPL3cmZEvzc0trRUXjwdXCEhfYHllem598PI1+YW+QDLYWe2PBgZQIMzNNxS3txb3TvR8UVzsTGw09592nk2gAQxbBX3rZY0Hxd2TKCCwXXfY4LDOzffPIQAWe767s7Mr6NDzr1ZQOCByAAAAsAEAnQEqEAAQAAOAWiWwAnQGKvkoAAD91Kw5rquH8n1macImiNMIiJZtXJFasb3UAAuMsVbCyGwEko9QYHEajcNBZzyJM7jMxPmhMvwcD+xbcpEP/w0JIjH2XH8Nh+dFArb38D3TIRMLSBwdcn0VokAA"
+  },
+  "/img/site/logo-footer.png": {
+    "width": 853,
+    "height": 305,
+    "blur": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAADQAQCdASoQAAYAA4BaJQBWACKe5/ijsAD+1hdIGmv4v5ZbbF95bVJsLBWv2Wa+QsQMx+AA"
+  },
+  "/img/site/logo.png": {
+    "width": 822,
+    "height": 285,
+    "blur": "data:image/webp;base64,UklGRuwAAABXRUJQVlA4WAoAAAAQAAAADwAABQAAQUxQSGEAAAAAAAcaEAAAAQICAgIDAgICARtdMmU7AAQAAQAAAAAAAABxjDKNlRZyRWRBQUtCREtMfbCjv7cknHybf3WAiJeLVxCk17A8BjIrKC4NAAAUDgAADjMgAAABAgEBAQEAAQEAAFZQOCBkAAAAEAIAnQEqEAAGAAOAWiWwAnQGK+xBnPC8AAD+pspl2lPBm+8qvUKF0Qy8Qcu0C2qxEYDlDoBR0ScxwQ8132Jf8Rt3kEF7ol34nyxs02P49leoAzOfg/FDNtj9kqNZE/YKg+AAAA=="
+  },
+  "/img/site/squiggle.png": {
+    "width": 337,
+    "height": 143,
+    "blur": "data:image/webp;base64,UklGRtgAAABXRUJQVlA4WAoAAAAQAAAADwAABgAAQUxQSFgAAAABcBvZttqc+74kQ8YQY8TMzJypAXdg9Z/YRUREIrrRt4jA+A+pbTAZhfWij3gnp3WcmLxKqTSOVPQBktclgPAG99F5e7iVMUnx9rMBfjLhEEDYi2MGSPwAVlA4IFoAAAAQAgCdASoQAAcAA4BaJbACdAYp5lHgmYtoAP7wNkIlfPo8t8LnKfj+dkOe0kmcUNSE7sfsQQhXt9qWwVgc2IjLgUkGHdZ/jp+SM0o0Tcivugfc84mZBZjAAAA="
+  }
+}

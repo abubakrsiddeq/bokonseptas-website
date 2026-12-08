@@ -1,0 +1,225 @@
+@import "tailwindcss";
+
+/* The Bo Trygt Hjemme pages have their own stylesheet and root layout. */
+@source not "../(bth)";
+@source not "../../components/bth";
+
+/* ───────── Brand tokens (from the WordPress/Elementor global kit) ───────── */
+@theme {
+  --color-brand: #4eb4b2; /* Primary */
+  --color-brand-600: #3a8d8b;
+  --color-brand-700: #2b6f6d;
+  --color-brand-300: #8fd3d1;
+  --color-brand-100: #d9f0ef;
+  --color-brand-50: #eef8f8;
+  --color-ink: #214653; /* Secondary / headings */
+  --color-ink-soft: #214653c2; /* Text */
+  --color-ink-900: #16323c;
+  --color-cream: #fcf8f7;
+  --color-sand: #f3ebda;
+  --color-sand-300: #e2d6c1;
+  --color-accent: #f37e21;
+  --color-coral: #ef7e66;
+  --color-peach: #ffb6a3;
+
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  --shadow-soft: 0 1px 2px rgb(33 70 83 / 0.05), 0 12px 32px -12px rgb(33 70 83 / 0.18);
+  --shadow-lift: 0 2px 6px rgb(33 70 83 / 0.06), 0 28px 60px -20px rgb(33 70 83 / 0.28);
+  --shadow-glow: 0 18px 40px -14px rgb(78 180 178 / 0.55);
+
+  --ease-out-soft: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --animate-float: float 7s ease-in-out infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+}
+
+/* ───────── Base ───────── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+    -webkit-text-size-adjust: 100%;
+    color-scheme: light;
+  }
+  body {
+    @apply bg-white font-sans text-[16.5px] leading-[1.7] text-ink-soft antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply text-ink;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    @apply bg-brand-100 text-ink;
+  }
+  :focus-visible {
+    @apply rounded-md outline-3 outline-offset-2 outline-brand;
+  }
+}
+
+/* ───────── Reveal-on-scroll (progressive: content is visible without JS) ───────── */
+@layer components {
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+      opacity 0.8s var(--ease-out-soft),
+      transform 0.8s var(--ease-out-soft);
+    transition-delay: calc(var(--d, 0) * 90ms);
+  }
+  .js [data-reveal].in {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Entrance for above-the-fold content: movement only, never hidden (keeps LCP fast) */
+  .rise {
+    animation: rise 0.9s var(--ease-out-soft) both;
+    animation-delay: calc(var(--d, 0) * 90ms);
+  }
+  @keyframes rise {
+    from {
+      transform: translateY(16px);
+    }
+    to {
+      transform: none;
+    }
+  }
+
+  .container-x {
+    @apply mx-auto w-full max-w-[1200px] px-5 md:px-8;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full bg-brand-50 px-3.5 py-1.5 text-[13px] font-semibold tracking-wide text-brand-700 ring-1 ring-brand/20;
+  }
+
+  .section-title {
+    @apply text-[clamp(1.9rem,1.2rem+2.4vw,2.75rem)] leading-[1.15] font-semibold tracking-tight text-ink;
+  }
+
+  .btn {
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-6 py-3.5 text-[15px] font-semibold transition duration-300 ease-out-soft;
+  }
+  .btn-primary {
+    @apply bg-brand text-white shadow-glow hover:-translate-y-0.5 hover:bg-brand-600;
+  }
+  .btn-dark {
+    @apply bg-ink text-white hover:-translate-y-0.5 hover:bg-ink-900;
+  }
+  .btn-light {
+    @apply bg-white text-ink shadow-soft ring-1 ring-ink/10 hover:-translate-y-0.5 hover:ring-brand/40;
+  }
+  /* soft light sweep on hover */
+  .btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 20%, rgb(255 255 255 / 0.35) 50%, transparent 80%);
+    transform: translateX(-120%);
+    transition: transform 0.7s var(--ease-out-soft);
+  }
+  .btn:hover::after {
+    transform: translateX(120%);
+  }
+
+  .card {
+    @apply rounded-3xl bg-white shadow-soft ring-1 ring-ink/[0.06];
+  }
+
+  .footer-link {
+    @apply bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat text-[15px] text-sand/85 transition-all duration-300 hover:bg-[length:100%_1px] hover:text-white;
+  }
+
+  /* Smooth height animation for expandable content */
+  .collapse-grid {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.5s var(--ease-out-soft);
+  }
+  .collapse-grid[data-open="true"] {
+    grid-template-rows: 1fr;
+  }
+  .collapse-grid > * {
+    overflow: hidden;
+    min-height: 0;
+  }
+}
+
+/* ───────── Article typography (blog posts) ───────── */
+@layer components {
+  .prose-bk {
+    @apply text-[17.5px] leading-[1.8] text-ink/85;
+  }
+  .prose-bk > * + * {
+    margin-top: 1.15em;
+  }
+  .prose-bk h2 {
+    @apply mt-12 text-[1.65rem] leading-tight font-semibold text-ink;
+  }
+  .prose-bk h3 {
+    @apply mt-10 text-[1.3rem] leading-snug font-semibold text-ink;
+  }
+  .prose-bk h2 + *,
+  .prose-bk h3 + * {
+    margin-top: 0.6em;
+  }
+  .prose-bk strong {
+    @apply font-semibold text-ink;
+  }
+  .prose-bk a {
+    @apply font-medium text-brand-700 underline decoration-brand/40 decoration-2 underline-offset-[3px] transition-colors hover:text-ink hover:decoration-brand;
+    overflow-wrap: anywhere;
+  }
+  .prose-bk ul {
+    @apply space-y-2 pl-1;
+  }
+  .prose-bk ul > li {
+    @apply relative pl-7;
+  }
+  .prose-bk ul > li::before {
+    content: "";
+    @apply absolute top-[0.72em] left-1.5 size-2 rounded-full bg-brand;
+  }
+  .prose-bk img {
+    @apply my-8 h-auto w-full rounded-2xl shadow-soft;
+  }
+  .prose-bk img.inline-img {
+    @apply my-2 rounded-full shadow-none;
+  }
+  .prose-bk p:has(> img) {
+    @apply my-0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,0 +1,66 @@
+# BO KONSEPT AS – static site (Next.js export) on Hostinger (LiteSpeed / Apache).
+# This file is copied to out/.htaccess by `npm run build`; upload it together with the rest of out/.
+
+Options -Indexes
+DirectoryIndex index.html index.php
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # www.bokonseptas.no → bokonseptas.no
+  RewriteCond %{HTTP_HOST} ^www\.bokonseptas\.no$ [NC]
+  RewriteRule ^(.*)$ https://bokonseptas.no/$1 [R=301,L]
+
+  # HTTP → HTTPS: turn on "Force HTTPS" in hPanel (Websites → Security → SSL), or uncomment these lines.
+  # RewriteCond %{HTTPS} !=on
+  # RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  # RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+  # ── Old WordPress addresses → new pages ──
+  RewriteRule ^botrygthjemme-2/?$ /botrygthjemme/ [R=301,L]
+  RewriteRule ^(category|tag|author)/ /siste-nytt/ [R=301,L]
+  RewriteRule ^page/[0-9]+/?$ /siste-nytt/ [R=301,L]
+  RewriteRule ^(.+/)?feed/?$ /rss.xml [R=301,L]
+  RewriteRule ^comments/feed/?$ /rss.xml [R=301,L]
+  RewriteRule ^(sitemap_index|[a-z_-]+-sitemap[0-9]*)\.xml$ /sitemap.xml [R=301,L]
+  RewriteRule ^wp-sitemap(-[a-z0-9-]+)?\.xml$ /sitemap.xml [R=301,L]
+</IfModule>
+
+# ── Compression (LiteSpeed also compresses on its own) ──
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/json application/xml application/rss+xml image/svg+xml
+</IfModule>
+
+# ── Caching ──
+<IfModule mod_mime.c>
+  AddType font/woff2 .woff2
+  AddType image/webp .webp
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Pages: always check for a newer version (cheap thanks to ETag), so updates show up at once
+  <FilesMatch "\.(html|txt|xml)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  # Images, icons and fonts: 30 days
+  <FilesMatch "\.(webp|png|jpe?g|gif|svg|ico|woff2?)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  # JS and CSS (only in /_next/static/, with content hashes in their names): cache for a year
+  <FilesMatch "\.(js|css)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # Basic security headers
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+
+# Never serve hidden files (.git, .env …) or source maps
+<FilesMatch "^\.|\.map$">
+  Require all denied
+</FilesMatch>

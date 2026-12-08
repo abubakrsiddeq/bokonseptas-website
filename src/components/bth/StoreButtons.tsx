@@ -1,0 +1,39 @@
+export const PLAY_URL = "https://play.google.com/store/apps/details?id=com.bo_konsept_as.bo_trygt_hjemme";
+
+export function PlayButton() {
+  return (
+    <a className="store-btn" href={PLAY_URL} target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="#00D7FE" d="M3.6 2.2c-.3.3-.5.8-.5 1.4v16.8c0 .6.2 1.1.5 1.4l.1.1 9.4-9.4v-.2L3.7 2.1z" />
+        <path fill="#FFCE00" d="M16.2 15.6l-3.1-3.1v-.2l3.1-3.1.1.1 3.7 2.1c1.1.6 1.1 1.6 0 2.2l-3.7 2.1z" />
+        <path fill="#FF3A44" d="M16.3 15.5l-3.2-3.1-9.5 9.4c.4.4.9.4 1.6.1l11.1-6.4" />
+        <path fill="#00F076" d="M16.3 9.3L5.2 2.9c-.7-.4-1.2-.3-1.6.1l9.5 9.4 3.2-3.1z" />
+      </svg>
+      <span className="store-txt">
+        <small data-l="no">Last ned på</small>
+        <small data-l="en">Get it on</small>
+        <strong>Google Play</strong>
+      </span>
+    </a>
+  );
+}
+
+export function AppStoreSoon() {
+  return (
+    <span className="store-btn is-soon" aria-disabled="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          fill="currentColor"
+          d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"
+        />
+      </svg>
+      <span className="store-txt">
+        <small className="soon">
+          <span data-l="no">Kommer snart</span>
+          <span data-l="en">Coming soon</span>
+        </small>
+        <strong>App Store</strong>
+      </span>
+    </span>
+  );
+}
