@@ -46,6 +46,6 @@ export function resolveRelated(slugs: string[], from: string): RelatedCard[] {
     if (page) return { href: `/${slug}/`, title: page.title, text: page.description, label: page.eyebrow, icon: page.icon };
     const post = getPost(slug);
     if (post) return { href: `/${slug}/`, title: post.title, text: post.excerpt, label: "Fagartikkel", icon: "book" };
-    throw new Error(`content/pages/${from}.md: related "${slug}" is not a page, a post or a known address.`);
+    throw new Error(`/${from}/: related "${slug}" is not a page, a post or a known address.`);
   });
 }

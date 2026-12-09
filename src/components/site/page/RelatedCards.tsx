@@ -5,17 +5,26 @@ import type { RelatedCard } from "@/lib/related";
 import { PageIcon } from "../PageIcon";
 
 // "Les også": links to related pages at the end of an information page.
-export function RelatedCards({ cards }: { cards: RelatedCard[] }) {
+export function RelatedCards({
+  cards,
+  eyebrow = "Les også",
+  title = "Mer fra Bo Konsept",
+}: {
+  cards: RelatedCard[];
+  eyebrow?: string;
+  title?: string;
+}) {
+  const cols = cards.length === 4 ? "sm:grid-cols-2 xl:grid-cols-4" : "sm:grid-cols-2 lg:grid-cols-3";
   return (
     <section aria-labelledby="related-title" className="bg-cream py-16 md:py-20">
       <div className="container-x">
         <div data-reveal className="max-w-2xl">
-          <span className="eyebrow mb-3 bg-white">Les også</span>
+          <span className="eyebrow mb-3 bg-white">{eyebrow}</span>
           <h2 id="related-title" className="section-title">
-            Mer fra Bo Konsept
+            {title}
           </h2>
         </div>
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className={`mt-10 grid gap-6 ${cols}`}>
           {cards.map((c, i) => (
             <SmartLink
               key={c.href}

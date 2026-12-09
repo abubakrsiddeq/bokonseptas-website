@@ -60,7 +60,7 @@ export function ContactForm() {
   }
 
   const field =
-    "peer w-full rounded-2xl border-0 bg-white px-4 py-3.5 text-[15.5px] text-ink shadow-[inset_0_0_0_1.5px_rgb(33_70_83/0.12)] transition placeholder:text-ink/40 focus:shadow-[inset_0_0_0_2px_var(--color-brand),0_0_0_4px_rgb(78_180_178/0.15)] focus:outline-none aria-invalid:shadow-[inset_0_0_0_2px_#d9534f]";
+    "peer w-full rounded-2xl border-0 bg-[#f8fbfb] px-4 py-3.5 text-[15.5px] text-ink shadow-[inset_0_0_0_1.5px_rgb(33_70_83/0.12)] transition placeholder:text-ink/40 focus:shadow-[inset_0_0_0_2px_var(--color-brand),0_0_0_4px_rgb(78_180_178/0.15)] focus:bg-white focus:outline-none aria-invalid:shadow-[inset_0_0_0_2px_#d9534f]";
 
   return (
     <form ref={formRef} onSubmit={onSubmit} noValidate className="grid gap-5 sm:grid-cols-2">
