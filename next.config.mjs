@@ -1,6 +1,9 @@
-import type { NextConfig } from "next";
+// Plain JavaScript on purpose: Hostinger's build server has an old glibc, so
+// Next.js falls back to WebAssembly SWC there, and that path fails to load a
+// next.config.ts. A .mjs file is imported by Node.js directly.
 
-const nextConfig: NextConfig = {
+/** @type {import('next').NextConfig} */
+const nextConfig = {
   // Static HTML export: `npm run build` writes the whole site to ./out,
   // which is uploaded to Hostinger's public_html. No Node.js server needed.
   output: "export",
@@ -20,14 +23,8 @@ const nextConfig: NextConfig = {
     // 404 page is defined once in app/global-not-found.tsx.
     globalNotFound: true,
   },
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
-  },
+  // Tailwind CSS runs through postcss.config.mjs, which both webpack
+  // (production build) and Turbopack (next dev) read.
 };
 
 export default nextConfig;
