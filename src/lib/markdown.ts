@@ -38,8 +38,50 @@ function enhanceHtml(html: string) {
   return html;
 }
 
+export type TocItem = { id: string; text: string };
+
+const slugify = (text: string) =>
+  text
+    .toLowerCase()
+    .replace(/æ/g, "ae")
+    .replace(/ø/g, "o")
+    .replace(/å/g, "a")
+    .normalize("NFKD")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+
+const decode = (html: string) =>
+  html
+    .replace(/<[^>]+>/g, "")
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .trim();
+
+/** Gives every <h2> an id (for links and the "on this page" menu) and lists them. */
+function addHeadingIds(html: string) {
+  const toc: TocItem[] = [];
+  const used = new Set<string>();
+  const out = html.replace(/<h2>([\s\S]*?)<\/h2>/g, (_, inner: string) => {
+    const text = decode(inner).replace(/:$/, "");
+    let id = slugify(text) || "seksjon";
+    for (let n = 2; used.has(id); n++) id = `${slugify(text)}-${n}`;
+    used.add(id);
+    toc.push({ id, text });
+    return `<h2 id="${id}">${inner}</h2>`;
+  });
+  return { html: out, toc };
+}
+
 export function renderMarkdown(markdown: string) {
   return enhanceHtml(marked.parse(markdown, { async: false }));
+}
+
+/** Markdown → HTML with heading ids, plus the list of headings. */
+export function renderArticle(markdown: string) {
+  return addHeadingIds(renderMarkdown(markdown));
 }
 
 /** One line of Markdown (links, bold) without a surrounding <p>, e.g. an FAQ answer. */

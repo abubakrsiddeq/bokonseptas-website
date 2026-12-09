@@ -6,6 +6,13 @@ intro: "Hvilke informasjonskapsler nettstedet bruker, og hvordan du styrer dem."
 updated: "2026-12-09"
 kind: "legal"
 cta: "none"
+summary:
+  - "Bo Konsept AS setter ingen egne informasjonskapsler."
+  - "Chat, video og kart fra andre kan sette informasjonskapsler."
+  - "Du kan slette eller blokkere dem i nettleseren."
+related:
+  - "personvern"
+  - "kontakt-oss"
 ---
 
 ## Hva er informasjonskapsler?
@@ -31,5 +38,3 @@ Les mer i [Tawk.tos personvernerklæring](https://www.tawk.to/privacy-policy/) o
 ## Slik sletter eller blokkerer du informasjonskapsler
 
 Du kan når som helst slette informasjonskapsler og lokal lagring, eller blokkere dem, i innstillingene i nettleseren din. Blokkerer du dem, kan det hende at chatten, videoen eller kartet ikke fungerer.
-
-Les også [personvernerklæringen](/personvern/) vår.

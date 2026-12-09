@@ -16,6 +16,32 @@ faq:
     a: "Vi tilrettelegger bolig både når noen flytter fra en større bolig og ved helt ny etablering."
   - q: "Kan boligtilpasning kombineres med velferdsteknologi?"
     a: "Ja. Appen [Bo Trygt Hjemme](/botrygthjemme/) gir nødvarsel, sanntidsposisjon og trygg innsjekk, og kan gi både beboeren og pårørende ekstra trygghet."
+icon: "home"
+summary:
+  - "For personer med kognitive utfordringer **uten fast bopel i Oslo**."
+  - "Ved flytting fra en større bolig eller ved helt ny etablering."
+  - "Brukerne tildeles tilbudet administrativt."
+  - "Kan kombineres med appen Bo Trygt Hjemme."
+highlights:
+  - icon: "grid"
+    title: "Oversikt"
+    text: "Få og faste plasser for de viktigste tingene, og en enkel planløsning."
+  - icon: "bulb"
+    title: "Orientering"
+    text: "God belysning, også om natten, og tydelig merking av rom og skap."
+  - icon: "alert"
+    title: "Fallforebygging"
+    text: "Fjerne løse tepper, ledninger og andre snublefeller."
+  - icon: "flame"
+    title: "Brannsikkerhet"
+    text: "Røykvarsler og komfyrvakt."
+  - icon: "shield"
+    title: "Trygghet ute og inne"
+    text: "Velferdsteknologi som gjør det enkelt å be om hjelp og gir pårørende ro."
+related:
+  - "botrygthjemme"
+  - "lokaliseringsteknologi-demens"
+  - "for-kommuner"
 ---
 
 ## Hva tilbudet er
@@ -32,14 +58,8 @@ For en person med kognitiv svikt kan hverdagen bli uoversiktlig. En bolig som er
 
 Behovene er forskjellige, men disse tiltakene er ofte nyttige når noen lever med kognitiv svikt:
 
-- **Oversikt:** få og faste plasser for de viktigste tingene, og en enkel planløsning.
-- **Orientering:** god belysning, også om natten, og tydelig merking av rom og skap.
-- **Fallforebygging:** fjerne løse tepper, ledninger og andre snublefeller.
-- **Brannsikkerhet:** røykvarsler og komfyrvakt.
-- **Trygghet ute og inne:** velferdsteknologi som gjør det enkelt å be om hjelp og gir pårørende ro.
+[[highlights]]
 
 ## Trygghet med Bo Trygt Hjemme
 
 Boligtilpasning kan kombineres med appen [Bo Trygt Hjemme](/botrygthjemme/). Med ett trykk på «Jeg trenger hjelp!» får alle i familiegruppen et varsel i fullskjerm, med posisjon. «Jeg er hjemme» sender en rolig beskjed om at alt er i orden.
-
-Les også [Lokaliseringsteknologi og GPS ved demens](/lokaliseringsteknologi-demens/) og [Velferdsteknologi for kommuner](/for-kommuner/).

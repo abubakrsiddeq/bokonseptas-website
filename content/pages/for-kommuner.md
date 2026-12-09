@@ -18,6 +18,35 @@ faq:
     a: "Har personen beslutningskompetanse, kan hen selv samtykke. Mangler personen beslutningskompetanse og motsetter seg ikke tiltaket, kan helse- og omsorgstjenesten fatte vedtak etter pasient- og brukerrettighetsloven § 4-6 a. Motsetter personen seg, gjelder reglene i kapittel 4A. Les mer i guiden vår om [lokaliseringsteknologi ved demens](/lokaliseringsteknologi-demens/)."
   - q: "Hvilke telefoner støttes?"
     a: "Android 10 eller nyere via Google Play, og iPhone med iOS 13 eller nyere via App Store."
+icon: "building"
+summary:
+  - "**Bo Trygt Hjemme:** trygghetsapp med nødvarsel, sanntidsposisjon og trygg innsjekk."
+  - "**Boligtilpasning** for personer med kognitive utfordringer uten fast bopel i Oslo."
+  - "**Kompetanse** for ansatte i hjemmetjenesten gjennom Kompetanseportalen."
+  - "I tråd med kvalitetsreformen «Bo trygt hjemme»."
+highlights:
+  - icon: "bell"
+    title: "Nødvarsel"
+    text: "«Jeg trenger hjelp!» ringer i fullskjerm hos alle i gruppen, også når telefonen er låst eller på lydløs. Varselet har posisjonen vedlagt."
+  - icon: "pin"
+    title: "Sanntidsposisjon"
+    text: "Se hvor brukeren er, og hvor langt unna."
+  - icon: "home"
+    title: "Trygg innsjekk"
+    text: "«Jeg er hjemme» sender en rolig beskjed til familien. Trygghet – uten alarm."
+  - icon: "video"
+    title: "Tale- og videosamtaler"
+    text: "Ring hverandre i gruppen, med tale eller video."
+  - icon: "battery"
+    title: "Batteri og enhetsstatus"
+    text: "Se raskt om telefonen er på nett."
+  - icon: "list"
+    title: "Varsellogg"
+    text: "Alle varsler lagres med avsender, tidspunkt og posisjon."
+related:
+  - "lokaliseringsteknologi-demens"
+  - "botrygthjemme/hvordan-bruke-appen"
+  - "kompetanseportalen"
 ---
 
 ## Bo trygt hjemme-reformen
@@ -30,17 +59,11 @@ Bo Konsept AS er etablert og drevet av helsepersonell med over 25 års erfaring 
 
 ### Bo Trygt Hjemme – trygghetsapp med lokalisering
 
-[Bo Trygt Hjemme](/botrygthjemme/) er spesialutviklet for personer med kognitiv svikt. Appen gir presis lokalisering, geofencing og varsling, til nytte for både bruker, pårørende og helsepersonell:
+[Bo Trygt Hjemme](/botrygthjemme/) er spesialutviklet for personer med kognitiv svikt. Appen gir presis lokalisering, geofencing og varsling, til nytte for både bruker, pårørende og helsepersonell.
 
-- **Nødvarsel:** «Jeg trenger hjelp!» ringer i fullskjerm hos alle i gruppen, også når telefonen er låst eller på lydløs. Varselet har posisjonen vedlagt.
-- **Sanntidsposisjon:** Se hvor brukeren er, og hvor langt unna.
-- **Trygg innsjekk:** «Jeg er hjemme» sender en rolig beskjed til familien. Trygghet – uten alarm.
-- **Tale- og videosamtaler** i gruppen.
-- **Batteri og enhetsstatus:** Se raskt om telefonen er på nett.
-- **Varsellogg:** Alle varsler lagres med avsender, tidspunkt og posisjon.
-- **Norsk og engelsk**, og ingen reklame-SDK-er.
+[[highlights]]
 
-Brukeren har en enkel skjerm med tre store knapper. Pårørende og andre i gruppen får varslene, ser posisjon og status og kan ringe direkte.
+Appen finnes på norsk og engelsk, og har ingen reklame-SDK-er. Brukeren har en enkel skjerm med tre store knapper. Pårørende og andre i gruppen får varslene, ser posisjon og status og kan ringe direkte.
 
 ### Portal for administratorer
 

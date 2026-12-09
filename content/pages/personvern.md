@@ -6,6 +6,15 @@ intro: "Slik behandler vi personopplysninger når du besøker bokonseptas.no."
 updated: "2026-12-09"
 kind: "legal"
 cta: "none"
+summary:
+  - "Vi bruker ikke analyseverktøy eller annonsesporing."
+  - "Kontaktskjemaet behandler navn, e-post, telefonnummer og meldingen din."
+  - "Chatten kommer fra Tawk.to. Video og kart kommer fra Google."
+  - "Du har rett til innsyn, retting og sletting."
+related:
+  - "informasjonskapsler"
+  - "botrygthjemme-personvernerklaering"
+  - "kontakt-oss"
 ---
 
 ## Behandlingsansvarlig

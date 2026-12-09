@@ -196,11 +196,39 @@
     content: "";
     @apply absolute top-[0.72em] left-1.5 size-2 rounded-full bg-brand;
   }
+  /* Numbered lists as steps: number in a circle, joined by a line */
   .prose-bk ol {
-    @apply list-decimal space-y-2 pl-6 marker:font-semibold marker:text-brand-700;
+    counter-reset: step;
+    @apply space-y-4;
   }
   .prose-bk ol > li {
-    @apply pl-1.5;
+    counter-increment: step;
+    @apply relative min-h-9 pl-13;
+  }
+  .prose-bk ol > li::before {
+    content: counter(step);
+    @apply absolute top-0 left-0 grid size-9 place-items-center rounded-full bg-brand-50 text-[15px] font-semibold text-brand-700 ring-1 ring-brand/25;
+  }
+  .prose-bk ol > li:not(:last-child)::after {
+    content: "";
+    @apply absolute top-10.5 -bottom-3 left-[17px] w-0.5 rounded-full bg-brand/15;
+  }
+  .prose-bk blockquote {
+    @apply rounded-2xl border-l-4 border-brand bg-brand-50/70 px-6 py-5 text-ink;
+  }
+  .prose-bk h2 {
+    scroll-margin-top: 7rem;
+  }
+  /* Information pages: a short accent line above each section heading */
+  .prose-page h2::before {
+    content: "";
+    @apply mb-4 block h-1 w-10 rounded-full bg-gradient-to-r from-brand to-accent;
+  }
+  .prose-page h2 {
+    @apply mt-14;
+  }
+  .prose-bk > :first-child {
+    margin-top: 0;
   }
   .prose-bk table {
     @apply block w-full overflow-x-auto text-[16px];

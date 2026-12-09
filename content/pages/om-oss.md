@@ -8,6 +8,23 @@ kind: "about"
 image: "/img/site/hvem-vi-er.png"
 imageAlt: "Bo Konsept AS – helsepersonell med erfaring innen demensomsorg"
 cta: "contact"
+highlights:
+  - icon: "/img/site/bred-erfaring.png"
+    title: "Bred erfaring"
+    text: "Teamet vårt har dyp klinisk og praktisk erfaring med demens og kognitive utfordringer."
+  - icon: "/img/site/kvalifisert-personell.png"
+    title: "Kvalifisert personell"
+    text: "Sertifiserte norske helsearbeidere sikrer trygg, pålitelig og faglig god omsorg."
+  - icon: "/img/site/innovasjon-i-omsorg.png"
+    title: "Innovasjon i omsorg"
+    text: "Vi kombinerer medfølelse med velferdsteknologi for bedre livskvalitet."
+  - icon: "/img/site/fremtidsrettede-losninger.png"
+    title: "Fremtidsrettede løsninger"
+    text: "Vi forbereder oss på morgendagens omsorgsbehov."
+related:
+  - "for-kommuner"
+  - "botrygthjemme"
+  - "kompetanseportalen"
 ---
 
 ## Hvem vi er
@@ -35,10 +52,7 @@ Kognitiv svikt og demens er en av vår tids store samfunnsfloker: en kompleks ut
 
 ## Hvorfor velge oss?
 
-- **Bred erfaring:** Teamet vårt har dyp klinisk og praktisk erfaring med demens og kognitive utfordringer.
-- **Kvalifisert personell:** Sertifiserte norske helsearbeidere sikrer trygg, pålitelig og faglig god omsorg.
-- **Innovasjon i omsorg:** Vi kombinerer medfølelse med velferdsteknologi for bedre livskvalitet.
-- **Fremtidsrettede løsninger:** Vi forbereder oss på morgendagens omsorgsbehov.
+[[highlights]]
 
 ## Fakta om selskapet
 

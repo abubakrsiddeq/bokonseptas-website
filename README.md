@@ -69,8 +69,20 @@ kind: "service"        # page | about | service | article | legal (decides the s
 service:               # only for kind: service
   type: "What the service is"
   area: "Oslo"
-image: "/img/site/picture.png"                   # optional, from assets/img
+eyebrow: "Tjeneste"     # optional label above the heading, default from kind
+icon: "home"           # optional icon next to the label, default from kind (names below)
+image: "/img/site/picture.png"                   # optional, from assets/img, shown beside the heading
 imageAlt: "What the picture shows"
+summary:               # optional "Kort fortalt" card: beside the heading, or above the text when there is an image
+  - "Main point. **Bold** and [links](/kontakt-oss/) work."
+highlights:            # optional icon cards
+  - icon: "bell"       # an icon name, or a picture such as "/img/site/bred-erfaring.png"
+    title: "Card heading"
+    text: "One or two sentences."
+highlightsTitle: "Heading above the cards"       # optional
+related:               # optional "Les også" cards near the end: page or post file names
+  - "for-kommuner"
+  - "botrygthjemme"    # also: botrygthjemme/hvordan-bruke-appen, botrygthjemme-personvernerklaering, kontakt-oss
 cta: "contact"         # box at the end: contact | bth | none
 faq:                   # optional questions and answers at the end (also sent to Google)
   - q: "Question?"
@@ -78,7 +90,17 @@ faq:                   # optional questions and answers at the end (also sent to
 ---
 
 Text in Markdown, with `##` headings…
+
+[[highlights]]
+
+More text…
 ```
+
+- **Highlights:** a line with only `[[highlights]]` puts the cards at that place in the text, two per row. Without it, the cards run across the page under the heading.
+- **Table of contents:** a page with three or more `##` headings gets a "På denne siden" list beside the text (a fold-out list on phones). Blog posts get one too.
+- **Numbered lists** (`1.`) show as steps, and a `>` quote shows as a highlighted note.
+- **Icon names:** alert, award, battery, bell, book, building, bulb, calendar, check, clock, compass, eye, flame, grid, heart, home, laptop, list, lock, mail, message, phone, pin, scale, shield, smartphone, spark, target, users, utensils, video. An unknown name shows a spark.
+- **Related:** a file name that does not exist stops the build with a message.
 
 A page and a blog post may not have the same file name; the build stops with a message if they do.
 

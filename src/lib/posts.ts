@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
-import { plainText, renderMarkdown } from "@/lib/markdown";
+import { plainText, renderArticle, type TocItem } from "@/lib/markdown";
 
 // Blog posts live in content/posts/<slug>.md — the file name is the URL:
 // content/posts/hva-er-delirium.md  →  https://bokonseptas.no/hva-er-delirium/
@@ -23,7 +23,7 @@ export type PostMeta = {
   wordCount: number;
 };
 
-export type Post = PostMeta & { html: string };
+export type Post = PostMeta & { html: string; toc: TocItem[] };
 
 type Frontmatter = {
   title: string;
@@ -56,6 +56,7 @@ function readPost(file: string): Post | null {
   const fm = data as Frontmatter;
   if (fm.draft) return null;
   const words = plainText(content).split(" ").length;
+  const { html, toc } = renderArticle(content);
   return {
     slug,
     title: fm.title,
@@ -70,7 +71,8 @@ function readPost(file: string): Post | null {
     seoDescription: fm.seoDescription,
     readingMinutes: Math.max(1, Math.round(words / 200)),
     wordCount: words,
-    html: renderMarkdown(content),
+    html,
+    toc,
   };
 }
 
@@ -90,6 +92,7 @@ export function getAllPosts(): PostMeta[] {
   return loadAll().map((p) => {
     const meta: Partial<Post> = { ...p };
     delete meta.html;
+    delete meta.toc;
     return meta as PostMeta;
   });
 }

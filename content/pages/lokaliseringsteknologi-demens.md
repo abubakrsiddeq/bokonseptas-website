@@ -15,14 +15,33 @@ faq:
     a: "En trygghetsalarm brukes vanligvis til å tilkalle hjelp, ofte hjemme. Lokaliseringsteknologi viser også hvor personen er, slik at hen kan finnes raskt, for eksempel ute. Mange løsninger kombinerer begge deler."
   - q: "Hvem ser posisjonen i Bo Trygt Hjemme?"
     a: "Bare medlemmene i brukerens gruppe. Posisjonen til en demensbruker vises etter at administratorens søknad i portalen er godkjent."
+icon: "pin"
+summary:
+  - "Lokaliseringsteknologi viser hvor en person er, ofte via GPS i en mobiltelefon, klokke eller egen enhet, og kombineres gjerne med nødvarsel."
+  - "For mange personer med demens kan teknologien gjøre det tryggere å fortsette å gå ut på egen hånd, og gi pårørende mer ro."
+  - "Personen selv skal involveres. Mangler hen beslutningskompetanse, har helse- og omsorgstjenesten egne regler for vedtak."
+  - "Velg en løsning som er enkel for brukeren, varsler pålitelig og tar personvern på alvor."
+highlights:
+  - icon: "bell"
+    title: "Nødvarsel"
+    text: "Brukeren kan be om hjelp med ett trykk, og varselet sendes med posisjon."
+  - icon: "pin"
+    title: "Sanntidsposisjon"
+    text: "Pårørende eller ansatte ser hvor personen er nå."
+  - icon: "target"
+    title: "Trygg sone (geofencing)"
+    text: "Det kommer et varsel hvis personen forlater et avtalt område."
+  - icon: "check"
+    title: "Innsjekk"
+    text: "Brukeren kan sende en enkel beskjed om at alt er i orden."
+  - icon: "phone"
+    title: "Samtaler og status"
+    text: "Mulighet til å ringe, og å se batterinivå og om enheten er på nett."
+related:
+  - "botrygthjemme"
+  - "for-kommuner"
+  - "forebygging-i-demensomsorgen-fra-visjoner-til-virkelighet"
 ---
-
-## Kort fortalt
-
-- Lokaliseringsteknologi viser hvor en person er, ofte via GPS i en mobiltelefon, klokke eller egen enhet, og kombineres gjerne med nødvarsel.
-- For mange personer med demens kan teknologien gjøre det tryggere å fortsette å gå ut på egen hånd, og gi pårørende mer ro.
-- Personen selv skal involveres. Mangler hen beslutningskompetanse, har helse- og omsorgstjenesten egne regler for vedtak.
-- Velg en løsning som er enkel for brukeren, varsler pålitelig og tar personvern på alvor.
 
 ## Hva er lokaliseringsteknologi?
 
@@ -30,11 +49,7 @@ Lokaliseringsteknologi er en type velferdsteknologi som viser hvor en person bef
 
 Løsningene har ofte flere funksjoner enn posisjon alene:
 
-- **Nødvarsel:** brukeren kan be om hjelp med ett trykk, og varselet sendes med posisjon.
-- **Sanntidsposisjon:** pårørende eller ansatte ser hvor personen er nå.
-- **Trygg sone (geofencing):** det kommer et varsel hvis personen forlater et avtalt område.
-- **Innsjekk:** brukeren kan sende en enkel beskjed om at alt er i orden.
-- **Samtaler og status:** mulighet til å ringe, og å se batterinivå og om enheten er på nett.
+[[highlights]]
 
 ## Hvem kan ha nytte av det?
 

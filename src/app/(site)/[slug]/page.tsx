@@ -3,16 +3,23 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Img } from "@/components/Img";
 import { JsonLd } from "@/components/JsonLd";
-import { ArrowLeft, Calendar, Clock, UserIcon } from "@/components/icons";
+import { ArrowLeft, Calendar, Clock, Mail, Phone, UserIcon } from "@/components/icons";
 import { CtaBox } from "@/components/site/CtaBox";
 import { Faq } from "@/components/site/Faq";
 import { PageHero } from "@/components/site/PageHero";
+import { Highlights } from "@/components/site/page/Highlights";
+import { InfoHero, SummaryCard } from "@/components/site/page/InfoHero";
+import { RelatedCards } from "@/components/site/page/RelatedCards";
+import { MobileToc, TocNav } from "@/components/site/page/Toc";
 import { PostCard } from "@/components/site/PostCard";
+import type { TocItem } from "@/lib/markdown";
 import { ogSrc } from "@/lib/images";
 import { pageTitle, siteOg } from "@/lib/meta";
 import { getAllPages, getPage, type Page } from "@/lib/pages";
 import { formatDate, getAllPosts, getPost, type Post } from "@/lib/posts";
+import { resolveRelated } from "@/lib/related";
 import { abs, breadcrumbJsonLd, faqJsonLd, graph, ORG_ID, WEBSITE_ID } from "@/lib/seo";
+import { SITE } from "@/lib/site";
 
 // Blog posts (content/posts) and information pages (content/pages) share the
 // /<slug>/ address space, like on WordPress. Every one is pre-rendered at
@@ -118,37 +125,77 @@ function pageJsonLd(page: Page) {
   return graph(...nodes);
 }
 
+/** Two columns on wide screens: "På denne siden" on the left, the text on the right. */
+function WithToc({ toc, aside, children }: { toc: TocItem[]; aside?: React.ReactNode; children: React.ReactNode }) {
+  if (toc.length < 3) return <div className="mx-auto max-w-[760px]">{children}</div>;
+  return (
+    <div className="grid gap-10 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-14 xl:grid-cols-[250px_minmax(0,760px)] xl:justify-center xl:gap-16">
+      <aside className="hidden lg:block">
+        <div className="sticky top-28 space-y-8">
+          <TocNav items={toc} />
+          {aside}
+        </div>
+      </aside>
+      <div className="min-w-0">
+        <MobileToc items={toc} />
+        {children}
+      </div>
+    </div>
+  );
+}
+
+function HelpCard() {
+  return (
+    <div className="rounded-3xl bg-ink p-6 text-white shadow-lift">
+      <p className="font-semibold">Spørsmål?</p>
+      <p className="mt-1.5 text-[14px] leading-relaxed text-white/70">Vi hjelper deg gjerne.</p>
+      <div className="mt-4 space-y-2.5 text-[14px]">
+        <a href={SITE.phoneHref} className="flex items-center gap-2.5 text-white/90 transition-colors hover:text-white">
+          <Phone size={16} className="text-brand-300" />
+          {SITE.phone}
+        </a>
+        <a href={`mailto:${SITE.email}`} className="flex items-center gap-2.5 break-all text-white/90 transition-colors hover:text-white">
+          <Mail size={16} className="shrink-0 text-brand-300" />
+          {SITE.email}
+        </a>
+      </div>
+    </div>
+  );
+}
+
 function InfoPage({ page }: { page: Page }) {
+  const [before, after] = page.html;
+  const inlineHighlights = after !== "" || before.length === 0;
+  const related = resolveRelated(page.related, page.slug);
+  const prose = "prose-bk prose-page";
+
   return (
     <>
       <JsonLd data={pageJsonLd(page)} />
-      <PageHero title={page.title} intro={page.intro} />
+      <InfoHero page={page} />
 
-      <article className={page.cta === "none" ? "pb-24" : "pb-4"}>
+      {page.highlights.length > 0 && !inlineHighlights && (
+        <Highlights items={page.highlights} title={page.highlightsTitle} variant="strip" />
+      )}
+
+      <article className="pt-16 pb-20 md:pt-20">
         <div className="container-x">
-          {page.image && (
-            <div className="rise mt-2 overflow-hidden rounded-[2rem] bg-brand-50 shadow-lift">
-              <Img
-                src={page.image}
-                alt={page.imageAlt}
-                loading="eager"
-                fetchPriority="high"
-                blur
-                sizes="(min-width: 1200px) 1136px, 100vw"
-                className="h-auto max-h-[520px] w-full object-cover object-[center_30%]"
-              />
-            </div>
-          )}
-          <div className="mx-auto mt-12 max-w-[760px]">
-            <div className="prose-bk" dangerouslySetInnerHTML={{ __html: page.html }} />
+          <WithToc toc={page.toc} aside={page.kind === "legal" ? undefined : <HelpCard />}>
+            {page.image && page.summary.length > 0 && <SummaryCard page={page} inline />}
+            <div className={prose} dangerouslySetInnerHTML={{ __html: before }} />
+            {inlineHighlights && page.highlights.length > 0 && (
+              <Highlights items={page.highlights} title={page.highlightsTitle} variant="inline" />
+            )}
+            {after && <div className={prose} dangerouslySetInnerHTML={{ __html: after }} />}
             {page.faq.length > 0 && <Faq items={page.faq} />}
             <p className="mt-12 border-t border-ink/10 pt-6 text-[14px] text-ink/55">
               Sist oppdatert <time dateTime={page.updated}>{formatDate(page.updated)}</time>
             </p>
-          </div>
+          </WithToc>
         </div>
       </article>
 
+      {related.length > 0 && <RelatedCards cards={related} />}
       {page.cta !== "none" && <CtaBox kind={page.cta} />}
     </>
   );
@@ -221,32 +268,34 @@ function PostPage({ post }: { post: Post }) {
             />
           </div>
 
-          <div className="mx-auto mt-14 max-w-[760px]">
-            <div className="prose-bk" dangerouslySetInnerHTML={{ __html: post.html }} />
+          <div className="mt-14">
+            <WithToc toc={post.toc}>
+              <div className="prose-bk" dangerouslySetInnerHTML={{ __html: post.html }} />
 
-            {post.updated.slice(0, 10) !== post.date.slice(0, 10) && (
-              <p className="mt-10 text-[14px] text-ink/55">
-                Sist oppdatert <time dateTime={post.updated}>{formatDate(post.updated)}</time>
-              </p>
-            )}
+              {post.updated.slice(0, 10) !== post.date.slice(0, 10) && (
+                <p className="mt-10 text-[14px] text-ink/55">
+                  Sist oppdatert <time dateTime={post.updated}>{formatDate(post.updated)}</time>
+                </p>
+              )}
 
-            {post.tags.length > 0 && (
-              <ul className="mt-14 flex flex-wrap gap-2 border-t border-ink/10 pt-8" aria-label="Stikkord">
-                {post.tags.map((t) => (
-                  <li key={t} className="rounded-full bg-brand-50 px-3.5 py-1.5 text-[13.5px] font-medium text-brand-700">
-                    #{t}
-                  </li>
-                ))}
-              </ul>
-            )}
+              {post.tags.length > 0 && (
+                <ul className="mt-14 flex flex-wrap gap-2 border-t border-ink/10 pt-8" aria-label="Stikkord">
+                  {post.tags.map((t) => (
+                    <li key={t} className="rounded-full bg-brand-50 px-3.5 py-1.5 text-[13.5px] font-medium text-brand-700">
+                      #{t}
+                    </li>
+                  ))}
+                </ul>
+              )}
 
-            <Link
-              href="/siste-nytt/"
-              className="group mt-10 inline-flex items-center gap-2 font-semibold text-brand-700"
-            >
-              <ArrowLeft size={18} className="transition-transform group-hover:-translate-x-1" />
-              Siste nytt
-            </Link>
+              <Link
+                href="/siste-nytt/"
+                className="group mt-10 inline-flex items-center gap-2 font-semibold text-brand-700"
+              >
+                <ArrowLeft size={18} className="transition-transform group-hover:-translate-x-1" />
+                Siste nytt
+              </Link>
+            </WithToc>
           </div>
         </div>
       </article>

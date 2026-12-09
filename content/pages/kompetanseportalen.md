@@ -18,6 +18,32 @@ faq:
     a: "Du logger inn med jobb-e-posten din og får en kode på e-post. Du trenger ikke passord. Første gang registrerer du kommune, avdeling og ressursnummer."
   - q: "Hvordan regnes poengene?"
     a: "Riktig svar gir poeng, og du har ett forsøk per luke. Poengene teller for avdelingen din. Avdelingene rangeres etter snittpoeng per deltaker, så små og store avdelinger konkurrerer likt."
+icon: "calendar"
+summary:
+  - "For ansatte i hjemmetjenesten."
+  - "En ny luke hver dag fra 1. til 24. desember."
+  - "Korte refleksjonsoppgaver og små quizer."
+  - "Poengene teller for avdelingen, rangert etter snittpoeng per deltaker."
+highlights:
+  - icon: "flame"
+    title: "Brannsikkerhet"
+    text: "Små påminnelser og sjekklister som gjør hjemmene tryggere."
+  - icon: "utensils"
+    title: "Ernæringsproblematikk"
+    text: "Tips om tidlig oppdagelse og enkle løsninger for bedre måltidstilrettelegging."
+  - icon: "message"
+    title: "Samarbeid med pårørende"
+    text: "Mikroøvelser i god kommunikasjon og forventningsavklaring."
+  - icon: "eye"
+    title: "Observasjonskompetanse"
+    text: "Daglige refleksjonskort som skjerper blikket for endringer hos brukerne."
+  - icon: "heart"
+    title: "Relasjonsbygging ved kognitiv svikt"
+    text: "Praktiske råd for å skape trygghet og tillit i møte med personer i tidlig fase av demenssykdom."
+related:
+  - "for-kommuner"
+  - "nar-ordene-ikke-strekker-til"
+  - "nar-hjernen-plutselig-svikter-hva-er-delirium"
 ---
 
 ## Kompetansejulekalender for hjemmetjenesten
@@ -26,11 +52,7 @@ Gi faglig påfyll som en gave, en dag av gangen. Vår digitale kompetansejulekal
 
 ## Temaene i årets kalender
 
-- **Brannsikkerhet:** Små påminnelser og sjekklister som gjør hjemmene tryggere.
-- **Ernæringsproblematikk:** Tips om tidlig oppdagelse og enkle løsninger for bedre måltidstilrettelegging.
-- **Samarbeid med pårørende:** Mikroøvelser i god kommunikasjon og forventningsavklaring.
-- **Observasjonskompetanse:** Daglige refleksjonskort som skjerper blikket for endringer hos brukerne.
-- **Relasjonsbygging ved kognitiv svikt:** Praktiske råd for å skape trygghet og tillit i møte med personer i tidlig fase av demenssykdom.
+[[highlights]]
 
 ## Slik fungerer det
 
@@ -48,5 +70,3 @@ Hver dag fra 1. til 24. desember åpnes en ny luke med korte refleksjonsoppgaver
 ## Kom i gang
 
 Kalenderen ligger på [fagjulekalender.bokonseptas.no](https://fagjulekalender.bokonseptas.no/). Vil kommunen eller avdelingen din være med, eller vil du vite mer? [Ta kontakt med oss](/kontakt-oss/).
-
-Les også fagartiklene våre om [kommunikasjon med personer med kognitiv svikt](/nar-ordene-ikke-strekker-til/) og [delirium](/nar-hjernen-plutselig-svikter-hva-er-delirium/).
