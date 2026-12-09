@@ -3,18 +3,27 @@ import { BthController, type BthMeta } from "@/components/bth/BthController";
 import { BthFooter } from "@/components/bth/BthFooter";
 import { BthHeader } from "@/components/bth/BthHeader";
 import { T, type GuideKey } from "@/components/bth/T";
+import { JsonLd } from "@/components/JsonLd";
+import { bthOg } from "@/lib/meta";
+import { breadcrumbJsonLd, graph } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
 const META: BthMeta = {
-  no: { t: "Bo Trygt Hjemme - Installasjonsveiledning", d: "Bo Trygt Hjemme - Komplett installasjons- og oppsettguide" },
-  en: { t: "Bo Trygt Hjemme - Installation Guide", d: "Bo Trygt Hjemme - Complete installation and setup guide" },
+  no: {
+    t: "Slik bruker du Bo Trygt Hjemme-appen – steg for steg",
+    d: "Komplett guide: last ned, opprett konto, gi tillatelser, lag en gruppe og koble til en person med demens. iPhone og Android.",
+  },
+  en: {
+    t: "How to use the Bo Trygt Hjemme app – step by step",
+    d: "Complete guide: download, create an account, allow permissions, set up a group and connect a person with dementia. iPhone and Android.",
+  },
 };
 
 export const metadata: Metadata = {
   title: { absolute: META.no.t },
   description: META.no.d,
   alternates: { canonical: "/botrygthjemme/hvordan-bruke-appen/" },
-  openGraph: { title: META.no.t, description: META.no.d, url: "/botrygthjemme/hvordan-bruke-appen/" },
+  openGraph: bthOg({ title: META.no.t, description: META.no.d, url: "/botrygthjemme/hvordan-bruke-appen/" }),
 };
 
 // Sections in page order: id (kept from the original page, so old links still land), TOC label
@@ -131,6 +140,14 @@ function TocLinks() {
 export default function GuidePage() {
   return (
     <>
+      <JsonLd
+        data={graph(
+          breadcrumbJsonLd([
+            { name: "Bo Trygt Hjemme", path: "/botrygthjemme/" },
+            { name: "Brukerveiledning", path: "/botrygthjemme/hvordan-bruke-appen/" },
+          ]),
+        )}
+      />
       <BthHeader base="/botrygthjemme/" active="veiledning" />
 
       <main id="main">

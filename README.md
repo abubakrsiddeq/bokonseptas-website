@@ -8,6 +8,7 @@ The website of BO KONSEPT AS, rebuilt from WordPress to Next.js. It builds to a 
 | News (all posts) | `/siste-nytt/` |
 | Contact | `/kontakt-oss/` |
 | Blog posts | `/<post-slug>/` (same addresses as on WordPress) |
+| Information pages (Om oss, services, guides, privacy, cookies) | `/<page-slug>/`, from `content/pages/` |
 | Bo Trygt Hjemme | `/botrygthjemme/` |
 | Bo Trygt Hjemme – user guide | `/botrygthjemme/hvordan-bruke-appen/` |
 | Bo Trygt Hjemme – privacy policy | `/botrygthjemme-personvernerklaering/` |
@@ -53,6 +54,44 @@ npm run typecheck  # TypeScript checks
 4. More pictures inside the text: put them in `assets/img/blog/` and write `![Description](/img/blog/picture.jpg)`.
 5. Run `npm run build` and upload (see below). The post shows up on the home page, on `/siste-nytt/`, in `sitemap.xml` and in `rss.xml`.
 
+## Editing an information page
+
+Pages such as `/om-oss/`, `/boligtilpasning/`, `/kompetanseportalen/`, `/for-kommuner/`, `/lokaliseringsteknologi-demens/`, `/personvern/` and `/informasjonskapsler/` are Markdown files in `content/pages/`. The file name is the address, like blog posts. A new file there becomes a new page (and appears in `sitemap.xml`); add a link to it from the menu or footer in `src/lib/site.ts` if needed.
+
+```markdown
+---
+title: "Heading shown on the page (h1)"
+seoTitle: "Title in Google, max ~60 characters"   # optional, default: title
+description: "Text in Google results, max 160 characters"
+intro: "Short line under the heading"            # optional
+updated: "2026-12-09"                            # change this when you change the text
+kind: "service"        # page | about | service | article | legal (decides the structured data)
+service:               # only for kind: service
+  type: "What the service is"
+  area: "Oslo"
+image: "/img/site/picture.png"                   # optional, from assets/img
+imageAlt: "What the picture shows"
+cta: "contact"         # box at the end: contact | bth | none
+faq:                   # optional questions and answers at the end (also sent to Google)
+  - q: "Question?"
+    a: "Answer. [Links](/kontakt-oss/) work."
+---
+
+Text in Markdown, with `##` headings…
+```
+
+A page and a blog post may not have the same file name; the build stops with a message if they do.
+
+## SEO
+
+The full plan is in `SEO-PLAN.md`; article ideas with outlines are in `docs/content-briefs.md`.
+
+- Every page has its own title, description, canonical address, share image (Open Graph) and structured data (schema.org JSON-LD). The shared parts are in `src/lib/seo.ts` (structured data) and `src/lib/meta.ts` (titles and share images).
+- `npm run images` also makes a 1200×630 JPG share image (`*-og.jpg`) for every image outside `assets/img/bth/`; posts and pages use it automatically.
+- `sitemap.xml` uses real "last changed" dates: the `updated` field of posts and pages, and the dates at the top of `src/app/sitemap.ts` for the fixed pages. Update those when you change a page.
+- **Redirects** (www → bokonseptas.no and old WordPress addresses) are in two places: `next.config.mjs` (used while Hostinger answers with a Next.js server, as it did on 2026-12-09) and `public/.htaccess` (used when `out/` is served as static files). Keep them in step. `next build` warns that redirects do not work with `output: "export"`; that warning is expected.
+- After a deploy, test structured data with Google's [Rich Results Test](https://search.google.com/test/rich-results) and submit `https://bokonseptas.no/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
+
 ## Publishing on Hostinger
 
 1. **Back up the WordPress site first** (hPanel → Files → Backups, or download `public_html` and export the database).
@@ -75,6 +114,8 @@ The form posts to `public/api/contact.php`, which sends the message with PHP `ma
 ```
 assets/img/          original images (site/, blog/, bth/)
 content/posts/       blog posts (Markdown)
+content/pages/       information pages (Markdown)
+docs/                content briefs for new articles
 content/bth/guide.json   texts of the Bo Trygt Hjemme user guide (Norwegian + English)
 public/              files copied as-is (contact.php, .htaccess, fonts, app reset page)
 scripts/             image optimisation

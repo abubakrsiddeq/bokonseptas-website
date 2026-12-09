@@ -7,7 +7,8 @@ category: "BoKonsept"
 tags: ["akutt forvirring", "Delirium", "BoKonsept"]
 image: "/img/blog/hva-er-delirium.png"
 excerpt: "Delirium er en rask og akutt endring i hjernens funksjon. Tilstanden kjennetegnes av redusert oppmerksomhet, svingende bevissthetsnivå og endringer i tanke, hukommelse og oppfatning. Noen kan bli urolige og forvirrede, andre stille, døsige eller tilbaketrukne. Hallusinasjoner og vrangforestillinger kan forekomme."
-seoDescription: "Delirium er en rask og akutt endring i hjernens funksjon. Tilstanden kjennetegnesav redusert oppmerksomhet, svingende bevissthetsnivå og endringer i tanke,hukommelse og oppfatning. Noen kan bli urolige og forvirrede, andre stille,døsige eller tilbaketrukne. Hallusinasjoner og vrangforestillinger kan forekomme."
+seoTitle: "Hva er delirium? Årsaker, risiko og forskjell fra demens"
+seoDescription: "Delirium er en akutt endring i hjernens funksjon med redusert oppmerksomhet og svingende bevissthet. Les om årsaker, risiko og forskjellen fra demens."
 ---
 
 ## Hva er delirium?

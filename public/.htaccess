@@ -19,6 +19,7 @@ ErrorDocument 404 /404.html
   # RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
 
   # ── Old WordPress addresses → new pages ──
+  # The same rules are in next.config.mjs (redirects) for when a Next.js server answers. Keep them in step.
   RewriteRule ^botrygthjemme-2/?$ /botrygthjemme/ [R=301,L]
   RewriteRule ^(category|tag|author)/ /siste-nytt/ [R=301,L]
   RewriteRule ^page/[0-9]+/?$ /siste-nytt/ [R=301,L]

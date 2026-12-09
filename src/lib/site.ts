@@ -5,8 +5,9 @@ export const SITE = {
   shortName: "Bo Konsept AS",
   tagline: "Skap Trygghet, Styrk Livskvalitet",
   url: "https://bokonseptas.no",
+  // Default meta description (home page and pages without their own)
   description:
-    "Bo Konsept AS tilbyr innovative omsorgsløsninger for kognitiv svikt, som forbedrer trygghet og livskvalitet med over 25 års erfaring.",
+    "Norsk-eid selskap drevet av helsepersonell med over 25 års erfaring. Vi lager trygghetsløsninger for personer med kognitiv svikt og demens.",
   email: "post@bokonseptas.no",
   phone: "458 07 438",
   phoneHref: "tel:+4745807438",
@@ -17,6 +18,9 @@ export const SITE = {
     country: "Norway",
   },
   orgNumber: "936 012 213",
+  // Official profiles of the company (LinkedIn, Facebook, YouTube, Brønnøysund …).
+  // Listed as "sameAs" in the Organization structured data. Only add real URLs.
+  sameAs: [] as string[],
 } as const;
 
 export type NavItem = {
@@ -29,7 +33,7 @@ export type NavItem = {
 // Same structure and links as the WordPress "Main Menu".
 export const MAIN_NAV: NavItem[] = [
   { label: "Hjem", href: "/" },
-  { label: "Om oss", href: "/#Omoss" },
+  { label: "Om oss", href: "/om-oss/" },
   { label: "Våre tjenester", href: "/#Våre-tjenester" },
   { label: "Siste artikler", href: "/#Siste-artikler" },
   {
@@ -61,24 +65,26 @@ export const MAIN_NAV: NavItem[] = [
 
 export const FOOTER_NAV: NavItem[] = [
   { label: "Hjem", href: "/" },
-  { label: "Om oss", href: "/#Omoss" },
+  { label: "Om oss", href: "/om-oss/" },
   { label: "Våre tjenester", href: "/#Våre-tjenester" },
-  { label: "Kontakt oss", href: "/#Kontakt" },
+  { label: "For kommuner", href: "/for-kommuner/" },
+  { label: "Kontakt oss", href: "/kontakt-oss/" },
   { label: "Siste nytt", href: "/siste-nytt/" },
 ];
 
 export const FOOTER_SERVICES = [
-  { title: "Lavterskel", sub: "landsdekkende trygghetspakke", href: "/#Våre-tjenester" },
-  { title: "Boligtilpasning", sub: "Administrativt Tildelt Bruker", href: "/#Våre-tjenester" },
-  { title: "Kompetanseportalen", sub: "Et fleksibelt læringsverktøy", href: "/#Våre-tjenester" },
+  { title: "Lavterskel", sub: "landsdekkende trygghetspakke", href: "/botrygthjemme/" },
+  { title: "Boligtilpasning", sub: "Administrativt Tildelt Bruker", href: "/boligtilpasning/" },
+  { title: "Kompetanseportalen", sub: "Et fleksibelt læringsverktøy", href: "/kompetanseportalen/" },
 ];
 
-export const FOOTER_LEGAL = [
-  "Samsvarsoversikt",
-  "Bruksvilkår",
-  "Personvernerklæring",
-  "Informasjonskapsler",
-  "Personverngrunnlag",
+// Items without href are shown as plain text until their page exists.
+export const FOOTER_LEGAL: { label: string; href?: string }[] = [
+  { label: "Samsvarsoversikt" },
+  { label: "Bruksvilkår" },
+  { label: "Personvernerklæring", href: "/personvern/" },
+  { label: "Informasjonskapsler", href: "/informasjonskapsler/" },
+  { label: "Personverngrunnlag" },
 ];
 
 // Paths of routes that live under the Bo Trygt Hjemme root layout. Links between

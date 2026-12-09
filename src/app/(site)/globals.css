@@ -196,6 +196,23 @@
     content: "";
     @apply absolute top-[0.72em] left-1.5 size-2 rounded-full bg-brand;
   }
+  .prose-bk ol {
+    @apply list-decimal space-y-2 pl-6 marker:font-semibold marker:text-brand-700;
+  }
+  .prose-bk ol > li {
+    @apply pl-1.5;
+  }
+  .prose-bk table {
+    @apply block w-full overflow-x-auto text-[16px];
+    border-collapse: collapse;
+  }
+  .prose-bk th,
+  .prose-bk td {
+    @apply border-b border-ink/10 px-3 py-2.5 text-left align-top;
+  }
+  .prose-bk th {
+    @apply bg-brand-50 font-semibold text-ink;
+  }
   .prose-bk img {
     @apply my-8 h-auto w-full rounded-2xl shadow-soft;
   }

@@ -6,7 +6,8 @@ author: "Bo Konsept AS"
 category: "BoKonsept"
 tags: ["Alzheimers", "Blodprøve", "Tidlig Diagnose", "BoKonsept"]
 image: "/img/blog/en-ny-aera-alzheimers.png"
-excerpt: "Hvordan kan norske kommuner møte fremtidens demensutfordringer? Les om tiltak, behov og forebygging i demensomsorgen – og veien fra visjon til virkelighet."
+excerpt: "Forskere ved Lunds universitet har utviklet en enkel blodprøve som kan tas hos fastlegen – og som gir et presist bilde av hvor mye Alzheimers det faktisk er i hjernen."
+seoTitle: "Ny blodprøve kan avsløre Alzheimers tidlig"
 seoDescription: "En ny æra i diagnostisering av Alzheimers sykdom: Lunds universitets blodprøve gir enkel og presis tidlig diagnose, og muliggjør bedre behandling."
 ---
 
@@ -16,7 +17,7 @@ Der dagens diagnostikk krever kompliserte og kostbare undersøkelser av ryggmarg
 
 For oss som arbeider tett på eldre og personer med demens, er dette ikke bare et medisinsk fremskritt – men også et håpstegn. Tidlig og trygg avklaring kan gi bedre oppfølging, riktigere tiltak og ikke minst mer forutsigbarhet for pasienter og pårørende.
 
-### Ny blodprøve viser hvor mye Alzheimers det er i hjernen
+## Ny blodprøve viser hvor mye Alzheimers det er i hjernen
 
 Forskere i Sverige har funnet fram til den nye og enkle blodprøven. Den kan tas hos fastlegen.
 
@@ -36,7 +37,7 @@ I en studie med 900 pasienter fant forskerne ut at jo høyere nivåer pasientene
 
 Dette gir økt håp, ettersom vi kanskje også kan få bedre bremsemedisiner for Alzheimers.
 
-### Første gang
+## Første gang
 
 Dette er første gang vi har en markør i blodet som tydelig gjenspeiler mengden tau i hjernen og viser hvor rammet hjernen er, sier professor Oskar Hansson i en [artikkel](https://www.lunduniversity.lu.se/article/new-reliable-blood-marker-reveals-extent-alzheimers-pathology-brain?utm_source=chatgpt.com) på Lunds universitet sine nettsider.
 
@@ -48,13 +49,13 @@ Diagnostisering av Alzheimers har til nå handlet om kompliserte prøvetakinger 
 
 Oskar Hansson og kollegene har utviklet to enkle blodprøver. Først en som kan varsle Alzheimers mange år i forkant. Og nå en som kan si hvor langt sykdommen har utviklet seg. (Foto: Tove Smeds/Lunds universitet)
 
-### To blodprøver
+## To blodprøver
 
 Forskerne ved Lunds universitet fortalte i fjor at de hadde utviklet en blodprøve som viser om en person kan utvikle Alzheimers 15-20 år før symptomene langsomt begynner.
 
 Nå mener altså de samme forskerne, sammen med kolleger ved Washington University i USA, at nok en enkel blodprøve hos fastlegen og en helautomatisk test kan gi svært presise svar om hvor langt sykdommen har kommet.
 
-### Spennende resultater
+## Spennende resultater
 
 – Dette er spennende resultater. De ble presentert i forrige uke under den internasjonale Alzheimers og Parkinsons-konferansen i Wien, forteller Tormod Fladby. Han er professor ved Universitetet i Oslo og leder nevroklinikken ved Akershus universitetssykehus (Ahus).
 
@@ -62,11 +63,11 @@ Hittil har Fladby og andre Alzheimers-eksperter altså måttet bruke PET-skanner
 
 – Teknikkene som Hansson og kolleger har utviklet, er ikke umiddelbart overførbare til metoder for rutinediagnostikk. Men de kan gi grunnlag for utvikling av svært nyttige tester, mener Fladby. Som for eksempel altså tester som sier noe om hvilke pasienter som har mest nytte av behandling.
 
-### Lund-forskerne fant store forskjeller
+## Lund-forskerne fant store forskjeller
 
 MTBR-tau243 er en liten bit av tau-proteinet – et protein som klumper seg sammen i hjernecellene ved Alzheimers sykdom. Hos de 900 personene som deltok i forskningen ved Lunds universitet, klarte forskerne altså ved hjelp av en enkel blodprøve å måle Alzheimers i ulike stadier. De fant alt fra mild kognitiv svikt, det vil si tidlige hukommelsesproblemer, til alvorlig demens. Forskerne mener selv det er oppsiktsvekkende at de allerede hos pasienter med milde symptomer fant betydelig forhøyede verdier av MTBR-tau243. Hos pasienter med klar og tydelig Alzheimers demens, var nivåene av markøren opptil 200 ganger høyere enn hos friske personer.
 
-### Mange gode år igjen
+## Mange gode år igjen
 
 Forskerne peker på at det kan være forvirrende og skremmende for folk med svekket hukommelse å få en Alzheimers-diagnose kanskje mange år før de får betydelige symptomer. Den nye blodprøven som sier hvor mye Alzheimers det er i hjernen, kan gi tydeligere beskjed om at en pasient kan ha mange gode år igjen før symptomene blir sterke. Mye skjer nå innenfor forskningen på Alzheimers sykdom.
 
@@ -74,13 +75,13 @@ Geir Selbæk, forskningssjef ved Nasjonalt senter for aldring og helse, sa til f
 
 Dette kan lette norsk helsevesens arbeid med å påvise sykdommen betydelig, mener også Selbæk.
 
-### Hva med behandling?
+## Hva med behandling?
 
 Når det gjelder behandling av Alzheimers sykdom, er det fortsatt mer usikkerhet.
 
 Bremsemedisinen lecanemab har vist seg å kunne føre til alvorlige bivirkninger, i form av hjerneblødning hos noen pasientgrupper. Lecanemab er heller ikke noen kur som gjør pasienten friskere. I beste fall utvikler sykdommen seg saktere. Håpet er at effekten av bremsemedisinene kan bli bedre om behandlingen starter tidligere, sa Selbæk til forskning.no.
 
-### Kilder og referanser:
+## Kilder og referanser:
 
 [https://www.forskning.no/alzheimer-demens-sykdommer](https://www.forskning.no/alzheimer-demens-sykdommer2) (Amundsen, 2025)
 

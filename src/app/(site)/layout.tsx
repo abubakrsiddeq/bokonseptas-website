@@ -5,6 +5,9 @@ import { Footer } from "@/components/site/Footer";
 import { RevealObserver } from "@/components/site/RevealObserver";
 import { TawkTo } from "@/components/site/TawkTo";
 import { Img } from "@/components/Img";
+import { JsonLd } from "@/components/JsonLd";
+import { siteOg } from "@/lib/meta";
+import { graph, organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 import "./globals.css";
 
@@ -23,12 +26,7 @@ export const metadata: Metadata = {
   },
   description: SITE.description,
   applicationName: SITE.name,
-  openGraph: {
-    type: "website",
-    locale: "nb_NO",
-    siteName: SITE.name,
-    images: [{ url: "/brand/og-image.jpg", width: 1200, height: 630, alt: SITE.shortName }],
-  },
+  openGraph: siteOg(),
   twitter: { card: "summary_large_image" },
   icons: {
     icon: [
@@ -48,34 +46,13 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-const orgJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: SITE.shortName,
-  url: SITE.url,
-  logo: `${SITE.url}/brand/icon-512.png`,
-  email: SITE.email,
-  telephone: "+47 458 07 438",
-  taxID: SITE.orgNumber,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: SITE.address.street,
-    postalCode: SITE.address.postalCode,
-    addressLocality: SITE.address.city,
-    addressCountry: "NO",
-  },
-};
-
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="nb" className={poppins.variable} suppressHydrationWarning>
       <head>
         {/* Enables scroll-reveal animations only when JavaScript runs */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
-        />
+        <JsonLd data={graph(organizationJsonLd(), websiteJsonLd())} />
       </head>
       <body>
         <a

@@ -61,6 +61,21 @@ async function main() {
       written++;
     }
 
+    // Share image (Open Graph) for posts and pages: 1200×630 JPG, because
+    // not every platform shows WebP link previews (LinkedIn, older apps).
+    if (!rel.startsWith("bth/")) {
+      const og = path.join(OUT, `${base}-og.jpg`);
+      if (!(await isFresh(file, og))) {
+        await mkdir(path.dirname(og), { recursive: true });
+        await sharp(file)
+          .resize(1200, 630, { fit: "cover", position: "attention" })
+          .flatten({ background: "#ffffff" })
+          .jpeg({ quality: 82, mozjpeg: true })
+          .toFile(og);
+        written++;
+      }
+    }
+
     const blur = await sharp(file).resize({ width: 16 }).webp({ quality: 40 }).toBuffer();
     manifest[key] = {
       width: meta.width,

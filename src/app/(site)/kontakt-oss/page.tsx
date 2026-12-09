@@ -3,13 +3,19 @@ import { ContactForm } from "@/components/site/ContactForm";
 import { PageHero } from "@/components/site/PageHero";
 import { Mail, MapPin, Phone } from "@/components/icons";
 import { delay } from "@/components/site/ui";
+import { JsonLd } from "@/components/JsonLd";
+import { siteOg } from "@/lib/meta";
+import { breadcrumbJsonLd, graph } from "@/lib/seo";
 import { SITE } from "@/lib/site";
+
+const DESCRIPTION =
+  "Ring 458 07 438 eller send e-post til post@bokonseptas.no. Bo Konsept AS, Kristian Bogneruds vei 43, 0956 Oslo.";
 
 export const metadata: Metadata = {
   title: "Kontakt oss",
-  description:
-    "Har du et spørsmål eller trenger støtte? Ta kontakt med Bo Konsept AS, så kommer vi tilbake til deg snart.",
+  description: DESCRIPTION,
   alternates: { canonical: "/kontakt-oss/" },
+  openGraph: siteOg({ title: "Kontakt Bo Konsept AS", description: DESCRIPTION, url: "/kontakt-oss/" }),
 };
 
 const MAP_QUERY = encodeURIComponent(`${SITE.address.street}, ${SITE.address.postalCode} ${SITE.address.city}`);
@@ -28,6 +34,7 @@ export default function ContactPage() {
 
   return (
     <>
+      <JsonLd data={graph(breadcrumbJsonLd([{ name: "Kontakt oss", path: "/kontakt-oss/" }]))} />
       <PageHero title="Kontakt oss" />
 
       <section className="pb-24">

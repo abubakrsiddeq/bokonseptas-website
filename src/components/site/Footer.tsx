@@ -50,8 +50,14 @@ export function Footer() {
             listClassName="grid grid-cols-2 gap-x-6 gap-y-2.5 md:block md:space-y-2.5"
           >
             {FOOTER_LEGAL.map((l) => (
-              <li key={l} className="text-[15px] text-sand/70">
-                {l}
+              <li key={l.label} className="text-[15px] text-sand/70">
+                {l.href ? (
+                  <SmartLink href={l.href} className="footer-link">
+                    {l.label}
+                  </SmartLink>
+                ) : (
+                  l.label
+                )}
               </li>
             ))}
           </FooterCol>

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Instrument_Serif, Lexend } from "next/font/google";
+import { bthOg } from "@/lib/meta";
 import { SITE } from "@/lib/site";
 import "./bth.css";
 
@@ -17,13 +18,7 @@ const serif = Instrument_Serif({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   applicationName: "Bo Trygt Hjemme",
-  openGraph: {
-    type: "website",
-    siteName: "Bo Trygt Hjemme",
-    locale: "nb_NO",
-    alternateLocale: ["en_GB"],
-    images: [{ url: "/brand/bth-og-image.jpg", width: 1200, height: 630, alt: "Bo Trygt Hjemme" }],
-  },
+  openGraph: bthOg(),
   twitter: { card: "summary_large_image" },
   icons: {
     icon: [

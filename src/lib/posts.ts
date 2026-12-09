@@ -1,8 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
-import { Marked } from "marked";
-import { getImage, srcSet, webpSrc } from "@/lib/images";
+import { plainText, renderMarkdown } from "@/lib/markdown";
 
 // Blog posts live in content/posts/<slug>.md — the file name is the URL:
 // content/posts/hva-er-delirium.md  →  https://bokonseptas.no/hva-er-delirium/
@@ -21,6 +20,7 @@ export type PostMeta = {
   seoTitle?: string;
   seoDescription?: string;
   readingMinutes: number;
+  wordCount: number;
 };
 
 export type Post = PostMeta & { html: string };
@@ -39,18 +39,6 @@ type Frontmatter = {
   draft?: boolean;
 };
 
-const marked = new Marked({ gfm: true });
-
-function plainText(markdown: string) {
-  return markdown
-    .replace(/<[^>]+>/g, " ")
-    .replace(/!\[[^\]]*]\([^)]*\)/g, " ")
-    .replace(/\[([^\]]*)]\([^)]*\)/g, "$1")
-    .replace(/[#*_>`\\-]/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
 function autoExcerpt(markdown: string, words = 30) {
   const firstParagraph =
     markdown
@@ -59,30 +47,6 @@ function autoExcerpt(markdown: string, words = 30) {
       .find((b) => b && !b.startsWith("#") && !b.startsWith("!") && !b.startsWith("<")) ?? "";
   const all = plainText(firstParagraph).split(" ");
   return all.length > words ? `${all.slice(0, words).join(" ")} …` : all.join(" ");
-}
-
-// Turn every local image into a responsive, lazy-loaded WebP image and open
-// external links in a new tab.
-function enhanceHtml(html: string) {
-  html = html.replace(/<img\s([^>]*?)\/?>/g, (tag, attrs: string) => {
-    const src = /src="([^"]+)"/.exec(attrs)?.[1];
-    if (!src?.startsWith("/img/")) return tag;
-    const alt = /alt="([^"]*)"/.exec(attrs)?.[1] ?? "";
-    const fixedWidth = /width="(\d+)"/.exec(attrs)?.[1];
-    const { width, height } = getImage(src);
-    if (fixedWidth) {
-      const w = Number(fixedWidth);
-      const h = Math.round((height / width) * w);
-      return `<img src="${webpSrc(src, 256)}" alt="${alt}" width="${w}" height="${h}" style="width:${w}px" loading="lazy" decoding="async" class="inline-img" />`;
-    }
-    return `<img src="${webpSrc(src, 1200)}" srcset="${srcSet(src)}" sizes="(min-width: 860px) 760px, 100vw" alt="${alt}" width="${width}" height="${height}" loading="lazy" decoding="async" />`;
-  });
-  html = html.replace(/<a href="(https?:\/\/[^"]+)"/g, (tag, href: string) =>
-    /^https?:\/\/(www\.)?bokonseptas\.no/.test(href)
-      ? tag
-      : `<a href="${href}" target="_blank" rel="noopener noreferrer"`,
-  );
-  return html;
 }
 
 function readPost(file: string): Post | null {
@@ -105,7 +69,8 @@ function readPost(file: string): Post | null {
     seoTitle: fm.seoTitle,
     seoDescription: fm.seoDescription,
     readingMinutes: Math.max(1, Math.round(words / 200)),
-    html: enhanceHtml(marked.parse(content, { async: false })),
+    wordCount: words,
+    html: renderMarkdown(content),
   };
 }
 

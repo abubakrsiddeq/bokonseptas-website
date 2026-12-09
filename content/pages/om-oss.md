@@ -1,0 +1,50 @@
+---
+title: "Om Bo Konsept AS"
+seoTitle: "Om oss – helsepersonell med ekspertise på demens"
+description: "Bo Konsept AS er et norsk-eid selskap etablert og drevet av helsepersonell med over 25 års erfaring innen omsorgstjenester, kognitiv svikt og demens."
+intro: "Norsk-eid omsorgsselskap med ekspertise på kognitiv svikt og demens."
+updated: "2026-12-09"
+kind: "about"
+image: "/img/site/hvem-vi-er.png"
+imageAlt: "Bo Konsept AS – helsepersonell med erfaring innen demensomsorg"
+cta: "contact"
+---
+
+## Hvem vi er
+
+**Bo Konsept AS** er et norsk-eid selskap etablert og drevet av helsepersonell med mer enn 25 års erfaring innen omsorgstjenester. Vi har særlig kompetanse på kognitiv svikt og demensomsorg.
+
+Vi utvikler løsninger for personer med kognitive utfordringer, spesielt de som lever med demens. Tjenestene våre bygger på en dyp forståelse av utfordringene og behovene både personene selv og pårørende står overfor.
+
+## Hva vi jobber for
+
+Vi vil bidra til at mennesker med kognitiv svikt opplever trygghet, selvstendighet og økt livskvalitet, samtidig som vi avlaster pårørende og styrker bærekraften i helse- og omsorgstjenestene.
+
+Selskapet ble etablert etter grundige analyser av eksisterende data og utfordringer i etablerte tjenestetilbud. Inspirasjonen kom fra konferansen «Bo Trygt Hjemme», arrangert av Husbanken og Helsedirektoratet 22. oktober 2024.
+
+## Demens er en samfunnsfloke
+
+Kognitiv svikt og demens er en av vår tids store samfunnsfloker: en kompleks utfordring der verken problemet eller løsningen er tydelig definert. Demens handler ikke bare om medisinske tilstander, men også om familier, omsorgstjenester, økonomi og samfunnsplanlegging. Derfor jobber vi både med teknologi, bolig og kompetanse.
+
+## Våre tjenester
+
+- [Bo Trygt Hjemme](/botrygthjemme/) – en app for trygghet i hverdagen, med nødvarsel, sanntidsposisjon, samtaler og varsler til pårørende.
+- [Boligtilpasning](/boligtilpasning/) – tilrettelegging av bolig for personer med kognitive utfordringer uten fast bopel i Oslo.
+- [Kompetanseportalen](/kompetanseportalen/) – en digital kompetansejulekalender med korte læringsdrypp for ansatte i hjemmetjenesten.
+- [Velferdsteknologi for kommuner](/for-kommuner/) – slik kan kommunen bruke tjenestene våre i tråd med Bo trygt hjemme-reformen.
+
+## Hvorfor velge oss?
+
+- **Bred erfaring:** Teamet vårt har dyp klinisk og praktisk erfaring med demens og kognitive utfordringer.
+- **Kvalifisert personell:** Sertifiserte norske helsearbeidere sikrer trygg, pålitelig og faglig god omsorg.
+- **Innovasjon i omsorg:** Vi kombinerer medfølelse med velferdsteknologi for bedre livskvalitet.
+- **Fremtidsrettede løsninger:** Vi forbereder oss på morgendagens omsorgsbehov.
+
+## Fakta om selskapet
+
+- **Navn:** Bo Konsept AS
+- **Organisasjonsnummer:** 936 012 213
+- **Adresse:** Kristian Bogneruds vei 43, 0956 Oslo
+- **Telefon:** [458 07 438](tel:+4745807438)
+- **E-post:** [post@bokonseptas.no](mailto:post@bokonseptas.no)
+- **Eierskap:** Norsk-eid

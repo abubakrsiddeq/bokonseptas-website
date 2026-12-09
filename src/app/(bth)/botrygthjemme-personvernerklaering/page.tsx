@@ -3,6 +3,9 @@ import type { Metadata } from "next";
 import { BthController, type BthMeta } from "@/components/bth/BthController";
 import { BthFooter } from "@/components/bth/BthFooter";
 import { BthHeader } from "@/components/bth/BthHeader";
+import { JsonLd } from "@/components/JsonLd";
+import { bthOg } from "@/lib/meta";
+import { breadcrumbJsonLd, graph } from "@/lib/seo";
 
 // https://bokonseptas.no/botrygthjemme-personvernerklaering/ – the privacy policy linked from Google Play.
 // Text is unchanged from the published page (Norwegian and English); only the layout is new.
@@ -22,7 +25,7 @@ export const metadata: Metadata = {
   title: { absolute: META.no.t },
   description: META.no.d,
   alternates: { canonical: "/botrygthjemme-personvernerklaering/" },
-  openGraph: { title: META.no.t, description: META.no.d, url: "/botrygthjemme-personvernerklaering/" },
+  openGraph: bthOg({ title: META.no.t, description: META.no.d, url: "/botrygthjemme-personvernerklaering/" }),
 };
 
 const TOC: [n: number, no: string, en: string][] = [
@@ -59,6 +62,14 @@ function TocLinks() {
 export default function PrivacyPage() {
   return (
     <>
+      <JsonLd
+        data={graph(
+          breadcrumbJsonLd([
+            { name: "Bo Trygt Hjemme", path: "/botrygthjemme/" },
+            { name: "Personvernerklæring", path: "/botrygthjemme-personvernerklaering/" },
+          ]),
+        )}
+      />
       <BthHeader base="/botrygthjemme/" active="personvern" />
 
       <main id="main">

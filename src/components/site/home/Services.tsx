@@ -1,4 +1,5 @@
-import { HomeIcon, Laptop, Shield } from "@/components/icons";
+import { ArrowRight, HomeIcon, Laptop, Shield } from "@/components/icons";
+import { SmartLink } from "@/components/SmartLink";
 import { delay, SectionHeader } from "../ui";
 import { FeatureList, ServiceCard } from "./ServiceCard";
 
@@ -26,6 +27,7 @@ export function Services() {
                   "Ivaretar både brukernes selvstendighet og pårørendes trygghet gjennom digitale løsninger.",
                 ]}
               />
+              <PageLink href="/botrygthjemme/">Les mer om Bo Trygt Hjemme</PageLink>
             </ServiceCard>
           </div>
 
@@ -38,6 +40,7 @@ export function Services() {
                   "Skaper trygghet, stabilitet og verdighet for en sårbar målgruppe.",
                 ]}
               />
+              <PageLink href="/boligtilpasning/">Les mer om boligtilpasning</PageLink>
             </ServiceCard>
           </div>
 
@@ -71,11 +74,21 @@ export function Services() {
                   Å skape læringsglede i førjulstiden, styrke fagkompetansen og bidra til en mer trygg og personsentrert
                   tjeneste.
                 </p>
+                <PageLink href="/kompetanseportalen/">Les mer om Kompetanseportalen</PageLink>
               </div>
             </ServiceCard>
           </div>
         </div>
       </div>
     </section>
+  );
+}
+
+function PageLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <SmartLink href={href} className="group mt-3 inline-flex items-center gap-2 font-semibold text-brand-700">
+      {children}
+      <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
+    </SmartLink>
   );
 }

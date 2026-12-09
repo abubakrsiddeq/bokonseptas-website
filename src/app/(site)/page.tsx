@@ -6,13 +6,16 @@ import { Reform } from "@/components/site/home/Reform";
 import { LatestPosts } from "@/components/site/home/LatestPosts";
 import { Remember } from "@/components/site/home/Remember";
 import { WhyUs } from "@/components/site/home/WhyUs";
+import { siteOg } from "@/lib/meta";
 import { SITE } from "@/lib/site";
 
+const TITLE = "Bo Konsept AS – velferdsteknologi og trygghet ved demens";
+
 export const metadata: Metadata = {
-  title: { absolute: `${SITE.tagline} - ${SITE.name}` },
+  title: { absolute: TITLE },
   description: SITE.description,
   alternates: { canonical: "/" },
-  openGraph: { title: SITE.name, description: SITE.description, url: "/" },
+  openGraph: siteOg({ title: TITLE, description: SITE.description, url: "/" }),
 };
 
 export default function HomePage() {

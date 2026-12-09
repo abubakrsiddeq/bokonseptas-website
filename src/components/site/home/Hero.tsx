@@ -29,10 +29,14 @@ export function Hero() {
             className="rise mt-6 text-[clamp(2.4rem,1.4rem+3.6vw,4rem)] leading-[1.06] font-semibold tracking-tight text-ink"
           >
             Velkommen til <span className="bg-gradient-to-r from-brand-600 to-brand bg-clip-text text-transparent">Bo Konsept AS</span>
+            {/* Part of the h1 so the main heading names what the company does */}
+            <span
+              style={delay(2)}
+              className="rise mt-6 block text-[clamp(1.1rem,1rem+0.4vw,1.3rem)] leading-normal font-medium tracking-normal"
+            >
+              Et Norskeid Selskap Spesialisert på Kognitiv Svikt og Demensomsorg
+            </span>
           </h1>
-          <p style={delay(2)} className="rise mt-6 text-[clamp(1.1rem,1rem+0.4vw,1.3rem)] font-medium text-ink">
-            Et Norskeid Selskap Spesialisert på Kognitiv Svikt og Demensomsorg
-          </p>
           <p style={delay(3)} className="rise mt-4 max-w-xl text-[16.5px] leading-[1.8] text-ink-soft">
             Bo Konsept AS er et dedikert team av helsepersonell med over 25 års erfaring innen omsorgstjenester. Vi er
             lidenskapelig opptatt av å tilby løsninger for personer med kognitive utfordringer, spesielt de som lever
