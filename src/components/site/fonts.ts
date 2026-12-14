@@ -1,6 +1,7 @@
 import { Fragment_Mono, Newsreader, Plus_Jakarta_Sans } from "next/font/google";
 
-// Fonts for the home page design only; the rest of the site keeps Poppins.
+// Editorial fonts from the home page design (code.html). Loaded in the site
+// layout so the header and footer can use them too; page bodies keep Poppins.
 const newsreader = Newsreader({
   subsets: ["latin"],
   weight: ["400", "600"],
@@ -23,4 +24,4 @@ const mono = Fragment_Mono({
   variable: "--font-fragment-mono",
 });
 
-export const homeFonts = `${newsreader.variable} ${jakarta.variable} ${mono.variable}`;
+export const editorialFonts = `${newsreader.variable} ${jakarta.variable} ${mono.variable}`;

@@ -4,6 +4,7 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { RevealObserver } from "@/components/site/RevealObserver";
 import { TawkTo } from "@/components/site/TawkTo";
+import { editorialFonts } from "@/components/site/fonts";
 import { Img } from "@/components/Img";
 import { JsonLd } from "@/components/JsonLd";
 import { siteOg } from "@/lib/meta";
@@ -41,14 +42,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#4EB4B2",
+  themeColor: "#FAF9F6",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="nb" className={poppins.variable} suppressHydrationWarning>
+    <html lang="nb" className={`${poppins.variable} ${editorialFonts}`} suppressHydrationWarning>
       <head>
         {/* Enables scroll-reveal animations only when JavaScript runs */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />

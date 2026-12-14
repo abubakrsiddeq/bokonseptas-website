@@ -6,7 +6,6 @@ import { Services } from "@/components/site/home/Services";
 import { Reform } from "@/components/site/home/Reform";
 import { LatestPosts } from "@/components/site/home/LatestPosts";
 import { WhyUs } from "@/components/site/home/WhyUs";
-import { homeFonts } from "@/components/site/home/fonts";
 import { siteOg } from "@/lib/meta";
 import { SITE } from "@/lib/site";
 
@@ -21,7 +20,7 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   return (
-    <div className={`${homeFonts} bg-nordic-alabaster font-jakarta text-nordic-ink`}>
+    <div className="bg-nordic-alabaster font-jakarta text-nordic-ink">
       <Hero />
       <Audience />
       <About />
