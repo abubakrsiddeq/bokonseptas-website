@@ -16,8 +16,8 @@ export function About() {
           </p>
 
           <figure className={`${card} flex flex-col gap-3 p-8`}>
-            <Quote size={26} className="text-nordic-amber" />
-            <blockquote className="font-editorial text-xl leading-relaxed text-nordic-forest italic">
+            <Quote size={26} className="text-nordic-coral" />
+            <blockquote className="font-editorial text-xl leading-relaxed text-nordic-deep italic">
               «Vi kan bidra til at mennesker med kognitiv svikt opplever trygghet, selvstendighet og økt livskvalitet,
               samtidig som vi avlaster pårørende og styrker bærekraften i helse- og omsorgstjenestene.»
             </blockquote>
@@ -41,7 +41,7 @@ export function About() {
             />
           </div>
           <div className={`${card} flex flex-col gap-2 p-8`}>
-            <h3 className="font-editorial text-2xl font-semibold text-nordic-forest">Samfunnsfloke</h3>
+            <h3 className="font-editorial text-2xl font-semibold text-nordic-deep">Samfunnsfloke</h3>
             <p className="text-sm leading-relaxed text-nordic-muted">
               Kognitiv svikt og demens er en av vår tids store samfunnsfloker – en kompleks utfordring som berører
               familier, omsorgstjenester, økonomi og samfunnsplanlegging.

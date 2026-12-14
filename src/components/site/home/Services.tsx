@@ -43,14 +43,14 @@ export function Services() {
             key={s.title}
             data-reveal
             style={delay(i)}
-            className={`${card} group relative flex flex-col justify-between gap-8 p-8 transition duration-500 ease-out-soft hover:-translate-y-1 hover:shadow-[0_20px_40px_-24px_rgb(22_58_54/0.35)]`}
+            className={`${card} group relative flex flex-col justify-between gap-8 p-8 transition duration-500 ease-out-soft hover:-translate-y-1 hover:shadow-[0_20px_40px_-24px_rgb(33_70_83/0.35)]`}
           >
             <div className="flex flex-col gap-4">
               <div className="flex items-center justify-between">
                 <span className="font-fmono text-xs text-nordic-muted">{String(i + 1).padStart(2, "0")}</span>
-                <s.icon size={24} className="text-nordic-eucalyptus" />
+                <s.icon size={24} className="text-nordic-teal" />
               </div>
-              <h3 className="font-editorial text-2xl font-semibold text-nordic-forest">{s.title}</h3>
+              <h3 className="font-editorial text-2xl font-semibold text-nordic-deep">{s.title}</h3>
               <p className="text-sm leading-relaxed text-nordic-muted">{s.text}</p>
             </div>
             <SmartLink

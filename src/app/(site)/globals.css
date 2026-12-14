@@ -24,16 +24,19 @@
 
   --font-sans: var(--font-poppins), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 
-  /* Home page ("lys redaksjonell" design, from code.html) */
+  /* Editorial design (home page, header, footer) in the logo's colours:
+     slate "Bo" #214653, teal "konsept" #4eb4b2 and the coral heart #ef7e66.
+     Teal and coral are darkened where they carry text so it stays readable
+     (white on #2f807e is 4.7:1, #b44e37 on alabaster is 4.9:1). */
   --color-nordic-alabaster: #faf9f6;
   --color-nordic-linen: #f2efe9;
-  --color-nordic-forest: #163a36;
-  --color-nordic-forest-hover: #0f2a27;
-  --color-nordic-eucalyptus: #2d6a63;
-  --color-nordic-amber: #9a5b25;
-  --color-nordic-amber-soft: #fbf3eb;
-  --color-nordic-ink: #1a2422;
-  --color-nordic-muted: #4b5b58;
+  --color-nordic-deep: #214653;
+  --color-nordic-deep-hover: #16323c;
+  --color-nordic-teal: #2f807e;
+  --color-nordic-coral: #b44e37;
+  --color-nordic-coral-soft: #fdf0ec;
+  --color-nordic-ink: #1c3640;
+  --color-nordic-muted: #4a5d64;
   --color-nordic-border: #dfdbd2;
   --radius-editorial: 20px;
 

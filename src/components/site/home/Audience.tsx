@@ -61,7 +61,7 @@ export function Audience() {
                 tabIndex={active === k ? 0 : -1}
                 onClick={() => setActive(k)}
                 className={`rounded-full px-5 py-2 text-sm font-semibold transition-colors ${
-                  active === k ? "bg-nordic-forest text-white" : "text-nordic-muted hover:text-nordic-forest"
+                  active === k ? "bg-nordic-teal text-white shadow-sm" : "text-nordic-muted hover:text-nordic-deep"
                 }`}
               >
                 {PANELS[k].label}
@@ -81,7 +81,7 @@ export function Audience() {
           >
             {PANELS[k].items.map(([title, text]) => (
               <div key={title} className="flex flex-col gap-1">
-                <span className="text-sm font-bold text-nordic-forest">{title}</span>
+                <span className="text-sm font-bold text-nordic-deep">{title}</span>
                 <span className="text-sm leading-relaxed text-nordic-muted">{text}</span>
               </div>
             ))}

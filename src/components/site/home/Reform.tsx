@@ -10,7 +10,7 @@ export function Reform() {
       <div className="container-x grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
         <div data-reveal className={`${card} flex flex-col justify-between gap-6 p-8 md:p-10 lg:col-span-7`}>
           <div className="flex flex-col gap-4">
-            <span className="w-fit rounded-full bg-nordic-amber-soft px-3.5 py-1 text-xs font-bold tracking-wide text-nordic-amber">
+            <span className="w-fit rounded-full bg-nordic-coral-soft px-3.5 py-1 text-xs font-bold tracking-wide text-nordic-coral">
               NORDISK VELFERDSTEKNOLOGI
             </span>
             <h2 className={h2}>Bo Trygt Hjemme Reformen</h2>
@@ -19,7 +19,7 @@ export function Reform() {
               kognitiv svikt skal kunne bo trygt i eget hjem lenger, med økt livskvalitet og riktig støtte.
             </p>
             <div className="flex flex-col gap-2 border-t border-nordic-border pt-4">
-              <h3 className="text-base font-bold text-nordic-forest">Sentrale Reformmål (2024–2028)</h3>
+              <h3 className="text-base font-bold text-nordic-deep">Sentrale Reformmål (2024–2028)</h3>
               <p className="text-sm leading-relaxed text-nordic-muted">
                 Økt bruk av velferdsteknologi gir bedre forutsigbarhet i hverdagen og sikrer at fellesskapets ressurser
                 utnyttes effektivt, samtidig som brukerens frihet ivaretas.
@@ -44,8 +44,8 @@ export function Reform() {
 
           <div className={`${card} flex flex-1 flex-col justify-between gap-5 p-8`}>
             <div className="flex flex-col gap-2">
-              <span className="text-xs font-semibold text-nordic-eucalyptus">Aldring og helse · Helsedirektoratet</span>
-              <h3 className="font-editorial text-2xl font-semibold text-nordic-forest">
+              <span className="text-xs font-semibold text-nordic-teal">Aldring og helse · Helsedirektoratet</span>
+              <h3 className="font-editorial text-2xl font-semibold text-nordic-deep">
                 Demenskartet – Verktøy for Fremtidsplanlegging
               </h3>
               <p className="text-sm leading-relaxed text-nordic-muted">
@@ -56,7 +56,7 @@ export function Reform() {
               href="https://demenskartet.no/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex w-fit items-center gap-2 rounded-full border border-nordic-border bg-nordic-linen px-5 py-2.5 text-sm font-semibold text-nordic-forest transition-colors hover:bg-nordic-forest hover:text-white"
+              className="inline-flex w-fit items-center gap-2 rounded-full border border-nordic-border bg-nordic-linen px-5 py-2.5 text-sm font-semibold text-nordic-deep transition-colors hover:border-nordic-teal hover:bg-nordic-teal hover:text-white"
             >
               Utforsk Demenskartet
               <External size={16} />

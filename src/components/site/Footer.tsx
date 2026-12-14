@@ -3,7 +3,7 @@ import { SmartLink } from "@/components/SmartLink";
 import { Img } from "@/components/Img";
 import { ArrowRight, Mail, MapPin, Phone } from "@/components/icons";
 
-const link = "text-sm text-nordic-muted transition-colors hover:text-nordic-forest";
+const link = "text-sm text-nordic-muted transition-colors hover:text-nordic-deep";
 
 // Light editorial footer, matching the home page design (code.html).
 export function Footer() {
@@ -22,7 +22,7 @@ export function Footer() {
             </p>
             <SmartLink
               href="/kontakt-oss/"
-              className="group inline-flex w-fit items-center gap-2 rounded-full bg-nordic-forest px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-nordic-forest-hover"
+              className="group inline-flex w-fit items-center gap-2 rounded-full bg-nordic-teal px-5 py-2.5 text-sm font-semibold text-white shadow-[0_10px_24px_-12px_rgb(47_128_126/0.7)] transition-colors hover:bg-nordic-deep"
             >
               Kontakt oss
               <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
@@ -43,7 +43,7 @@ export function Footer() {
             {FOOTER_SERVICES.map((s) => (
               <li key={s.title}>
                 <SmartLink href={s.href} className="group block">
-                  <span className="text-sm text-nordic-muted transition-colors group-hover:text-nordic-forest">
+                  <span className="text-sm text-nordic-muted transition-colors group-hover:text-nordic-deep">
                     {s.title}
                   </span>
                   <span className="block text-xs text-nordic-muted/70">{s.sub}</span>
@@ -68,7 +68,7 @@ export function Footer() {
 
           <FooterCol title="Kontakt" className="col-span-2 md:col-span-1">
             <li className="flex gap-3 text-sm text-nordic-muted">
-              <MapPin size={17} className="mt-0.5 shrink-0 text-nordic-eucalyptus" />
+              <MapPin size={17} className="mt-0.5 shrink-0 text-nordic-teal" />
               <span>
                 {/* keep the house number with the street name */}
                 {SITE.address.street.replace(/ (\S+)$/, " $1")}, <br />
@@ -77,13 +77,13 @@ export function Footer() {
             </li>
             <li>
               <a href={`mailto:${SITE.email}`} className={`flex items-center gap-3 ${link}`}>
-                <Mail size={17} className="shrink-0 text-nordic-eucalyptus" />
+                <Mail size={17} className="shrink-0 text-nordic-teal" />
                 {SITE.email}
               </a>
             </li>
             <li>
               <a href={SITE.phoneHref} className={`flex items-center gap-3 tabular-nums ${link}`}>
-                <Phone size={17} className="shrink-0 text-nordic-eucalyptus" />
+                <Phone size={17} className="shrink-0 text-nordic-teal" />
                 {SITE.phone}
               </a>
             </li>
@@ -92,7 +92,7 @@ export function Footer() {
 
         <div className="flex flex-col items-start justify-between gap-3 pt-8 text-xs text-nordic-muted sm:flex-row sm:items-center">
           <p>
-            Copyright © {year} <span className="font-semibold text-nordic-forest">Bo konsept AS</span> | Alle
+            Copyright © {year} <span className="font-semibold text-nordic-deep">Bo konsept AS</span> | Alle
             rettigheter forbeholdt
           </p>
           <p className="font-fmono tabular-nums">Organisasjonsnummer: {SITE.orgNumber}</p>
@@ -113,7 +113,7 @@ function FooterCol({
 }) {
   return (
     <div className={className}>
-      <h3 className="text-sm font-bold text-nordic-forest">{title}</h3>
+      <h3 className="text-sm font-bold text-nordic-deep">{title}</h3>
       <ul className="mt-4 space-y-2.5 text-sm leading-relaxed">{children}</ul>
     </div>
   );

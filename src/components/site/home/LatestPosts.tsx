@@ -25,7 +25,7 @@ export function LatestPosts() {
             key={post.slug}
             data-reveal
             style={delay(i)}
-            className={`${card} group relative flex flex-col overflow-hidden transition duration-500 ease-out-soft hover:-translate-y-1 hover:shadow-[0_20px_40px_-24px_rgb(22_58_54/0.35)]`}
+            className={`${card} group relative flex flex-col overflow-hidden transition duration-500 ease-out-soft hover:-translate-y-1 hover:shadow-[0_20px_40px_-24px_rgb(33_70_83/0.35)]`}
           >
             <div className="aspect-[16/10] overflow-hidden bg-nordic-linen">
               <Img
@@ -40,13 +40,13 @@ export function LatestPosts() {
               <time dateTime={post.date} className="font-fmono text-xs text-nordic-muted tabular-nums">
                 {formatDate(post.date)}
               </time>
-              <h3 className="font-editorial text-xl leading-snug font-semibold text-nordic-forest">
+              <h3 className="font-editorial text-xl leading-snug font-semibold text-nordic-deep">
                 <Link href={`/${post.slug}/`} className="after:absolute after:inset-0">
                   {post.title}
                 </Link>
               </h3>
               <p className="line-clamp-3 text-sm leading-relaxed text-nordic-muted">{post.excerpt}</p>
-              <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-semibold text-nordic-forest transition-colors group-hover:text-nordic-amber">
+              <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-semibold text-nordic-deep transition-colors group-hover:text-nordic-teal">
                 Les mer
                 <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">
                   →

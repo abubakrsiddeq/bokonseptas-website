@@ -32,10 +32,10 @@ export function WhyUs() {
       <div className="container-x grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
         <div
           data-reveal
-          className="flex flex-col gap-4 rounded-editorial border border-nordic-border bg-nordic-amber-soft p-8 md:p-10 lg:col-span-5"
+          className="flex flex-col gap-4 rounded-editorial border border-nordic-border bg-nordic-coral-soft p-8 md:p-10 lg:col-span-5"
         >
           <span className={eyebrow}>Husk dette</span>
-          <h2 className="font-editorial text-3xl leading-tight font-semibold text-nordic-forest">
+          <h2 className="font-editorial text-3xl leading-tight font-semibold text-nordic-deep">
             Hvis du / dere elsker noen med Alzheimers
           </h2>
           <p className="font-editorial text-base leading-relaxed text-nordic-ink italic">
@@ -55,8 +55,8 @@ export function WhyUs() {
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             {ITEMS.map((item, i) => (
               <div key={item.title} data-reveal style={delay(i)} className={`${card} flex flex-col gap-2 p-6`}>
-                <item.icon size={24} className="text-nordic-eucalyptus" />
-                <h3 className="text-base font-bold text-nordic-forest">{item.title}</h3>
+                <item.icon size={24} className="text-nordic-teal" />
+                <h3 className="text-base font-bold text-nordic-deep">{item.title}</h3>
                 <p className="text-sm leading-relaxed text-nordic-muted">{item.text}</p>
               </div>
             ))}

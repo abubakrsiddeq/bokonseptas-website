@@ -9,13 +9,13 @@ export function Hero() {
     <section className="container-x pt-28 pb-14 md:pt-32">
       <div className="mb-10 grid grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:gap-12">
         <div className="flex flex-col gap-5 lg:col-span-8">
-          <span className="rise inline-flex w-fit items-center gap-2 rounded-full border border-nordic-border bg-nordic-amber-soft px-3.5 py-1.5 text-xs font-semibold text-nordic-amber">
+          <span className="rise inline-flex w-fit items-center gap-2 rounded-full border border-nordic-border bg-nordic-coral-soft px-3.5 py-1.5 text-xs font-semibold text-nordic-coral">
             <Heart size={14} />
             Skap Trygghet · Styrk Livskvalitet
           </span>
           <h1
             style={delay(1)}
-            className="rise font-editorial text-[clamp(2.5rem,1.6rem+3vw,3.75rem)] leading-tight font-semibold tracking-tight text-nordic-forest"
+            className="rise font-editorial text-[clamp(2.5rem,1.6rem+3vw,3.75rem)] leading-tight font-semibold tracking-tight text-nordic-deep"
           >
             Verdig demensomsorg og trygghet i eget hjem.
           </h1>
@@ -49,13 +49,13 @@ export function Hero() {
           className="h-[260px] w-full object-cover object-[60%_35%] sm:h-[360px] lg:h-[460px]"
         />
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-nordic-border bg-white px-6 py-4 text-sm md:px-8">
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 font-medium text-nordic-forest">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 font-medium text-nordic-deep">
             <span className="inline-flex items-center gap-2">
-              <Award size={18} className="text-nordic-amber" />
+              <Award size={18} className="text-nordic-coral" />
               25+ års erfaring
             </span>
             <span className="inline-flex items-center gap-2">
-              <Users size={18} className="text-nordic-eucalyptus" />
+              <Users size={18} className="text-nordic-teal" />
               Norskeid helsepersonell
             </span>
           </div>

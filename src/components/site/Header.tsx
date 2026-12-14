@@ -36,7 +36,7 @@ export function Header({ logo }: { logo: React.ReactNode }) {
           squeezing the menu to 0px height. */}
       <div
         aria-hidden="true"
-        className={`absolute inset-0 -z-10 border-b border-nordic-border bg-nordic-alabaster/90 shadow-[0_12px_30px_-24px_rgb(22_58_54/0.45)] backdrop-blur-xl transition-opacity duration-500 ease-out-soft ${
+        className={`absolute inset-0 -z-10 border-b border-nordic-border bg-nordic-alabaster/90 shadow-[0_12px_30px_-24px_rgb(33_70_83/0.45)] backdrop-blur-xl transition-opacity duration-500 ease-out-soft ${
           solid ? "opacity-100" : "opacity-0"
         }`}
       />
@@ -59,13 +59,13 @@ export function Header({ logo }: { logo: React.ReactNode }) {
                   <SmartLink
                     href={item.href}
                     aria-current={item.href === pathname ? "page" : undefined}
-                    className="group relative block rounded-full px-4 py-2 text-sm font-medium text-nordic-muted transition-colors hover:text-nordic-forest aria-[current=page]:font-semibold aria-[current=page]:text-nordic-forest"
+                    className="group relative block rounded-full px-4 py-2 text-sm font-medium text-nordic-muted transition-colors hover:text-nordic-deep aria-[current=page]:font-semibold aria-[current=page]:text-nordic-deep"
                   >
                     {item.label}
                     {/* amber dot under the current page, a short line on hover */}
                     <span
                       aria-hidden="true"
-                      className={`absolute -bottom-0.5 left-1/2 h-[3px] -translate-x-1/2 rounded-full bg-nordic-amber transition-all duration-300 ${
+                      className={`absolute -bottom-0.5 left-1/2 h-[3px] -translate-x-1/2 rounded-full bg-coral transition-all duration-300 ${
                         item.href === pathname ? "w-[3px]" : "w-0 group-hover:w-5"
                       }`}
                     />
@@ -79,14 +79,14 @@ export function Header({ logo }: { logo: React.ReactNode }) {
         <div className="flex items-center gap-2">
           <SmartLink
             href="/kontakt-oss/"
-            className="group hidden items-center gap-2 rounded-full bg-nordic-forest px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-nordic-forest-hover sm:inline-flex"
+            className="group hidden items-center gap-2 rounded-full bg-nordic-teal px-6 py-2.5 text-sm font-semibold text-white shadow-[0_10px_24px_-12px_rgb(47_128_126/0.7)] transition-colors hover:bg-nordic-deep sm:inline-flex"
           >
             Kontakt oss
             <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
           </SmartLink>
           <button
             type="button"
-            className="inline-flex size-11 items-center justify-center rounded-full border border-nordic-border bg-white text-nordic-forest transition-colors hover:bg-nordic-linen lg:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-full border border-nordic-border bg-white text-nordic-deep transition-colors hover:bg-nordic-linen lg:hidden"
             aria-expanded={mobileOpen}
             aria-controls="mobilmeny"
             aria-label={mobileOpen ? "Lukk meny" : "Åpne meny"}
@@ -143,7 +143,7 @@ function ProductsMenu({ item }: { item: NavItem }) {
         aria-expanded={open}
         aria-haspopup="true"
         onClick={() => setOpen((o) => !o)}
-        className="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium text-nordic-muted transition-colors hover:text-nordic-forest aria-expanded:text-nordic-forest"
+        className="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium text-nordic-muted transition-colors hover:text-nordic-deep aria-expanded:text-nordic-deep"
       >
         {item.label}
         <ChevronDown size={15} className={`transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
@@ -154,7 +154,7 @@ function ProductsMenu({ item }: { item: NavItem }) {
           open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"
         }`}
       >
-        <div className="grid grid-cols-2 gap-2 rounded-editorial border border-nordic-border bg-white p-2.5 shadow-[0_30px_60px_-30px_rgb(22_58_54/0.4)]">
+        <div className="grid grid-cols-2 gap-2 rounded-editorial border border-nordic-border bg-white p-2.5 shadow-[0_30px_60px_-30px_rgb(33_70_83/0.4)]">
           {item.children?.map((product, i) => (
             <ProductPanel
               key={product.label}
@@ -172,13 +172,13 @@ function ProductsMenu({ item }: { item: NavItem }) {
 
 const TONES = {
   forest: {
-    panel: "bg-nordic-linen",
-    tile: "bg-nordic-forest text-white",
+    panel: "bg-brand-50",
+    tile: "bg-nordic-teal text-white",
     icon: <ShieldMini />,
   },
   amber: {
-    panel: "bg-nordic-amber-soft",
-    tile: "bg-nordic-amber text-white",
+    panel: "bg-nordic-coral-soft",
+    tile: "bg-nordic-coral text-white",
     icon: <CalendarMini />,
   },
 } as const;
@@ -205,7 +205,7 @@ function ProductPanel({
       <SmartLink
         href={product.href}
         external={product.external}
-        className="group mt-3 flex items-center gap-1.5 font-editorial text-xl font-semibold text-nordic-forest transition-colors hover:text-nordic-amber"
+        className="group mt-3 flex items-center gap-1.5 font-editorial text-xl font-semibold text-nordic-deep transition-colors hover:text-nordic-coral"
         onClick={onNavigate}
       >
         {product.label}
@@ -223,7 +223,7 @@ function ProductPanel({
                 href={c.href}
                 external={c.external}
                 onClick={onNavigate}
-                className="flex items-center justify-between rounded-lg px-2.5 py-2 text-sm text-nordic-muted transition-colors hover:bg-white hover:text-nordic-forest"
+                className="flex items-center justify-between rounded-lg px-2.5 py-2 text-sm text-nordic-muted transition-colors hover:bg-white hover:text-nordic-deep"
               >
                 {c.label}
                 {c.external && <ArrowUpRight size={14} />}
@@ -252,7 +252,7 @@ function MobileMenu({ open, pathname, onNavigate }: { open: boolean; pathname: s
               <li key={item.label}>
                 <button
                   type="button"
-                  className="flex w-full items-center justify-between py-4 text-left font-editorial text-2xl font-semibold text-nordic-forest"
+                  className="flex w-full items-center justify-between py-4 text-left font-editorial text-2xl font-semibold text-nordic-deep"
                   aria-expanded={productsOpen}
                   onClick={() => setProductsOpen((o) => !o)}
                 >
@@ -271,13 +271,13 @@ function MobileMenu({ open, pathname, onNavigate }: { open: boolean; pathname: s
                             href={c.href}
                             external={c.external}
                             onClick={onNavigate}
-                            className="flex items-center justify-between rounded-xl px-3 py-3 font-semibold text-nordic-forest"
+                            className="flex items-center justify-between rounded-xl px-3 py-3 font-semibold text-nordic-deep"
                           >
                             {c.label}
                             {c.external && <ArrowUpRight size={16} />}
                           </SmartLink>
                           {c.children && (
-                            <ul className="ml-3 border-l-2 border-nordic-amber/30 pl-3">
+                            <ul className="ml-3 border-l-2 border-nordic-coral/30 pl-3">
                               {c.children.map((g) => (
                                 <li key={g.label}>
                                   <SmartLink
@@ -305,10 +305,10 @@ function MobileMenu({ open, pathname, onNavigate }: { open: boolean; pathname: s
                   href={item.href}
                   onClick={onNavigate}
                   aria-current={item.href === pathname ? "page" : undefined}
-                  className="flex items-center justify-between py-4 font-editorial text-2xl font-semibold text-nordic-forest"
+                  className="flex items-center justify-between py-4 font-editorial text-2xl font-semibold text-nordic-deep"
                 >
                   {item.label}
-                  {item.href === pathname && <span aria-hidden="true" className="size-2 rounded-full bg-nordic-amber" />}
+                  {item.href === pathname && <span aria-hidden="true" className="size-2 rounded-full bg-coral" />}
                 </SmartLink>
               </li>
             ),
@@ -317,18 +317,18 @@ function MobileMenu({ open, pathname, onNavigate }: { open: boolean; pathname: s
         <SmartLink
           href="/kontakt-oss/"
           onClick={onNavigate}
-          className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-nordic-forest px-6 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-nordic-forest-hover"
+          className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-nordic-teal px-6 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-nordic-deep"
         >
           Kontakt oss
           <ArrowRight size={18} />
         </SmartLink>
         <div className="mt-8 space-y-3 rounded-editorial border border-nordic-border bg-white p-5 text-[15px]">
-          <a href={`mailto:${SITE.email}`} className="flex items-center gap-3 text-nordic-forest">
-            <Mail size={18} className="text-nordic-eucalyptus" />
+          <a href={`mailto:${SITE.email}`} className="flex items-center gap-3 text-nordic-deep">
+            <Mail size={18} className="text-nordic-teal" />
             {SITE.email}
           </a>
-          <a href={SITE.phoneHref} className="flex items-center gap-3 text-nordic-forest">
-            <Phone size={18} className="text-nordic-eucalyptus" />
+          <a href={SITE.phoneHref} className="flex items-center gap-3 text-nordic-deep">
+            <Phone size={18} className="text-nordic-teal" />
             {SITE.phone}
           </a>
         </div>

@@ -10,7 +10,7 @@ export function VideoCard({ id, title, source, subtitle }: { id: string; title: 
 
   if (playing) {
     return (
-      <div className="relative aspect-video overflow-hidden rounded-editorial bg-nordic-forest">
+      <div className="relative aspect-video overflow-hidden rounded-editorial bg-nordic-deep">
         <iframe
           className="absolute inset-0 size-full"
           src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`}
@@ -27,11 +27,11 @@ export function VideoCard({ id, title, source, subtitle }: { id: string; title: 
       type="button"
       onClick={() => setPlaying(true)}
       aria-label={`Spill av video: ${title}`}
-      className="group flex flex-col justify-between gap-6 rounded-editorial bg-nordic-forest p-8 text-left text-white transition-colors hover:bg-nordic-forest-hover"
+      className="group flex flex-col justify-between gap-6 rounded-editorial bg-nordic-deep p-8 text-left text-white transition-colors hover:bg-nordic-deep-hover"
     >
       <span className="text-xs text-white/80">{source}</span>
       <span className="flex items-center gap-4">
-        <span className="grid size-14 shrink-0 place-items-center rounded-full bg-white text-nordic-forest transition-transform group-hover:scale-105">
+        <span className="grid size-14 shrink-0 place-items-center rounded-full bg-white text-nordic-teal transition-transform group-hover:scale-105">
           <Play size={24} className="ml-0.5" />
         </span>
         <span className="flex flex-col">
