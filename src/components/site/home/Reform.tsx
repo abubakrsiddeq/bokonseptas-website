@@ -1,61 +1,66 @@
-import { ArrowRight, Spark } from "@/components/icons";
+import { External } from "@/components/icons";
 import { SmartLink } from "@/components/SmartLink";
-import { delay, SectionHeader } from "../ui";
-import { YouTube } from "./YouTube";
+import { delay } from "../ui";
+import { card, h2, textLink } from "./styles";
+import { VideoCard } from "./YouTube";
 
 export function Reform() {
   return (
-    <section className="relative py-14 md:py-20">
-      <div className="container-x">
-        <SectionHeader
-          eyebrow="Bo Trygt Hjemme"
-          title="Bo Trygt Hjemme Reformen"
-          subtitle="Støtter den nasjonale strategien for trygghet og selvstendighet ved demens."
-        />
-
-        <div className="mt-10 grid items-stretch gap-6 lg:grid-cols-2 lg:gap-8">
-          <div data-reveal className="card flex flex-col justify-center p-6 md:p-9">
-            <span className="self-start rounded-full bg-accent/10 px-3.5 py-1.5 text-[12px] font-semibold tracking-[0.08em] text-[#c45f10]">
+    <section id="reformen" className="border-y border-nordic-border bg-nordic-linen py-20">
+      <div className="container-x grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
+        <div data-reveal className={`${card} flex flex-col justify-between gap-6 p-8 md:p-10 lg:col-span-7`}>
+          <div className="flex flex-col gap-4">
+            <span className="w-fit rounded-full bg-nordic-amber-soft px-3.5 py-1 text-xs font-bold tracking-wide text-nordic-amber">
               NORDISK VELFERDSTEKNOLOGI
             </span>
-            <p className="mt-5 text-[16.5px] leading-[1.8]">
-              Regjeringens kvalitetsreform <span className="font-semibold text-brand-600">«Bo trygt hjemme»</span> (Meld.
-              St. 24) har som mål at flere eldre og personer med kognitiv svikt skal kunne bo trygt i eget hjem lenger,
-              med økt livskvalitet og riktig støtte.
+            <h2 className={h2}>Bo Trygt Hjemme Reformen</h2>
+            <p className="text-base leading-relaxed text-nordic-muted">
+              Regjeringens kvalitetsreform «Bo trygt hjemme» (Meld. St. 24) har som mål at flere eldre og personer med
+              kognitiv svikt skal kunne bo trygt i eget hjem lenger, med økt livskvalitet og riktig støtte.
             </p>
-            <div className="relative my-6 overflow-hidden rounded-3xl bg-gradient-to-br from-brand to-brand-600 p-6 text-[15.5px] md:p-7 leading-[1.7] font-medium text-white shadow-glow transition-transform duration-500 hover:-translate-y-1">
-              Med vår applikasjon <strong className="font-semibold">Bo Trygt Hjemme</strong> kobler vi nasjonale
-              helsemål sammen med praktisk trygghet. Vi tilbyr presis sporing, geofencing og varsling for personer med
-              demens – til nytte for både bruker, pårørende og helsepersonell.
-              <span aria-hidden="true" className="absolute -top-12 -right-12 size-36 rounded-full bg-white/10" />
-            </div>
-            <p className="text-[16.5px] leading-[1.8]">
-              Gjennom målrettet bruk av helse- og velferdsteknologi bidrar vi til å forhindre utrygghet og reduksjon av
-              pårørende-belastning, i full tråd med de fire satsingsområdene i reformen.
-            </p>
-            <SmartLink
-              href="/botrygthjemme/"
-              className="group mt-6 inline-flex items-center gap-2 self-start font-semibold text-brand-700"
-            >
-              Bo Trygt Hjemme
-              <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
-            </SmartLink>
-          </div>
-
-          <div data-reveal style={delay(2)} className="flex flex-col gap-6">
-            <YouTube id="76oDbnhnHPw" title="Bo Trygt Hjemme Reformen - Helsedirektoratet" />
-            <div className="card relative isolate flex flex-1 flex-col justify-center overflow-hidden p-6 transition-transform duration-500 hover:-translate-y-1 md:p-8">
-              <span aria-hidden="true" className="absolute -right-16 -bottom-16 -z-10 size-48 rounded-full bg-brand-50" />
-              <span aria-hidden="true" className="absolute top-0 left-0 h-full w-1.5 bg-gradient-to-b from-brand to-accent" />
-              <span className="grid size-12 place-items-center rounded-2xl bg-brand-50 text-brand-600 ring-1 ring-brand/15">
-                <Spark size={24} />
-              </span>
-              <h3 className="mt-4 text-[1.15rem] font-semibold text-ink">Sentrale Reformmål (2024–2028)</h3>
-              <p className="mt-2.5 text-[15px] leading-relaxed">
-                Økt bruk av velferdsteknologi gir bedre forutsigbarhet i hverdagen. Vår sporingsteknologi sikrer at
-                felleskapets ressurser utnyttes mer effektivt, samtidig som brukerens frihet ivaretas.
+            <div className="flex flex-col gap-2 border-t border-nordic-border pt-4">
+              <h3 className="text-base font-bold text-nordic-forest">Sentrale Reformmål (2024–2028)</h3>
+              <p className="text-sm leading-relaxed text-nordic-muted">
+                Økt bruk av velferdsteknologi gir bedre forutsigbarhet i hverdagen og sikrer at fellesskapets ressurser
+                utnyttes effektivt, samtidig som brukerens frihet ivaretas.
               </p>
             </div>
+          </div>
+          <SmartLink href="/kontakt-oss/" className={`${textLink} w-fit`}>
+            Snakk med oss om reformen
+            <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">
+              →
+            </span>
+          </SmartLink>
+        </div>
+
+        <div data-reveal style={delay(2)} className="flex flex-col gap-6 lg:col-span-5">
+          <VideoCard
+            id="76oDbnhnHPw"
+            title="Bo Trygt Hjemme Reformen - Helsedirektoratet"
+            source="Helsedirektoratet"
+            subtitle="En reform for livskvalitet, trygghet og fellesskap"
+          />
+
+          <div className={`${card} flex flex-1 flex-col justify-between gap-5 p-8`}>
+            <div className="flex flex-col gap-2">
+              <span className="text-xs font-semibold text-nordic-eucalyptus">Aldring og helse · Helsedirektoratet</span>
+              <h3 className="font-editorial text-2xl font-semibold text-nordic-forest">
+                Demenskartet – Verktøy for Fremtidsplanlegging
+              </h3>
+              <p className="text-sm leading-relaxed text-nordic-muted">
+                Prognoser og analyser for forekomst av demens i norske kommuner mot 2030, 2040 og 2050.
+              </p>
+            </div>
+            <a
+              href="https://demenskartet.no/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex w-fit items-center gap-2 rounded-full border border-nordic-border bg-nordic-linen px-5 py-2.5 text-sm font-semibold text-nordic-forest transition-colors hover:bg-nordic-forest hover:text-white"
+            >
+              Utforsk Demenskartet
+              <External size={16} />
+            </a>
           </div>
         </div>
       </div>

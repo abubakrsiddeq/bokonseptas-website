@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/site/home/Hero";
+import { Audience } from "@/components/site/home/Audience";
 import { About } from "@/components/site/home/About";
 import { Services } from "@/components/site/home/Services";
 import { Reform } from "@/components/site/home/Reform";
 import { LatestPosts } from "@/components/site/home/LatestPosts";
-import { Remember } from "@/components/site/home/Remember";
 import { WhyUs } from "@/components/site/home/WhyUs";
+import { homeFonts } from "@/components/site/home/fonts";
 import { siteOg } from "@/lib/meta";
 import { SITE } from "@/lib/site";
 
@@ -20,14 +21,14 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   return (
-    <>
+    <div className={`${homeFonts} bg-nordic-alabaster font-jakarta text-nordic-ink`}>
       <Hero />
+      <Audience />
       <About />
       <Services />
       <Reform />
       <LatestPosts />
-      <Remember />
       <WhyUs />
-    </>
+    </div>
   );
 }

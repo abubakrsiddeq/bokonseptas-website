@@ -1,57 +1,66 @@
-import { Img } from "@/components/Img";
-import { delay, SectionHeader } from "../ui";
+import { Award, Bulb, Target, Users } from "@/components/icons";
+import { delay } from "../ui";
+import { card, eyebrow, h2 } from "./styles";
 
 const ITEMS = [
   {
     title: "Bred Erfaring",
-    text: "Vårt team har dyp klinisk og praktisk erfaring med demens og kognitive utfordringer.",
-    icon: "/img/site/bred-erfaring.png",
+    text: "Dyp klinisk og praktisk erfaring med demens og kognitive utfordringer.",
+    icon: Award,
   },
   {
     title: "Kvalifisert Personell",
-    text: "Sertifiserte norske helsearbeidere sikrer trygg, pålitelig og ekspertomsorg.",
-    icon: "/img/site/kvalifisert-personell.png",
+    text: "Sertifiserte norske helsearbeidere sikrer trygg og pålitelig omsorg.",
+    icon: Users,
   },
   {
     title: "Innovasjon i Omsorg",
-    text: "Vi kombinerer medfølelse med banebrytende velferdsteknologi for bedre livskvalitet.",
-    icon: "/img/site/innovasjon-i-omsorg.png",
+    text: "Medfølelse kombinert med velferdsteknologi for bedre livskvalitet.",
+    icon: Bulb,
   },
   {
     title: "Fremtidsrettede Løsninger",
-    text: "Vi forbereder oss på morgendagens omsorgsbehov med fremtidsrettede løsninger.",
-    icon: "/img/site/fremtidsrettede-losninger.png",
+    text: "Forberedt på morgendagens omsorgsbehov i norske hjem og kommuner.",
+    icon: Target,
   },
 ];
 
+/** "Husk dette" quote next to "Hvorfor velge oss?" */
 export function WhyUs() {
   return (
-    <section className="relative overflow-hidden bg-brand/[0.05] py-14 md:py-20">
-      <div aria-hidden="true" className="absolute -top-24 right-[-8%] size-[420px] rounded-full bg-brand/10 blur-3xl" />
-      <div className="container-x relative">
-        <SectionHeader
-          title="Hvorfor velge oss?"
-          subtitle="Ekspertpleie og innovative løsninger for demens og kognitive svekkelser."
-        />
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
-          {ITEMS.map((item, i) => (
-            <div
-              key={item.title}
-              data-reveal
-              style={delay(i)}
-              className="group flex items-start gap-4 rounded-3xl bg-white p-5 shadow-soft ring-1 ring-ink/[0.05] transition duration-500 ease-out-soft hover:-translate-y-2 hover:shadow-lift sm:block sm:p-6 sm:text-center"
-            >
-              <span className="grid size-16 shrink-0 place-items-center rounded-full bg-brand-50 ring-4 ring-brand-50/50 transition-transform duration-500 ease-out-soft group-hover:scale-110 sm:mx-auto sm:size-20 sm:ring-8">
-                <Img src={item.icon} alt="" sizes="56px" className="size-11 sm:size-14" />
-              </span>
-              <div>
-                <h3 className="text-[1.08rem] font-semibold text-ink transition-colors group-hover:text-brand-600 sm:mt-5">
-                  {item.title}
-                </h3>
-                <p className="mt-1.5 text-[14.5px] leading-relaxed sm:mt-2.5">{item.text}</p>
+    <section className="border-t border-nordic-border bg-nordic-linen py-20">
+      <div className="container-x grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
+        <div
+          data-reveal
+          className="flex flex-col gap-4 rounded-editorial border border-nordic-border bg-nordic-amber-soft p-8 md:p-10 lg:col-span-5"
+        >
+          <span className={eyebrow}>Husk dette</span>
+          <h2 className="font-editorial text-3xl leading-tight font-semibold text-nordic-forest">
+            Hvis du / dere elsker noen med Alzheimers
+          </h2>
+          <p className="font-editorial text-base leading-relaxed text-nordic-ink italic">
+            «Be meg ikke om å huske. Prøv ikke å få meg til å forstå. La meg hvile og vite at du er med meg. Kyss meg på
+            kinnet og hold min hånd. Vær så snill, stå ved min side og elsk meg til jeg ikke finnes lenger.»
+          </p>
+        </div>
+
+        <div className="flex flex-col gap-6 lg:col-span-7">
+          <div data-reveal className="flex flex-col gap-1">
+            <h2 className={h2}>Hvorfor velge oss?</h2>
+            <p className="text-base text-nordic-muted">
+              Ekspertpleie og innovative løsninger for demens og kognitive svekkelser.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            {ITEMS.map((item, i) => (
+              <div key={item.title} data-reveal style={delay(i)} className={`${card} flex flex-col gap-2 p-6`}>
+                <item.icon size={24} className="text-nordic-eucalyptus" />
+                <h3 className="text-base font-bold text-nordic-forest">{item.title}</h3>
+                <p className="text-sm leading-relaxed text-nordic-muted">{item.text}</p>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </section>

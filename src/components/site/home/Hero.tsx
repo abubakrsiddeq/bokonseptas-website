@@ -1,80 +1,68 @@
 import { Img } from "@/components/Img";
 import { SmartLink } from "@/components/SmartLink";
-import { ArrowRight, Heart } from "@/components/icons";
-import { SITE } from "@/lib/site";
-import { delay, Dots } from "../ui";
+import { Award, Heart, Users } from "@/components/icons";
+import { delay } from "../ui";
+import { btnLight, btnPrimary } from "./styles";
 
 export function Hero() {
   return (
-    <section className="relative isolate overflow-hidden bg-cream pt-28 pb-12 md:pt-32 lg:pb-16">
-      {/* background shapes */}
-      <div aria-hidden="true" className="absolute -top-32 right-[-12%] -z-10 size-[640px] rounded-full bg-[radial-gradient(circle_at_center,rgb(78_180_178/0.22),transparent_65%)]" />
-      <div aria-hidden="true" className="absolute bottom-[-30%] left-[-10%] -z-10 size-[520px] rounded-full bg-[radial-gradient(circle_at_center,rgb(255_182_163/0.25),transparent_65%)]" />
-      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-b from-transparent to-white" />
-
-      <div className="container-x grid items-center gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10">
-        <div className="relative">
-          <Img
-            src="/img/site/squiggle.png"
-            alt=""
-            sizes="170px"
-            className="pointer-events-none absolute -top-14 right-4 w-[150px] opacity-80 md:right-24 lg:-top-16 lg:right-10"
-          />
-          <span className="rise eyebrow bg-white">
-            <Heart size={15} className="text-coral" />
-            {SITE.tagline}
+    <section className="container-x pt-28 pb-14 md:pt-32">
+      <div className="mb-10 grid grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:gap-12">
+        <div className="flex flex-col gap-5 lg:col-span-8">
+          <span className="rise inline-flex w-fit items-center gap-2 rounded-full border border-nordic-border bg-nordic-amber-soft px-3.5 py-1.5 text-xs font-semibold text-nordic-amber">
+            <Heart size={14} />
+            Skap Trygghet · Styrk Livskvalitet
           </span>
           <h1
             style={delay(1)}
-            className="rise mt-6 text-[clamp(2.4rem,1.4rem+3.6vw,4rem)] leading-[1.06] font-semibold tracking-tight text-ink"
+            className="rise font-editorial text-[clamp(2.5rem,1.6rem+3vw,3.75rem)] leading-tight font-semibold tracking-tight text-nordic-forest"
           >
-            Velkommen til <span className="bg-gradient-to-r from-brand-600 to-brand bg-clip-text text-transparent">Bo Konsept AS</span>
-            {/* Part of the h1 so the main heading names what the company does */}
-            <span
-              style={delay(2)}
-              className="rise mt-6 block text-[clamp(1.1rem,1rem+0.4vw,1.3rem)] leading-normal font-medium tracking-normal"
-            >
-              Et Norskeid Selskap Spesialisert på Kognitiv Svikt og Demensomsorg
-            </span>
+            Verdig demensomsorg og trygghet i eget hjem.
           </h1>
-          <p style={delay(3)} className="rise mt-4 max-w-xl text-[16.5px] leading-[1.8] text-ink-soft">
-            Bo Konsept AS er et dedikert team av helsepersonell med over 25 års erfaring innen omsorgstjenester. Vi er
-            lidenskapelig opptatt av å tilby løsninger for personer med kognitive utfordringer, spesielt de som lever
-            med demens. Våre tjenester er basert på en dyp forståelse av de utfordringene og behovene både personer og
-            deres pårørende står overfor.
+        </div>
+
+        <div style={delay(2)} className="rise flex flex-col gap-5 pb-1 lg:col-span-4">
+          <p className="text-base leading-relaxed text-nordic-muted">
+            Bo Konsept AS er et norskeid kompetansemiljø drevet av helsepersonell med over 25 års erfaring innen
+            kognitiv svikt og demens.
           </p>
-          <div style={delay(4)} className="rise mt-8 flex flex-wrap items-center gap-3">
-            <SmartLink href="/kontakt-oss/" className="btn btn-primary">
-              Kontakt oss
-              <ArrowRight size={18} />
+          <div className="flex flex-wrap items-center gap-3">
+            <SmartLink href="/kontakt-oss/" className={btnPrimary}>
+              Kontakt oss <span aria-hidden="true">→</span>
             </SmartLink>
-            <SmartLink href="/#Omoss" className="btn btn-light">
-              Om oss
+            <SmartLink href="/#Våre-tjenester" className={btnLight}>
+              Våre tjenester
             </SmartLink>
           </div>
         </div>
+      </div>
 
-        <div style={delay(2)} className="rise relative mx-auto w-full max-w-[520px]">
-          <Dots className="absolute -top-6 -left-8 text-brand/30" />
-          <div aria-hidden="true" className="absolute inset-[8%] -z-10 rounded-full border-2 border-dashed border-brand/25" />
-          <div className="animate-float">
-            <Img
-              src="/img/site/hero.png"
-              alt="Smilende datter som klemmer sin eldre mor"
-              loading="eager"
-              fetchPriority="high"
-              sizes="(min-width: 1024px) 520px, 90vw"
-              className="relative h-auto w-full drop-shadow-[0_30px_40px_rgb(33_70_83/0.18)]"
-            />
-          </div>
-          <div className="absolute bottom-[10%] -left-2 flex items-center gap-3 rounded-2xl bg-white/95 px-4 py-3 shadow-lift ring-1 ring-ink/5 backdrop-blur md:-left-10">
-            <span className="grid size-11 place-items-center rounded-xl bg-brand text-lg font-bold text-white">25+</span>
-            <span className="text-[13.5px] leading-tight font-medium text-ink">
-              års erfaring
-              <br />
-              <span className="text-ink/55">innen omsorgstjenester</span>
+      {/* Wide framed photo with a fact strip underneath */}
+      <div style={delay(3)} className="rise overflow-hidden rounded-editorial border border-nordic-border bg-white shadow-sm">
+        <div className="relative isolate flex justify-center overflow-hidden bg-gradient-to-b from-nordic-linen to-nordic-alabaster px-6 pt-8">
+          <span aria-hidden="true" className="absolute -top-24 -left-24 -z-10 size-72 rounded-full bg-nordic-amber-soft" />
+          <span aria-hidden="true" className="absolute -right-20 -bottom-32 -z-10 size-80 rounded-full bg-white/70" />
+          <Img
+            src="/img/site/hero.png"
+            alt="Smilende datter som klemmer sin eldre mor"
+            loading="eager"
+            fetchPriority="high"
+            sizes="(min-width: 768px) 383px, 270px"
+            className="h-[300px] w-auto md:h-[440px]"
+          />
+        </div>
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-nordic-border bg-white px-6 py-4 text-sm md:px-8">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 font-medium text-nordic-forest">
+            <span className="inline-flex items-center gap-2">
+              <Award size={18} className="text-nordic-amber" />
+              25+ års erfaring
+            </span>
+            <span className="inline-flex items-center gap-2">
+              <Users size={18} className="text-nordic-eucalyptus" />
+              Norskeid helsepersonell
             </span>
           </div>
+          <span className="font-fmono text-xs text-nordic-muted">Oslo · Landsdekkende</span>
         </div>
       </div>
     </section>
