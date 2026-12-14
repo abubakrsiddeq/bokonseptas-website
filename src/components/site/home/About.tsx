@@ -33,11 +33,11 @@ export function About() {
         <div data-reveal style={delay(2)} className="flex flex-col gap-6 lg:col-span-6">
           <div className={`${card} overflow-hidden`}>
             <Img
-              src="/img/site/hvem-vi-er.png"
-              alt="Eldre mann der en puslespillbrikke mangler – et bilde på kognitiv svikt"
+              src="/img/site/eldre-mann-demens-trygghet-hjemme.webp"
+              alt="Eldre mann sitter trygt i stolen hjemme og ser ut av vinduet med en bok i hånden"
               blur
               sizes="(min-width: 1024px) 560px, 92vw"
-              className="h-80 w-full object-cover object-top"
+              className="h-72 w-full object-cover object-[70%_center] sm:h-80 lg:h-[340px]"
             />
           </div>
           <div className={`${card} flex flex-col gap-2 p-8`}>

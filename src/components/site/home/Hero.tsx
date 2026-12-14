@@ -39,18 +39,15 @@ export function Hero() {
 
       {/* Wide framed photo with a fact strip underneath */}
       <div style={delay(3)} className="rise overflow-hidden rounded-editorial border border-nordic-border bg-white shadow-sm">
-        <div className="relative isolate flex justify-center overflow-hidden bg-gradient-to-b from-nordic-linen to-nordic-alabaster px-6 pt-8">
-          <span aria-hidden="true" className="absolute -top-24 -left-24 -z-10 size-72 rounded-full bg-nordic-amber-soft" />
-          <span aria-hidden="true" className="absolute -right-20 -bottom-32 -z-10 size-80 rounded-full bg-white/70" />
-          <Img
-            src="/img/site/hero.png"
-            alt="Smilende datter som klemmer sin eldre mor"
-            loading="eager"
-            fetchPriority="high"
-            sizes="(min-width: 768px) 383px, 270px"
-            className="h-[300px] w-auto md:h-[440px]"
-          />
-        </div>
+        <Img
+          src="/img/site/omsorgsperson-eldre-kvinne-trygt-hjemme.webp"
+          alt="Smilende omsorgsperson legger et pledd over skuldrene til en eldre kvinne i hennes eget hjem"
+          loading="eager"
+          fetchPriority="high"
+          blur
+          sizes="(min-width: 1200px) 1136px, 92vw"
+          className="h-[260px] w-full object-cover object-[60%_35%] sm:h-[360px] lg:h-[460px]"
+        />
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-nordic-border bg-white px-6 py-4 text-sm md:px-8">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 font-medium text-nordic-forest">
             <span className="inline-flex items-center gap-2">
