@@ -60,7 +60,7 @@ export function ContactForm() {
   }
 
   const field =
-    "peer w-full rounded-2xl border-0 bg-[#f8fbfb] px-4 py-3.5 text-[15.5px] text-ink shadow-[inset_0_0_0_1.5px_rgb(33_70_83/0.12)] transition placeholder:text-ink/40 focus:shadow-[inset_0_0_0_2px_var(--color-brand),0_0_0_4px_rgb(78_180_178/0.15)] focus:bg-white focus:outline-none aria-invalid:shadow-[inset_0_0_0_2px_#d9534f]";
+    "peer w-full rounded-xl border border-nordic-border bg-nordic-alabaster px-4 py-3.5 text-[15px] text-nordic-ink transition placeholder:text-nordic-muted/60 focus:border-nordic-teal focus:bg-white focus:shadow-[0_0_0_4px_rgb(47_128_126/0.12)] focus:outline-none aria-invalid:border-[#c0392b]";
 
   return (
     <form ref={formRef} onSubmit={onSubmit} noValidate className="grid gap-5 sm:grid-cols-2">
@@ -133,19 +133,19 @@ export function ContactForm() {
           {status === "sending" ? (
             <span className="size-5 animate-spin rounded-full border-2 border-white/40 border-t-white" aria-hidden="true" />
           ) : (
-            <Send size={18} />
+            <Send size={16} />
           )}
           Send
         </button>
         <p role="status" aria-live="polite" className="text-[15px]">
           {status === "success" && (
-            <span className="inline-flex items-center gap-2 rounded-full bg-brand-50 px-4 py-2 font-medium text-brand-700">
+            <span className="inline-flex items-center gap-2 rounded-full bg-brand-50 px-4 py-2 text-sm font-medium text-nordic-teal">
               <Check size={18} />
               {MSG.success}
             </span>
           )}
           {status === "error" && (
-            <span className="inline-flex rounded-full bg-red-50 px-4 py-2 font-medium text-red-700">{MSG.error}</span>
+            <span className="inline-flex rounded-full bg-red-50 px-4 py-2 text-sm font-medium text-red-700">{MSG.error}</span>
           )}
         </p>
       </div>
@@ -168,8 +168,8 @@ function Field({
 }) {
   return (
     <div className={className}>
-      <label htmlFor={name} className="mb-2 block text-[14.5px] font-medium text-ink">
-        {label} <span className="text-coral">*</span>
+      <label htmlFor={name} className="mb-2 block text-sm font-semibold text-nordic-deep">
+        {label} <span className="text-nordic-coral">*</span>
       </label>
       {children}
       {error && (

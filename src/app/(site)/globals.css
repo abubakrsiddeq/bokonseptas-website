@@ -22,9 +22,7 @@
   --color-coral: #ef7e66;
   --color-peach: #ffb6a3;
 
-  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-
-  /* Editorial design (home page, header, footer) in the logo's colours:
+  /* Editorial design (code.html) in the logo's colours:
      slate "Bo" #214653, teal "konsept" #4eb4b2 and the coral heart #ef7e66.
      Teal and coral are darkened where they carry text so it stays readable
      (white on #2f807e is 4.7:1, #b44e37 on alabaster is 4.9:1). */
@@ -58,9 +56,10 @@
   }
 }
 
-/* Home page fonts: "inline" so the utilities read the next/font variables
-   set on the home page wrapper, not on :root where they are undefined. */
+/* Fonts from next/font (variables set on <html> in the site layout).
+   "inline" so the utilities read those variables directly. */
 @theme inline {
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --font-editorial: var(--font-newsreader), Georgia, "Times New Roman", serif;
   --font-jakarta: var(--font-plus-jakarta), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --font-fmono: var(--font-fragment-mono), ui-monospace, "SF Mono", Menlo, monospace;
@@ -75,14 +74,14 @@
     color-scheme: light;
   }
   body {
-    @apply bg-white font-sans text-[16.5px] leading-[1.7] text-ink-soft antialiased;
+    @apply bg-nordic-alabaster font-sans text-[16px] leading-[1.7] text-nordic-muted antialiased;
     text-rendering: optimizeLegibility;
   }
   h1,
   h2,
   h3,
   h4 {
-    @apply text-ink;
+    @apply text-nordic-deep;
     text-wrap: balance;
   }
   p {
@@ -92,7 +91,7 @@
     @apply bg-brand-100 text-ink;
   }
   :focus-visible {
-    @apply rounded-md outline-3 outline-offset-2 outline-brand;
+    @apply rounded-md outline-3 outline-offset-2 outline-nordic-teal;
   }
 }
 
@@ -129,41 +128,41 @@
     @apply mx-auto w-full max-w-[1200px] px-5 md:px-8;
   }
 
+  /* Pill label above a page heading (hero badge in the design) */
   .eyebrow {
-    @apply inline-flex items-center gap-2 rounded-full bg-brand-50 px-3.5 py-1.5 text-[13px] font-semibold tracking-wide text-brand-700 ring-1 ring-brand/20;
+    @apply inline-flex w-fit items-center gap-2 rounded-full border border-nordic-border bg-nordic-coral-soft px-3.5 py-1.5 text-xs font-semibold text-nordic-coral;
+  }
+  /* Plain uppercase label above a section heading */
+  .kicker {
+    @apply block text-xs font-semibold tracking-widest text-nordic-coral uppercase;
   }
 
   .section-title {
-    @apply text-[clamp(1.9rem,1.2rem+2.4vw,2.75rem)] leading-[1.15] font-semibold tracking-tight text-ink;
+    @apply font-editorial text-[clamp(2rem,1.5rem+1.6vw,2.5rem)] leading-[1.15] font-semibold text-nordic-deep;
+  }
+  .page-title {
+    @apply font-editorial text-[clamp(2.4rem,1.6rem+2.8vw,3.75rem)] leading-[1.08] font-semibold tracking-tight text-nordic-deep;
   }
 
   .btn {
-    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-6 py-3.5 text-[15px] font-semibold transition duration-300 ease-out-soft;
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-colors duration-300;
   }
   .btn-primary {
-    @apply bg-brand text-white shadow-glow hover:-translate-y-0.5 hover:bg-brand-600;
+    @apply bg-nordic-teal text-white shadow-[0_10px_24px_-12px_rgb(47_128_126/0.7)] hover:bg-nordic-deep;
   }
   .btn-dark {
-    @apply bg-ink text-white hover:-translate-y-0.5 hover:bg-ink-900;
+    @apply bg-nordic-deep text-white hover:bg-nordic-deep-hover;
   }
   .btn-light {
-    @apply bg-white text-ink shadow-soft ring-1 ring-ink/10 hover:-translate-y-0.5 hover:ring-brand/40;
-  }
-  /* soft light sweep on hover */
-  .btn::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(100deg, transparent 20%, rgb(255 255 255 / 0.35) 50%, transparent 80%);
-    transform: translateX(-120%);
-    transition: transform 0.7s var(--ease-out-soft);
-  }
-  .btn:hover::after {
-    transform: translateX(120%);
+    @apply border border-nordic-border bg-white text-nordic-deep hover:border-nordic-teal/40 hover:bg-brand-50;
   }
 
   .card {
-    @apply rounded-3xl bg-white shadow-soft ring-1 ring-ink/[0.06];
+    @apply rounded-editorial border border-nordic-border bg-white;
+  }
+  /* Card that lifts a little on hover */
+  .card-hover {
+    @apply transition duration-500 ease-out-soft hover:-translate-y-1 hover:shadow-[0_20px_40px_-24px_rgb(33_70_83/0.35)];
   }
 
   /* Smooth height animation for expandable content */
@@ -184,26 +183,26 @@
 /* ───────── Article typography (blog posts) ───────── */
 @layer components {
   .prose-bk {
-    @apply text-[17.5px] leading-[1.8] text-ink/85;
+    @apply text-[17px] leading-[1.8] text-nordic-ink/85;
   }
   .prose-bk > * + * {
     margin-top: 1.15em;
   }
   .prose-bk h2 {
-    @apply mt-12 text-[1.65rem] leading-tight font-semibold text-ink;
+    @apply mt-12 font-editorial text-[1.9rem] leading-tight font-semibold text-nordic-deep;
   }
   .prose-bk h3 {
-    @apply mt-10 text-[1.3rem] leading-snug font-semibold text-ink;
+    @apply mt-10 font-editorial text-[1.45rem] leading-snug font-semibold text-nordic-deep;
   }
   .prose-bk h2 + *,
   .prose-bk h3 + * {
     margin-top: 0.6em;
   }
   .prose-bk strong {
-    @apply font-semibold text-ink;
+    @apply font-semibold text-nordic-deep;
   }
   .prose-bk a {
-    @apply font-medium text-brand-700 underline decoration-brand/40 decoration-2 underline-offset-[3px] transition-colors hover:text-ink hover:decoration-brand;
+    @apply font-medium text-nordic-teal underline decoration-nordic-teal/35 decoration-2 underline-offset-[3px] transition-colors hover:text-nordic-deep hover:decoration-nordic-teal;
     overflow-wrap: anywhere;
   }
   .prose-bk ul {
@@ -214,7 +213,7 @@
   }
   .prose-bk ul > li::before {
     content: "";
-    @apply absolute top-[0.72em] left-1.5 size-2 rounded-full bg-brand;
+    @apply absolute top-[0.72em] left-1.5 size-2 rounded-full bg-nordic-teal;
   }
   /* Numbered lists as steps: number in a circle, joined by a line */
   .prose-bk ol {
@@ -227,14 +226,14 @@
   }
   .prose-bk ol > li::before {
     content: counter(step);
-    @apply absolute top-0 left-0 grid size-9 place-items-center rounded-full bg-brand-50 text-[15px] font-semibold text-brand-700 ring-1 ring-brand/25;
+    @apply absolute top-0 left-0 grid size-9 place-items-center rounded-full border border-nordic-border bg-white font-fmono text-[14px] text-nordic-teal;
   }
   .prose-bk ol > li:not(:last-child)::after {
     content: "";
-    @apply absolute top-10.5 -bottom-3 left-[17px] w-0.5 rounded-full bg-brand/15;
+    @apply absolute top-10.5 -bottom-3 left-[17px] w-px bg-nordic-border;
   }
   .prose-bk blockquote {
-    @apply rounded-2xl border-l-4 border-brand bg-brand-50/70 px-6 py-5 text-ink;
+    @apply rounded-editorial border border-nordic-border bg-white px-7 py-6 font-editorial text-[1.2rem] leading-relaxed text-nordic-deep italic;
   }
   .prose-bk h2 {
     scroll-margin-top: 7rem;
@@ -242,7 +241,7 @@
   /* Information pages: a short accent line above each section heading */
   .prose-page h2::before {
     content: "";
-    @apply mb-4 block h-1 w-10 rounded-full bg-gradient-to-r from-brand to-accent;
+    @apply mb-4 block h-[3px] w-8 rounded-full bg-coral;
   }
   .prose-page h2 {
     @apply mt-14;
@@ -256,16 +255,16 @@
   }
   .prose-bk th,
   .prose-bk td {
-    @apply border-b border-ink/10 px-3 py-2.5 text-left align-top;
+    @apply border-b border-nordic-border px-3 py-2.5 text-left align-top;
   }
   .prose-bk th {
-    @apply bg-brand-50 font-semibold text-ink;
+    @apply bg-nordic-linen font-semibold text-nordic-deep;
   }
   .prose-bk img {
-    @apply my-8 h-auto w-full rounded-2xl shadow-soft;
+    @apply my-8 h-auto w-full rounded-editorial border border-nordic-border;
   }
   .prose-bk img.inline-img {
-    @apply my-2 rounded-full shadow-none;
+    @apply my-2 rounded-full border-0;
   }
   .prose-bk p:has(> img) {
     @apply my-0;

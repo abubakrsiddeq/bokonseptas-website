@@ -4,18 +4,21 @@ import { ChevronDown } from "@/components/icons";
 export function Faq({ items }: { items: { q: string; html: string }[] }) {
   return (
     <section className="mt-16" aria-labelledby="faq-title">
-      <h2 id="faq-title" className="text-[1.65rem] leading-tight font-semibold text-ink">
+      <span className="kicker">FAQ</span>
+      <h2 id="faq-title" className="mt-2 font-editorial text-[1.9rem] leading-tight font-semibold text-nordic-deep">
         Ofte stilte spørsmål
       </h2>
       <div className="mt-6 space-y-3">
         {items.map((f) => (
           <details
             key={f.q}
-            className="group rounded-2xl bg-white px-5 py-4 ring-1 ring-ink/[0.08] transition-shadow open:shadow-soft md:px-6"
+            className="group rounded-2xl border border-nordic-border bg-white px-5 py-4 transition-colors open:border-nordic-teal/40 md:px-6"
           >
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[16.5px] font-semibold text-ink [&::-webkit-details-marker]:hidden">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold text-nordic-deep [&::-webkit-details-marker]:hidden">
               {f.q}
-              <ChevronDown size={20} className="shrink-0 text-brand-700 transition-transform duration-300 group-open:rotate-180" />
+              <span className="grid size-8 shrink-0 place-items-center rounded-full bg-brand-50 text-nordic-teal">
+                <ChevronDown size={18} className="transition-transform duration-300 group-open:rotate-180" />
+              </span>
             </summary>
             <p className="prose-bk mt-3 !text-[16px]" dangerouslySetInnerHTML={{ __html: f.html }} />
           </details>

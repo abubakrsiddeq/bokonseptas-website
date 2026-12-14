@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import { Poppins } from "next/font/google";
+import { editorialFonts } from "@/components/site/fonts";
 import "./(site)/globals.css";
-
-const poppins = Poppins({ subsets: ["latin"], weight: ["400", "600"], variable: "--font-poppins" });
 
 export const metadata: Metadata = {
   title: "Siden finnes ikke - BO KONSEPT AS",
@@ -12,14 +10,14 @@ export const metadata: Metadata = {
 
 export default function GlobalNotFound() {
   return (
-    <html lang="nb" className={poppins.variable}>
+    <html lang="nb" className={editorialFonts}>
       <body>
-        <main className="relative isolate grid min-h-svh place-items-center overflow-hidden bg-cream px-6 py-20 text-center">
-          <div aria-hidden="true" className="absolute -top-40 right-[-10%] -z-10 size-[560px] rounded-full bg-[radial-gradient(circle_at_center,rgb(78_180_178/0.22),transparent_65%)]" />
+        <main className="grid min-h-svh place-items-center px-6 py-20 text-center">
           <div>
-            <p className="text-[clamp(5rem,3rem+8vw,9rem)] leading-none font-semibold text-brand/30">404</p>
-            <h1 className="mt-4 text-[clamp(1.8rem,1.3rem+2vw,2.6rem)] font-semibold text-ink">Siden finnes ikke</h1>
-            <p className="mx-auto mt-4 max-w-md">
+            <p className="font-editorial text-[clamp(5rem,3rem+8vw,9rem)] leading-none font-semibold text-nordic-teal/25">404</p>
+            <span className="eyebrow mt-6">Bo Konsept AS</span>
+            <h1 className="page-title mt-5">Siden finnes ikke</h1>
+            <p className="mx-auto mt-4 max-w-md text-nordic-muted">
               Siden du leter etter er flyttet eller finnes ikke lenger.
             </p>
             <div className="mt-9 flex flex-wrap justify-center gap-3">

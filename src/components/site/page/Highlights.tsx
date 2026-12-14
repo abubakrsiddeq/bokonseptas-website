@@ -15,43 +15,48 @@ export function Highlights({
 }) {
   const strip = variant === "strip";
   const basis = strip
-    ? "basis-full sm:basis-[calc(50%-0.625rem)] lg:basis-[calc(33.333%-0.84rem)]"
+    ? "basis-full sm:basis-[calc(50%-0.75rem)] lg:basis-[calc(33.333%-1rem)]"
     : "basis-full sm:basis-[calc(50%-0.5rem)]";
 
   return (
     <section
       aria-label={title ? undefined : "Høydepunkter"}
       aria-labelledby={title ? "hl-title" : undefined}
-      className={strip ? `relative z-10 ${title ? "pt-16 md:pt-20" : "-mt-8 md:-mt-12"}` : "my-10"}
+      className={strip ? "border-y border-nordic-border bg-nordic-linen py-16 md:py-20" : "my-10"}
     >
       <div className={strip ? "container-x" : ""}>
         {title && (
-          <h2 id="hl-title" data-reveal className={strip ? "section-title mb-10 text-center" : "mb-6 text-[1.65rem] font-semibold text-ink"}>
+          <h2
+            id="hl-title"
+            data-reveal
+            className={strip ? "section-title mb-10" : "mb-6 font-editorial text-[1.9rem] leading-tight font-semibold text-nordic-deep"}
+          >
             {title}
           </h2>
         )}
-        <ul className={`flex flex-wrap justify-center ${strip ? "gap-5" : "gap-4"}`}>
+        <ul className={`flex flex-wrap ${strip ? "gap-6" : "gap-4"}`}>
           {items.map((h, i) => (
             <li
               key={h.title}
               data-reveal
               style={delay(i % 3)}
-              className={`group ${basis} flex items-start gap-4 rounded-3xl bg-white p-5 shadow-soft sm:block sm:p-6 ring-1 ring-ink/[0.06] transition duration-500 ease-out-soft hover:-translate-y-1.5 hover:shadow-lift ${strip ? "md:p-7" : ""}`}
+              className={`card card-hover ${basis} flex flex-col gap-3 ${strip ? "p-7" : "p-6"}`}
             >
-              {h.icon.startsWith("/img/") ? (
-                // illustration from the home page ("Hvorfor velge oss?")
-                <span className="grid size-14 shrink-0 place-items-center rounded-full sm:size-18 bg-brand-50 ring-4 ring-brand-50/50 transition-transform duration-500 ease-out-soft group-hover:scale-110">
-                  <PageIcon name={h.icon} size={28} />
-                </span>
-              ) : (
-                <span className="grid size-12 shrink-0 place-items-center rounded-2xl sm:size-13 bg-gradient-to-br from-brand to-[#6bd6d4] text-white shadow-glow transition-transform duration-500 ease-out-soft group-hover:scale-105 group-hover:-rotate-3">
-                  <PageIcon name={h.icon} size={24} />
-                </span>
-              )}
-              <div>
-                <h3 className="text-[1.1rem] leading-snug font-semibold text-ink sm:mt-5">{h.title}</h3>
-                <p className="mt-1.5 text-[15px] leading-relaxed text-ink-soft sm:mt-2" dangerouslySetInnerHTML={{ __html: h.html }} />
+              <div className="flex items-center justify-between">
+                {h.icon.startsWith("/img/") ? (
+                  // illustration from the home page ("Hvorfor velge oss?")
+                  <span className="grid size-12 place-items-center rounded-full bg-brand-50">
+                    <PageIcon name={h.icon} size={22} />
+                  </span>
+                ) : (
+                  <span className="grid size-11 place-items-center rounded-xl bg-brand-50 text-nordic-teal">
+                    <PageIcon name={h.icon} size={22} />
+                  </span>
+                )}
+                <span className="font-fmono text-xs text-nordic-muted">{String(i + 1).padStart(2, "0")}</span>
               </div>
+              <h3 className="font-editorial text-xl leading-snug font-semibold text-nordic-deep">{h.title}</h3>
+              <p className="text-sm leading-relaxed text-nordic-muted" dangerouslySetInnerHTML={{ __html: h.html }} />
             </li>
           ))}
         </ul>

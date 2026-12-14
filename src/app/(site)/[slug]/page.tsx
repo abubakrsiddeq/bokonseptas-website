@@ -12,6 +12,7 @@ import { InfoHero, SummaryCard } from "@/components/site/page/InfoHero";
 import { RelatedCards } from "@/components/site/page/RelatedCards";
 import { MobileToc, TocNav } from "@/components/site/page/Toc";
 import { PostCard } from "@/components/site/PostCard";
+import { SectionHeader } from "@/components/site/ui";
 import type { TocItem } from "@/lib/markdown";
 import { ogSrc } from "@/lib/images";
 import { pageTitle, siteOg } from "@/lib/meta";
@@ -146,11 +147,11 @@ function WithToc({ toc, aside, children }: { toc: TocItem[]; aside?: React.React
 
 function HelpCard() {
   return (
-    <div className="rounded-3xl bg-ink p-6 text-white shadow-lift">
-      <p className="font-semibold">Spørsmål?</p>
-      <p className="mt-1.5 text-[14px] leading-relaxed text-white/70">Vi hjelper deg gjerne.</p>
-      <div className="mt-4 space-y-2.5 text-[14px]">
-        <a href={SITE.phoneHref} className="flex items-center gap-2.5 text-white/90 transition-colors hover:text-white">
+    <div className="rounded-editorial bg-nordic-deep p-6 text-white">
+      <p className="font-editorial text-xl font-semibold">Spørsmål?</p>
+      <p className="mt-1.5 text-sm leading-relaxed text-white/75">Vi hjelper deg gjerne.</p>
+      <div className="mt-4 space-y-2.5 border-t border-white/15 pt-4 text-sm">
+        <a href={SITE.phoneHref} className="flex items-center gap-2.5 text-white/90 tabular-nums transition-colors hover:text-white">
           <Phone size={16} className="text-brand-300" />
           {SITE.phone}
         </a>
@@ -188,8 +189,11 @@ function InfoPage({ page }: { page: Page }) {
             )}
             {after && <div className={prose} dangerouslySetInnerHTML={{ __html: after }} />}
             {page.faq.length > 0 && <Faq items={page.faq} />}
-            <p className="mt-12 border-t border-ink/10 pt-6 text-[14px] text-ink/55">
-              Sist oppdatert <time dateTime={page.updated}>{formatDate(page.updated)}</time>
+            <p className="mt-12 border-t border-nordic-border pt-6 text-sm text-nordic-muted">
+              Sist oppdatert{" "}
+              <time dateTime={page.updated} className="font-fmono text-xs tabular-nums">
+                {formatDate(page.updated)}
+              </time>
             </p>
           </WithToc>
         </div>
@@ -234,29 +238,29 @@ function PostPage({ post }: { post: Post }) {
     <>
       <JsonLd data={jsonLd} />
       <PageHero title={post.title} crumbs={[{ label: "Siste nytt", href: "/siste-nytt/" }]}>
-        <span className="rise mt-6 inline-flex rounded-full bg-white px-3.5 py-1.5 text-[13px] font-semibold text-brand-700 shadow-sm ring-1 ring-brand/20">
-          {post.category}
-        </span>
+        <span className="rise eyebrow mt-6">{post.category}</span>
       </PageHero>
 
       <article className="pb-4">
         <div className="container-x">
-          <div className="rise -mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-[14.5px] text-ink/60 md:-mt-8">
+          <div className="rise -mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-nordic-muted md:-mt-6">
             <span className="flex items-center gap-2">
-              <UserIcon size={17} className="text-brand" />
+              <UserIcon size={16} className="text-nordic-teal" />
               {post.author}
             </span>
             <span className="flex items-center gap-2">
-              <Calendar size={17} className="text-brand" />
-              <time dateTime={post.date}>{formatDate(post.date)}</time>
+              <Calendar size={16} className="text-nordic-teal" />
+              <time dateTime={post.date} className="font-fmono text-xs tabular-nums">
+                {formatDate(post.date)}
+              </time>
             </span>
             <span className="flex items-center gap-2">
-              <Clock size={17} className="text-brand" />
+              <Clock size={16} className="text-nordic-teal" />
               {post.readingMinutes} min lesetid
             </span>
           </div>
 
-          <div className="rise mt-10 overflow-hidden rounded-[2rem] bg-brand-50 shadow-lift">
+          <div className="rise mt-10 overflow-hidden rounded-editorial border border-nordic-border bg-nordic-linen shadow-sm">
             <Img
               src={post.image}
               alt={post.title}
@@ -273,15 +277,18 @@ function PostPage({ post }: { post: Post }) {
               <div className="prose-bk" dangerouslySetInnerHTML={{ __html: post.html }} />
 
               {post.updated.slice(0, 10) !== post.date.slice(0, 10) && (
-                <p className="mt-10 text-[14px] text-ink/55">
-                  Sist oppdatert <time dateTime={post.updated}>{formatDate(post.updated)}</time>
+                <p className="mt-10 text-sm text-nordic-muted">
+                  Sist oppdatert{" "}
+                  <time dateTime={post.updated} className="font-fmono text-xs tabular-nums">
+                    {formatDate(post.updated)}
+                  </time>
                 </p>
               )}
 
               {post.tags.length > 0 && (
-                <ul className="mt-14 flex flex-wrap gap-2 border-t border-ink/10 pt-8" aria-label="Stikkord">
+                <ul className="mt-14 flex flex-wrap gap-2 border-t border-nordic-border pt-8" aria-label="Stikkord">
                   {post.tags.map((t) => (
-                    <li key={t} className="rounded-full bg-brand-50 px-3.5 py-1.5 text-[13.5px] font-medium text-brand-700">
+                    <li key={t} className="rounded-full border border-nordic-border bg-white px-3.5 py-1.5 text-[13px] font-medium text-nordic-deep">
                       #{t}
                     </li>
                   ))}
@@ -290,7 +297,7 @@ function PostPage({ post }: { post: Post }) {
 
               <Link
                 href="/siste-nytt/"
-                className="group mt-10 inline-flex items-center gap-2 font-semibold text-brand-700"
+                className="group mt-10 inline-flex items-center gap-2 text-sm font-semibold text-nordic-teal transition-colors hover:text-nordic-deep"
               >
                 <ArrowLeft size={18} className="transition-transform group-hover:-translate-x-1" />
                 Siste nytt
@@ -303,12 +310,10 @@ function PostPage({ post }: { post: Post }) {
       <CtaBox kind="bth" />
 
       {more.length > 0 && (
-        <section className="bg-cream py-20 md:py-24">
+        <section className="border-y border-nordic-border bg-nordic-linen py-16 md:py-20">
           <div className="container-x">
-            <h2 data-reveal className="section-title">
-              Siste artikler
-            </h2>
-            <div className="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+            <SectionHeader kicker="Siste nytt" title="Siste artikler" />
+            <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
               {more.map((p, i) => (
                 <PostCard key={p.slug} post={p} index={i} />
               ))}

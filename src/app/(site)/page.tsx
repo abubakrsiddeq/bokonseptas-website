@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   return (
-    <div className="bg-nordic-alabaster font-jakarta text-nordic-ink">
+    <div className="text-nordic-ink">
       <Hero />
       <Audience />
       <About />

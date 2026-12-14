@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Poppins } from "next/font/google";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { RevealObserver } from "@/components/site/RevealObserver";
@@ -11,13 +10,6 @@ import { siteOg } from "@/lib/meta";
 import { graph, organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 import "./globals.css";
-
-const poppins = Poppins({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-  variable: "--font-poppins",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -49,7 +41,7 @@ export const viewport: Viewport = {
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="nb" className={`${poppins.variable} ${editorialFonts}`} suppressHydrationWarning>
+    <html lang="nb" className={editorialFonts} suppressHydrationWarning>
       <head>
         {/* Enables scroll-reveal animations only when JavaScript runs */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
@@ -58,7 +50,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <body>
         <a
           href="#innhold"
-          className="sr-only rounded-xl bg-ink text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2.5"
+          className="sr-only rounded-xl bg-nordic-deep text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2.5"
         >
           Hopp til innhold
         </a>

@@ -1,45 +1,60 @@
+import Link from "next/link";
 import type { CSSProperties } from "react";
+import { ChevronRight } from "@/components/icons";
 
 /** Stagger delay for [data-reveal] elements: delay(2) → 180ms */
 export const delay = (n: number) => ({ "--d": n }) as CSSProperties;
 
-export function SectionHeader({
-  eyebrow,
-  title,
-  subtitle,
-  align = "center",
-  id,
-}: {
-  eyebrow?: string;
-  title: string;
-  subtitle?: string;
-  align?: "center" | "left";
-  id?: string;
-}) {
+/** "Hjem › …" trail at the top of a page. The last item is the current page. */
+export function Breadcrumbs({ items }: { items: { label: string; href?: string }[] }) {
   return (
-    <div
-      data-reveal
-      className={align === "center" ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}
-    >
-      {eyebrow && <span className="eyebrow mb-3">{eyebrow}</span>}
-      <h2 id={id} className="section-title">
-        {title}
-      </h2>
-      {subtitle && <p className="mt-3 text-[17px] text-ink-soft">{subtitle}</p>}
-    </div>
+    <nav aria-label="Brødsmuler" className="rise">
+      <ol className="flex flex-wrap items-center gap-1.5 text-sm text-nordic-muted">
+        <li>
+          <Link href="/" className="transition-colors hover:text-nordic-deep">
+            Hjem
+          </Link>
+        </li>
+        {items.map((c) => (
+          <li key={c.label} className="flex items-center gap-1.5">
+            <ChevronRight size={14} className="text-nordic-muted/60" />
+            {c.href ? (
+              <Link href={c.href} className="transition-colors hover:text-nordic-deep">
+                {c.label}
+              </Link>
+            ) : (
+              <span aria-current="page" className="text-nordic-deep">
+                {c.label}
+              </span>
+            )}
+          </li>
+        ))}
+      </ol>
+    </nav>
   );
 }
 
-/** Decorative dotted grid used behind images */
-export function Dots({ className = "" }: { className?: string }) {
+/** Kicker + heading (+ optional text) at the top of a section */
+export function SectionHeader({
+  kicker,
+  title,
+  text,
+  id,
+  className = "",
+}: {
+  kicker?: string;
+  title: string;
+  text?: string;
+  id?: string;
+  className?: string;
+}) {
   return (
-    <svg aria-hidden="true" className={className} width="120" height="120" viewBox="0 0 120 120">
-      <defs>
-        <pattern id="bk-dots" width="15" height="15" patternUnits="userSpaceOnUse">
-          <circle cx="2" cy="2" r="2" fill="currentColor" />
-        </pattern>
-      </defs>
-      <rect width="120" height="120" fill="url(#bk-dots)" />
-    </svg>
+    <div data-reveal className={`flex flex-col gap-2 ${className}`}>
+      {kicker && <span className="kicker">{kicker}</span>}
+      <h2 id={id} className="section-title">
+        {title}
+      </h2>
+      {text && <p className="mt-1 max-w-2xl text-base text-nordic-muted">{text}</p>}
+    </div>
   );
 }
