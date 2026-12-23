@@ -1,5 +1,14 @@
 // Company details and navigation, shared by header, footer, contact page and SEO.
 
+// Official profiles: shown as icons in the footer and listed as "sameAs" in the
+// Organization structured data. Only add real URLs.
+export const SOCIAL = [
+  { label: "LinkedIn", icon: "linkedin", href: "https://www.linkedin.com/company/bokonseptas" },
+  { label: "Facebook", icon: "facebook", href: "https://www.facebook.com/people/Bo-Konsept-As/61591745447677/" },
+  { label: "Instagram", icon: "instagram", href: "https://www.instagram.com/bokonseptas.no/" },
+  { label: "TikTok", icon: "tiktok", href: "https://www.tiktok.com/@bokonseptas" },
+] as const;
+
 export const SITE = {
   name: "BO KONSEPT AS",
   shortName: "Bo Konsept AS",
@@ -18,14 +27,8 @@ export const SITE = {
     country: "Norway",
   },
   orgNumber: "936 012 213",
-  // Official profiles of the company (LinkedIn, Facebook, YouTube, Brønnøysund …).
-  // Listed as "sameAs" in the Organization structured data. Only add real URLs.
-  sameAs: [
-    "https://www.linkedin.com/company/bokonseptas",
-    "https://www.facebook.com/people/Bo-Konsept-As/61591745447677/",
-    "https://www.instagram.com/bokonseptas.no/",
-    "https://www.tiktok.com/@bokonseptas",
-  ] as string[],
+  // Profiles listed as "sameAs" in the Organization structured data
+  sameAs: SOCIAL.map((s) => s.href) as string[],
 } as const;
 
 export type NavItem = {

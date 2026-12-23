@@ -1,7 +1,9 @@
-import { FOOTER_LEGAL, FOOTER_NAV, FOOTER_SERVICES, SITE } from "@/lib/site";
+import { FOOTER_LEGAL, FOOTER_NAV, FOOTER_SERVICES, SITE, SOCIAL } from "@/lib/site";
 import { SmartLink } from "@/components/SmartLink";
 import { Img } from "@/components/Img";
-import { ArrowRight, Mail, MapPin, Phone } from "@/components/icons";
+import { ArrowRight, Facebook, Instagram, Linkedin, Mail, MapPin, Phone, Tiktok } from "@/components/icons";
+
+const SOCIAL_ICONS = { linkedin: Linkedin, facebook: Facebook, instagram: Instagram, tiktok: Tiktok };
 import { ConsentSettingsButton } from "@/components/site/CookieBanner";
 
 const link = "text-sm text-nordic-muted transition-colors hover:text-nordic-deep";
@@ -28,6 +30,25 @@ export function Footer() {
               Kontakt oss
               <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
             </SmartLink>
+            <ul aria-label="Følg oss" className="flex items-center gap-2.5">
+              {SOCIAL.map((s) => {
+                const Icon = SOCIAL_ICONS[s.icon];
+                return (
+                  <li key={s.label}>
+                    <a
+                      href={s.href}
+                      target="_blank"
+                      rel="noopener noreferrer me"
+                      aria-label={`${SITE.shortName} på ${s.label}`}
+                      title={s.label}
+                      className="grid size-10 place-items-center rounded-full border border-nordic-border text-nordic-deep transition-colors hover:border-nordic-teal hover:bg-nordic-teal hover:text-white"
+                    >
+                      <Icon size={18} />
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
 
           <FooterCol title="Navigasjon">
