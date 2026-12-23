@@ -3,16 +3,17 @@ title: "Informasjonskapsler"
 seoTitle: "Informasjonskapsler på bokonseptas.no"
 description: "Hvilke informasjonskapsler og hvilken lokal lagring bokonseptas.no bruker, og hvordan du kan slette eller blokkere dem."
 intro: "Hvilke informasjonskapsler nettstedet bruker, og hvordan du styrer dem."
-updated: "2026-12-09"
+updated: "2026-12-23"
 kind: "legal"
 cta: "none"
 summary:
   - "Bo Konsept AS setter ingen egne informasjonskapsler."
-  - "Chat, video og kart fra andre kan sette informasjonskapsler."
-  - "Du kan slette eller blokkere dem i nettleseren."
+  - "Chat og kart fra andre lastes bare når du sier ja."
+  - "Du kan endre valget ditt når som helst."
 related:
   - "personvern"
-  - "kontakt-oss"
+  - "personverngrunnlag"
+  - "samsvarsoversikt"
 ---
 
 ## Hva er informasjonskapsler?
@@ -23,17 +24,25 @@ Informasjonskapsler (cookies) er små tekstfiler som lagres i nettleseren din. L
 
 Bo Konsept AS setter ingen egne informasjonskapsler på bokonseptas.no, og vi bruker ikke analyseverktøy eller annonsesporing.
 
+Valget du gjør i banneret om informasjonskapsler, lagres i nettleseren din (lokal lagring med navnet «bk-consent»), slik at vi ikke spør på nytt ved hvert besøk. Dette er nødvendig for å huske valget og krever ikke samtykke.
+
 På sidene om Bo Trygt Hjemme husker nettleseren om du har valgt norsk eller engelsk (lokal lagring med navnet «bth-lang»). Valget forlater ikke enheten din.
 
 ## Informasjonskapsler fra andre
 
 | Tjeneste | Når | Formål |
 | --- | --- | --- |
-| Tawk.to (chat) | Når chatten lastes inn | Holde chatsamtalen i gang og huske den mellom sider |
+| Tawk.to (chat) | Bare når du har sagt ja til chatten | Holde chatsamtalen i gang og huske den mellom sider |
 | YouTube (Google) | Først når du starter videoen på forsiden | Spille av videoen |
-| Google Maps | Når kartet på kontaktsiden vises | Vise kartet |
+| Google Maps | Bare når du har sagt ja til kartet på kontaktsiden | Vise kartet |
+
+Ingen av disse lastes før du har sagt ja eller selv trykket på avspillingsknappen. Det er like enkelt å si nei som å si ja.
 
 Les mer i [Tawk.tos personvernerklæring](https://www.tawk.to/privacy-policy/) og [Googles personvernerklæring](https://policies.google.com/privacy).
+
+## Slik endrer du valget ditt
+
+Du kan endre eller trekke tilbake valget ditt når som helst under [Cookie-innstillinger](#cookie-innstillinger). Lenken finnes også nederst på alle sidene. Trekker du tilbake samtykket til chatten, sletter vi informasjonskapslene fra Tawk.to i nettleseren din og laster siden på nytt.
 
 ## Slik sletter eller blokkerer du informasjonskapsler
 

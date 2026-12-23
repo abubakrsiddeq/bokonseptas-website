@@ -70,6 +70,14 @@ const jsonLd = graph(
     inLanguage: ["nb", "en"],
     installUrl: [PLAY_URL, APP_STORE_URL],
     sameAs: [PLAY_URL, APP_STORE_URL],
+    // Free for everyone in Norway
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "NOK",
+      availability: "https://schema.org/InStock",
+      eligibleRegion: { "@type": "Country", name: "NO" },
+    },
     publisher: { "@type": "Organization", "@id": ORG_ID, name: "Bo Konsept AS", url: SITE.url, email: SITE.email },
     creator: { "@type": "Organization", name: "BKR Tech Solutions", url: "https://bkrtechsolutions.com.pk" },
   },

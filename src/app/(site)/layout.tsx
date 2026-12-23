@@ -3,6 +3,7 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { RevealObserver } from "@/components/site/RevealObserver";
 import { TawkTo } from "@/components/site/TawkTo";
+import { CookieBanner } from "@/components/site/CookieBanner";
 import { editorialFonts } from "@/components/site/fonts";
 import { Img } from "@/components/Img";
 import { JsonLd } from "@/components/JsonLd";
@@ -69,6 +70,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <RevealObserver />
         <TawkTo />
+        <CookieBanner />
       </body>
     </html>
   );

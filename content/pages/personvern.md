@@ -3,18 +3,18 @@ title: "Personvernerklæring"
 seoTitle: "Personvernerklæring for bokonseptas.no"
 description: "Slik behandler Bo Konsept AS personopplysninger når du besøker bokonseptas.no, sender oss en melding eller bruker chatten."
 intro: "Slik behandler vi personopplysninger når du besøker bokonseptas.no."
-updated: "2026-12-09"
+updated: "2026-12-23"
 kind: "legal"
 cta: "none"
 summary:
   - "Vi bruker ikke analyseverktøy eller annonsesporing."
   - "Kontaktskjemaet behandler navn, e-post, telefonnummer og meldingen din."
-  - "Chatten kommer fra Tawk.to. Video og kart kommer fra Google."
+  - "Chat (Tawk.to) og kart (Google) lastes bare når du sier ja."
   - "Du har rett til innsyn, retting og sletting."
 related:
+  - "personverngrunnlag"
   - "informasjonskapsler"
   - "botrygthjemme-personvernerklaering"
-  - "kontakt-oss"
 ---
 
 ## Behandlingsansvarlig
@@ -33,12 +33,12 @@ Behandlingsgrunnlaget er vår berettigede interesse i å besvare henvendelser og
 
 ## Chat
 
-Nettstedet har en chat fra Tawk.to. Chatten lastes inn når du begynner å bruke siden, eller etter noen sekunder. Det du skriver i chatten, behandles av Tawk.to på våre vegne. Tawk.to bruker informasjonskapsler og lokal lagring for at chatten skal fungere. Les mer i [Tawk.tos personvernerklæring](https://www.tawk.to/privacy-policy/).
+Nettstedet har en chat fra Tawk.to. Chatten lastes bare hvis du har sagt ja til den, i banneret om informasjonskapsler eller ved å trykke «Start chat». Det du skriver i chatten, behandles av Tawk.to på våre vegne. Tawk.to bruker informasjonskapsler og lokal lagring for at chatten skal fungere. Les mer i [Tawk.tos personvernerklæring](https://www.tawk.to/privacy-policy/).
 
 ## Video og kart
 
 - **YouTube:** Videoen på forsiden lastes først når du trykker på avspillingsknappen. Den hentes da fra youtube-nocookie.com, og Google får opplysninger som IP-adressen din.
-- **Google Maps:** Kartet på kontaktsiden hentes fra Google. Google får da opplysninger som IP-adressen din og kan sette informasjonskapsler.
+- **Google Maps:** Kartet på kontaktsiden hentes fra Google bare hvis du har sagt ja til det. Google får da opplysninger som IP-adressen din og kan sette informasjonskapsler.
 
 ## Drift av nettstedet
 
@@ -48,7 +48,9 @@ Vi bruker ikke analyseverktøy eller annonsesporing på nettstedet.
 
 ## Informasjonskapsler
 
-Les om informasjonskapslene på siden under [Informasjonskapsler](/informasjonskapsler/).
+Les om informasjonskapslene på siden under [Informasjonskapsler](/informasjonskapsler/). Du kan endre valget ditt når som helst under [Cookie-innstillinger](#cookie-innstillinger).
+
+Hvilket rettslig grunnlag vi har for hver behandling, står samlet under [Personverngrunnlag](/personverngrunnlag/).
 
 ## Dine rettigheter
 

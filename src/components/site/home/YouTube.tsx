@@ -37,6 +37,7 @@ export function VideoCard({ id, title, source, subtitle }: { id: string; title: 
         <span className="flex flex-col">
           <span className="font-editorial text-xl font-semibold">Bo trygt hjemme</span>
           <span className="text-xs text-white/80">{subtitle}</span>
+          <span className="mt-1 text-[11px] text-white/60">Videoen lastes fra YouTube når du trykker play.</span>
         </span>
       </span>
     </button>

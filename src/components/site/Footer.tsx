@@ -2,6 +2,7 @@ import { FOOTER_LEGAL, FOOTER_NAV, FOOTER_SERVICES, SITE } from "@/lib/site";
 import { SmartLink } from "@/components/SmartLink";
 import { Img } from "@/components/Img";
 import { ArrowRight, Mail, MapPin, Phone } from "@/components/icons";
+import { ConsentSettingsButton } from "@/components/site/CookieBanner";
 
 const link = "text-sm text-nordic-muted transition-colors hover:text-nordic-deep";
 
@@ -64,6 +65,9 @@ export function Footer() {
                 )}
               </li>
             ))}
+            <li>
+              <ConsentSettingsButton className={`${link} cursor-pointer text-left`} />
+            </li>
           </FooterCol>
 
           <FooterCol title="Kontakt" className="col-span-2 md:col-span-1">

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/site/ContactForm";
+import { ConsentMap } from "@/components/site/ConsentMap";
 import { ArrowRight, Compass, External, List, Lock, Mail, MapPin, Phone } from "@/components/icons";
 import { SmartLink } from "@/components/SmartLink";
 import { Breadcrumbs, delay } from "@/components/site/ui";
@@ -139,12 +140,10 @@ export default function ContactPage() {
 
           <aside className="grid gap-5 lg:sticky lg:top-28">
             <div data-reveal className="card overflow-hidden">
-              <iframe
+              <ConsentMap
                 title={`Kart: ${SITE.address.street}, ${SITE.address.city}`}
                 src={`https://maps.google.com/maps?q=${MAP_QUERY}&t=m&z=14&output=embed&iwloc=near`}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                className="block h-72 w-full border-0 grayscale-[0.35] lg:h-80"
+                address={`${SITE.address.street},\n${SITE.address.postalCode} ${SITE.address.city}`}
               />
               <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-t border-nordic-border p-5">
                 <div className="text-sm leading-relaxed">

@@ -20,7 +20,12 @@ export const SITE = {
   orgNumber: "936 012 213",
   // Official profiles of the company (LinkedIn, Facebook, YouTube, Brønnøysund …).
   // Listed as "sameAs" in the Organization structured data. Only add real URLs.
-  sameAs: [] as string[],
+  sameAs: [
+    "https://www.linkedin.com/company/bokonseptas",
+    "https://www.facebook.com/people/Bo-Konsept-As/61591745447677/",
+    "https://www.instagram.com/bokonseptas.no/",
+    "https://www.tiktok.com/@bokonseptas",
+  ] as string[],
 } as const;
 
 export type NavItem = {
@@ -80,11 +85,11 @@ export const FOOTER_SERVICES = [
 
 // Items without href are shown as plain text until their page exists.
 export const FOOTER_LEGAL: { label: string; href?: string }[] = [
-  { label: "Samsvarsoversikt" },
-  { label: "Bruksvilkår" },
+  { label: "Samsvarsoversikt", href: "/samsvarsoversikt/" },
+  { label: "Bruksvilkår", href: "/bruksvilkar/" },
   { label: "Personvernerklæring", href: "/personvern/" },
   { label: "Informasjonskapsler", href: "/informasjonskapsler/" },
-  { label: "Personverngrunnlag" },
+  { label: "Personverngrunnlag", href: "/personverngrunnlag/" },
 ];
 
 // Paths of routes that live under the Bo Trygt Hjemme root layout. Links between
