@@ -9,7 +9,7 @@ import { WhyUs } from "@/components/site/home/WhyUs";
 import { siteOg } from "@/lib/meta";
 import { SITE } from "@/lib/site";
 
-const TITLE = "Bo Konsept AS – velferdsteknologi og trygghet ved demens";
+const TITLE = "Bo Konsept AS | Trygghet i eget hjem ved demens";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

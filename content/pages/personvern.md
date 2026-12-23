@@ -1,7 +1,7 @@
 ---
 title: "Personvernerklæring"
-seoTitle: "Personvernerklæring for bokonseptas.no"
-description: "Slik behandler Bo Konsept AS personopplysninger når du besøker bokonseptas.no, sender oss en melding eller bruker chatten."
+seoTitle: "Personvernerklæring"
+description: "Slik behandler vi personopplysninger når du besøker bokonseptas.no, skriver til oss eller bruker chatten. Du kan når som helst be om innsyn og sletting."
 intro: "Slik behandler vi personopplysninger når du besøker bokonseptas.no."
 updated: "2026-12-23"
 kind: "legal"

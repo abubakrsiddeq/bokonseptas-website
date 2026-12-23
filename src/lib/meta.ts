@@ -10,7 +10,7 @@ type OpenGraph = NonNullable<Metadata["openGraph"]>;
 const SITE_OG = {
   type: "website",
   locale: "nb_NO",
-  siteName: SITE.name,
+  siteName: SITE.shortName,
   images: [{ url: "/brand/og-image.jpg", width: 1200, height: 630, alt: SITE.shortName }],
 } as const;
 
@@ -28,10 +28,10 @@ export const siteOg = (og: OpenGraph = {}) => ({ ...SITE_OG, ...og }) as OpenGra
 /** Open Graph for the Bo Trygt Hjemme pages. */
 export const bthOg = (og: OpenGraph = {}) => ({ ...BTH_OG, ...og }) as OpenGraph;
 
-const SUFFIX = ` - ${SITE.name}`;
+const SUFFIX = ` | ${SITE.shortName}`;
 
 /**
- * Page title for the "%s - BO KONSEPT AS" template. A title that would pass
+ * Page title for the "%s | Bo Konsept AS" template. A title that would pass
  * ~60 characters with the suffix is used on its own, so Google does not cut
  * off its keywords (Google shows the site name separately anyway).
  */

@@ -6,9 +6,9 @@ import { siteOg } from "@/lib/meta";
 import { getAllPosts } from "@/lib/posts";
 import { breadcrumbJsonLd, graph } from "@/lib/seo";
 
-const TITLE = "Fagartikler om demens og kognitiv svikt";
+const TITLE = "Siste nytt og fagartikler om demens";
 const DESCRIPTION =
-  "Fagartikler om demens, kognitiv svikt, velferdsteknologi og pårørendestøtte, skrevet av helsepersonell i Bo Konsept AS.";
+  "Artikler om demens og kognitiv svikt for pårørende og ansatte i helse- og omsorgstjenesten, med forskning, praktiske råd og nytt fra oss.";
 
 export const metadata: Metadata = {
   title: TITLE,

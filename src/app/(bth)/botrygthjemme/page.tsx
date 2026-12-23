@@ -11,12 +11,12 @@ import { SITE } from "@/lib/site";
 
 const META: BthMeta = {
   no: {
-    t: "Bo Trygt Hjemme – trygghetsapp med GPS ved demens",
-    d: "Bo Trygt Hjemme gir eldre og personer med kognitiv svikt trygghet hjemme – med nødknapp, sanntidsposisjon, samtaler og varsler til pårørende.",
+    t: "Bo Trygt Hjemme – gratis trygghetsapp med GPS ved demens",
+    d: "Nødvarsel, sanntidsposisjon og trygg innsjekk for eldre og personer med demens, med varsler til pårørende. Gratis i Norge, for Android og iPhone.",
   },
   en: {
-    t: "Bo Trygt Hjemme – safety app with GPS for dementia",
-    d: "Bo Trygt Hjemme helps seniors and people with cognitive impairment live safely at home – with an emergency button, live location, calls and alerts for family.",
+    t: "Bo Trygt Hjemme – free safety app with GPS for dementia",
+    d: "Emergency alerts, live location and safe check-in for older people and people with dementia, with alerts to family. Free in Norway on Android and iPhone.",
   },
 };
 

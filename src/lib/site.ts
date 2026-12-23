@@ -16,7 +16,7 @@ export const SITE = {
   url: "https://bokonseptas.no",
   // Default meta description (home page and pages without their own)
   description:
-    "Norsk-eid selskap drevet av helsepersonell med over 25 års erfaring. Vi lager trygghetsløsninger for personer med kognitiv svikt og demens.",
+    "Norsk-eid selskap drevet av helsepersonell med over 25 års erfaring. Vi står bak appen Bo Trygt Hjemme og hjelper familier og kommuner når noen får demens.",
   email: "post@bokonseptas.no",
   phone: "458 07 438",
   phoneHref: "tel:+4745807438",

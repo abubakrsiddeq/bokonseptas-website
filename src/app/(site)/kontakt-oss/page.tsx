@@ -12,7 +12,7 @@ import { abs, breadcrumbJsonLd, graph, ORG_ID, WEBSITE_ID } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
 const DESCRIPTION =
-  "Ring 458 07 438 eller send e-post til post@bokonseptas.no. Bo Konsept AS, Kristian Bogneruds vei 43, 0956 Oslo.";
+  "Ring 458 07 438, send e-post til post@bokonseptas.no eller bruk skjemaet. Vi svarer på spørsmål om tjenestene, appen og samarbeid med kommuner.";
 
 export const metadata: Metadata = {
   title: "Kontakt oss",

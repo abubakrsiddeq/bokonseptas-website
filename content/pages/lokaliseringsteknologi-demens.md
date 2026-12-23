@@ -1,7 +1,7 @@
 ---
 title: "Lokaliseringsteknologi og GPS ved demens"
-seoTitle: "GPS og lokaliseringsteknologi ved demens – en guide"
-description: "Hva er lokaliseringsteknologi, hvem kan ha nytte av det, og hva sier loven om GPS for personer med demens? En praktisk guide for pårørende og kommuner."
+seoTitle: "GPS og lokaliseringsteknologi ved demens"
+description: "Når kan en person med demens bruke GPS, hvem bestemmer, og hva sier § 4-6 a? En praktisk guide for pårørende, ansatte og kommuner."
 intro: "En praktisk guide for pårørende, ansatte og kommuner: muligheter, etikk, regelverk og hvordan dere velger riktig løsning."
 updated: "2026-12-09"
 kind: "article"

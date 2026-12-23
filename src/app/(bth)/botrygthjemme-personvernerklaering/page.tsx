@@ -12,12 +12,12 @@ import { breadcrumbJsonLd, graph } from "@/lib/seo";
 
 const META: BthMeta = {
   no: {
-    t: "Personvernerklæring – Bo Trygt Hjemme",
-    d: "Denne siden forklarer hvordan Bo Trygt Hjemme samler inn, bruker, lagrer og beskytter personopplysninger i appen.",
+    t: "Personvernerklæring for appen Bo Trygt Hjemme",
+    d: "Appen Bo Trygt Hjemme behandler blant annet posisjon. Her står hva som samles inn, hva det brukes til, hvor lenge det lagres og hvilke rettigheter du har.",
   },
   en: {
-    t: "Privacy Policy – Bo Trygt Hjemme",
-    d: "This page explains how Bo Trygt Hjemme collects, uses, stores, and protects personal data in the app.",
+    t: "Privacy policy for the Bo Trygt Hjemme app",
+    d: "The Bo Trygt Hjemme app processes location, among other data. Here you can read what is collected, what it is used for, how long it is kept and your rights.",
   },
 };
 

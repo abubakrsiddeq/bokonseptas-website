@@ -7,8 +7,8 @@ category: "BoKonsept"
 tags: ["Alzheimers", "Blodprøve", "Tidlig Diagnose", "BoKonsept"]
 image: "/img/blog/en-ny-aera-alzheimers.png"
 excerpt: "Forskere ved Lunds universitet har utviklet en enkel blodprøve som kan tas hos fastlegen – og som gir et presist bilde av hvor mye Alzheimers det faktisk er i hjernen."
-seoTitle: "Ny blodprøve kan avsløre Alzheimers tidlig"
-seoDescription: "En ny æra i diagnostisering av Alzheimers sykdom: Lunds universitets blodprøve gir enkel og presis tidlig diagnose, og muliggjør bedre behandling."
+seoTitle: "Ny blodprøve kan vise hvor langt Alzheimers har kommet"
+seoDescription: "En enkel blodprøve fra forskere i Lund måler tau-proteinet MTBR-tau243 og viser hvor mye Alzheimers det er i hjernen. Prøven kan tas hos fastlegen."
 ---
 
 Utviklingen innen demensforskning tar nå et historisk steg fremover. Forskere ved Lunds universitet har utviklet en enkel blodprøve som kan tas hos fastlegen – og som gir et presist bilde av hvor mye Alzheimers det faktisk er i hjernen. Denne oppdagelsen representerer et gjennombrudd i forståelsen og diagnostiseringen av sykdommen, og kan i framtiden endre hvordan vi oppdager og følger opp personer med kognitiv svikt.

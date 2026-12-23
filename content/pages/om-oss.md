@@ -1,7 +1,7 @@
 ---
 title: "Om Bo Konsept AS"
-seoTitle: "Om oss – helsepersonell med ekspertise på demens"
-description: "Bo Konsept AS er et norsk-eid selskap etablert og drevet av helsepersonell med over 25 års erfaring innen omsorgstjenester, kognitiv svikt og demens."
+seoTitle: "Om Bo Konsept AS – helsepersonell med over 25 års erfaring"
+description: "Norsk-eid selskap i Oslo, startet av helsepersonell etter over 25 år i omsorgstjenestene. Vi jobber med teknologi, bolig og kompetanse ved demens."
 intro: "Norsk-eid omsorgsselskap med ekspertise på kognitiv svikt og demens."
 updated: "2026-12-09"
 kind: "about"

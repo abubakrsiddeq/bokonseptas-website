@@ -1,7 +1,7 @@
 ---
 title: "Personverngrunnlag"
-seoTitle: "Personverngrunnlag – rettslig grunnlag for behandlingen"
-description: "Hvilke personopplysninger Bo Konsept AS behandler på bokonseptas.no, hvorfor, på hvilket rettslig grunnlag og hvor lenge."
+seoTitle: "Personverngrunnlag"
+description: "Hva vi behandler av personopplysninger på bokonseptas.no, hvorfor vi gjør det, hvilket rettslig grunnlag vi har etter GDPR og hvor lenge vi lagrer."
 intro: "Hva vi behandler, hvorfor, på hvilket grunnlag og hvor lenge."
 updated: "2026-12-23"
 kind: "legal"

@@ -1,7 +1,7 @@
 ---
 title: "Informasjonskapsler"
-seoTitle: "Informasjonskapsler på bokonseptas.no"
-description: "Hvilke informasjonskapsler og hvilken lokal lagring bokonseptas.no bruker, og hvordan du kan slette eller blokkere dem."
+seoTitle: "Informasjonskapsler (cookies)"
+description: "Vi har ingen analyse eller annonsesporing. Her ser du hvilke informasjonskapsler chat, video og kart bruker, og hvordan du endrer valget ditt."
 intro: "Hvilke informasjonskapsler nettstedet bruker, og hvordan du styrer dem."
 updated: "2026-12-23"
 kind: "legal"

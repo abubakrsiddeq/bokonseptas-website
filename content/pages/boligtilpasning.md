@@ -1,7 +1,7 @@
 ---
 title: "Boligtilpasning for personer med kognitiv svikt"
-seoTitle: "Boligtilpasning ved kognitiv svikt og demens i Oslo"
-description: "Bo Konsept AS tilrettelegger bolig for personer med kognitive utfordringer uten fast bopel i Oslo – ved flytting fra større bolig eller helt ny etablering."
+seoTitle: "Boligtilpasning ved kognitiv svikt i Oslo"
+description: "Vi tilrettelegger bolig for personer med kognitiv svikt uten fast bopel i Oslo, enten de flytter fra en større bolig eller skal etablere seg på nytt."
 intro: "Trygghet, stabilitet og verdighet for en sårbar målgruppe."
 updated: "2026-12-09"
 kind: "service"

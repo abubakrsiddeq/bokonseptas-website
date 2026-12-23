@@ -1,7 +1,7 @@
 ---
 title: "Bruksvilkår"
-seoTitle: "Bruksvilkår for bokonseptas.no"
-description: "Vilkårene for å bruke nettstedet bokonseptas.no: innhold, opphavsrett, lenker, tjenester fra andre og ansvar."
+seoTitle: "Bruksvilkår"
+description: "Vilkår for bruk av bokonseptas.no. Innholdet er generell informasjon og ikke råd i din egen sak. Du kan lenke til sidene og sitere korte utdrag."
 intro: "Vilkårene for å bruke nettstedet bokonseptas.no."
 updated: "2026-12-23"
 kind: "legal"

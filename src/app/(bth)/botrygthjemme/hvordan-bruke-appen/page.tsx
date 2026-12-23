@@ -10,12 +10,12 @@ import { SITE } from "@/lib/site";
 
 const META: BthMeta = {
   no: {
-    t: "Slik bruker du Bo Trygt Hjemme-appen – steg for steg",
-    d: "Komplett guide: last ned, opprett konto, gi tillatelser, lag en gruppe og koble til en person med demens. iPhone og Android.",
+    t: "Slik bruker du Bo Trygt Hjemme – steg for steg",
+    d: "Last ned appen, opprett konto, gi tillatelser, lag en gruppe og koble til en person med demens. Brukerveiledning for iPhone og Android.",
   },
   en: {
-    t: "How to use the Bo Trygt Hjemme app – step by step",
-    d: "Complete guide: download, create an account, allow permissions, set up a group and connect a person with dementia. iPhone and Android.",
+    t: "How to use Bo Trygt Hjemme – step by step",
+    d: "Download the app, create an account, allow permissions, set up a group and connect a person with dementia. User guide for iPhone and Android.",
   },
 };
 

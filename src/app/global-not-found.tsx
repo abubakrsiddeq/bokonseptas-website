@@ -3,7 +3,7 @@ import { editorialFonts } from "@/components/site/fonts";
 import "./(site)/globals.css";
 
 export const metadata: Metadata = {
-  title: "Siden finnes ikke - BO KONSEPT AS",
+  title: "Siden finnes ikke | Bo Konsept AS",
   robots: { index: false },
   icons: { icon: "/brand/icon-32.png" },
 };

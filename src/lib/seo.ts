@@ -54,6 +54,7 @@ export function websiteJsonLd(): Json {
     "@type": "WebSite",
     "@id": WEBSITE_ID,
     name: SITE.shortName,
+    alternateName: ["Bokonsept", "Bo Konsept"],
     url: `${SITE.url}/`,
     inLanguage: "nb-NO",
     publisher: { "@id": ORG_ID },

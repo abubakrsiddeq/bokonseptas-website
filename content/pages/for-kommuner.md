@@ -1,7 +1,7 @@
 ---
 title: "Velferdsteknologi for kommuner"
-seoTitle: "Velferdsteknologi for kommuner – trygghet ved demens"
-description: "Bo Konsept AS hjelper kommuner med velferdsteknologi, boligtilpasning og kompetanse for personer med kognitiv svikt – i tråd med Bo trygt hjemme-reformen."
+seoTitle: "Velferdsteknologi for kommuner"
+description: "Slik kan kommunen bruke trygghetsappen Bo Trygt Hjemme for innbyggere med demens og Kompetanseportalen for ansatte, i tråd med reformen Bo trygt hjemme."
 intro: "Trygghet for innbyggere med kognitiv svikt, avlastning for pårørende og bedre bruk av fellesskapets ressurser."
 updated: "2026-12-09"
 kind: "service"

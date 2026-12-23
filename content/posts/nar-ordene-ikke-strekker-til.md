@@ -6,8 +6,8 @@ author: "Bo Konsept AS"
 category: "BoKonsept"
 tags: ["Kognitiv svikt", "Kommunikasjon", "Hjemmetjeneste", "BoKonsept"]
 image: "/img/blog/nar-ordene-ikke-strekker-til.png"
-seoTitle: "Kommunikasjon ved kognitiv svikt – praktiske råd"
-seoDescription: "Praktiske råd for god kommunikasjon med personer med kognitiv svikt og demens: kroppsspråk, tid, korte setninger og trygghet før korrekthet."
+seoTitle: "Kommunikasjon med personer med kognitiv svikt"
+seoDescription: "Korte setninger, ett spørsmål om gangen og god tid. Enkle grep for deg som jobber tett på personer med kognitiv svikt, der trygghet går foran korrekthet."
 ---
 
 ## Kommunikasjon med personer med kognitiv svikt

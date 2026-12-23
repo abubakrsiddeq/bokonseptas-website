@@ -1,7 +1,7 @@
 ---
 title: "Samsvarsoversikt"
-seoTitle: "Samsvarsoversikt – regelverk og tiltak på bokonseptas.no"
-description: "Oversikt over regelverket som gjelder bokonseptas.no, og hvordan Bo Konsept AS følger det: personvern, informasjonskapsler, sikkerhet og universell utforming."
+seoTitle: "Samsvarsoversikt"
+description: "Personvern, informasjonskapsler, sikkerhet og universell utforming: hvilke regler som gjelder for bokonseptas.no, og hva vi gjør for å følge dem."
 intro: "Regelverket som gjelder nettstedet, og hva vi gjør for å følge det."
 updated: "2026-12-23"
 kind: "legal"

@@ -7,8 +7,8 @@ category: "BoKonsept"
 tags: ["Forebygging i demensomsorgen", "Tidlig innsats ved demens", "BoKonsept", "Kommunale demenstjenester"]
 image: "/img/blog/forebygging-i-demensomsorgen.png"
 excerpt: "Hvordan kan norske kommuner møte fremtidens demensutfordringer? Les om tiltak, behov og forebygging i demensomsorgen – og veien fra visjon til virkelighet."
-seoTitle: "Forebygging i demensomsorgen – tiltak, behov og veien videre"
-seoDescription: "Hvordan kan norske kommuner møte fremtidens demensutfordringer? Les om tiltak, behov og forebygging i demensomsorgen – og veien fra visjon til virkelighet."
+seoTitle: "Forebygging i demensomsorgen: hva kan kommunene gjøre?"
+seoDescription: "Demensplan 2025 vil ha tidlig diagnostikk og flere som bor hjemme lenger, men mange får først hjelp når det har blitt akutt. Dette er tiltakene som virker."
 ---
 
 ## Tiltak, behov og veien videre for norske kommuner

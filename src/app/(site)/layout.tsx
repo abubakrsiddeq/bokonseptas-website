@@ -15,8 +15,8 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: `${SITE.tagline} - ${SITE.name}`,
-    template: `%s - ${SITE.name}`,
+    default: SITE.shortName,
+    template: `%s | ${SITE.shortName}`,
   },
   description: SITE.description,
   applicationName: SITE.name,

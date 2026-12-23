@@ -1,7 +1,7 @@
 ---
 title: "Kompetanseportalen"
-seoTitle: "Kompetansejulekalender for hjemmetjenesten"
-description: "Digital kompetansejulekalender for ansatte i hjemmetjenesten: korte læringsdrypp hver dag i desember om brannsikkerhet, ernæring, pårørendesamarbeid og mer."
+seoTitle: "Kompetanseportalen – julekalender for hjemmetjenesten"
+description: "Korte oppgaver og quizer for ansatte i hjemmetjenesten, én luke hver dag fra 1. til 24. desember, om blant annet brannsikkerhet, ernæring og observasjon."
 intro: "Et fleksibelt læringsverktøy: faglig påfyll som en gave, en dag av gangen."
 updated: "2026-12-09"
 kind: "service"
