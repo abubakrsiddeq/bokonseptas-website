@@ -54,7 +54,12 @@ export function CookieBanner() {
     };
   }, []);
 
-  const visible = open || consent === null;
+  // `undefined` = static HTML and hydration: the banner is in the HTML so a first-time
+  // visitor sees it with the first paint (it used to appear only after the JavaScript
+  // ran, which made it the late "largest paint"). CSS hides it before React runs when
+  // a choice is already saved (html.bk-chosen) or JavaScript is off.
+  const pending = consent === undefined;
+  const visible = open || pending || consent === null;
   if (!visible) return null;
 
   const choose = (c: Consent) => {
@@ -67,6 +72,7 @@ export function CookieBanner() {
     <section
       role="dialog"
       aria-labelledby={titleId}
+      data-consent-pending={pending ? "" : undefined}
       className="fixed inset-x-3 bottom-3 z-[70] mx-auto max-w-[680px] rounded-editorial border border-nordic-border bg-white p-5 text-nordic-ink shadow-[0_24px_60px_-20px_rgb(33_70_83/0.45)] sm:inset-x-5 sm:bottom-5 md:p-7"
     >
       <h2 id={titleId} className="font-editorial text-xl font-semibold text-nordic-deep md:text-2xl">

@@ -8,12 +8,15 @@ export function PostCard({
   index = 0,
   priority = false,
   reveal = true,
+  heading: Heading = "h3",
 }: {
   post: PostMeta;
   index?: number;
   priority?: boolean;
   /** fade in on scroll; turn off for cards that are visible on load */
   reveal?: boolean;
+  /** h2 where the cards sit straight under the page's h1 */
+  heading?: "h2" | "h3";
 }) {
   return (
     <article
@@ -38,11 +41,11 @@ export function PostCard({
         <time dateTime={post.date} className="font-fmono text-xs text-nordic-muted tabular-nums">
           {formatDate(post.date)}
         </time>
-        <h3 className="font-editorial text-xl leading-snug font-semibold text-nordic-deep">
+        <Heading className="font-editorial text-xl leading-snug font-semibold text-nordic-deep">
           <Link href={`/${post.slug}/`} className="after:absolute after:inset-0">
             {post.title}
           </Link>
-        </h3>
+        </Heading>
         <p className="line-clamp-3 text-sm leading-relaxed text-nordic-muted">{post.excerpt}</p>
         <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-semibold text-nordic-deep transition-colors group-hover:text-nordic-teal">
           Les mer

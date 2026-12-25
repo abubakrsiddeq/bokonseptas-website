@@ -25,12 +25,13 @@
   /* Editorial design (code.html) in the logo's colours:
      slate "Bo" #214653, teal "konsept" #4eb4b2 and the coral heart #ef7e66.
      Teal and coral are darkened where they carry text so it stays readable
-     (white on #2f807e is 4.7:1, #b44e37 on alabaster is 4.9:1). */
+     (#2b7876 is 4.9:1 on alabaster, 4.5:1 on linen and 5.2:1 under white text;
+     #b44e37 on alabaster is 4.9:1). */
   --color-nordic-alabaster: #faf9f6;
   --color-nordic-linen: #f2efe9;
   --color-nordic-deep: #214653;
   --color-nordic-deep-hover: #16323c;
-  --color-nordic-teal: #2f807e;
+  --color-nordic-teal: #2b7876;
   --color-nordic-coral: #b44e37;
   --color-nordic-coral-soft: #fdf0ec;
   --color-nordic-ink: #1c3640;
@@ -93,6 +94,13 @@
   :focus-visible {
     @apply rounded-md outline-3 outline-offset-2 outline-nordic-teal;
   }
+}
+
+/* Cookie banner in the static HTML: hidden before React runs when a choice is saved
+   (html.bk-chosen, set by the inline head script) or when JavaScript is off */
+.bk-chosen [data-consent-pending],
+html:not(.js) [data-consent-pending] {
+  display: none;
 }
 
 /* ───────── Reveal-on-scroll (progressive: content is visible without JS) ───────── */

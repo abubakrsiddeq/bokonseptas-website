@@ -11,6 +11,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { siteOg } from "@/lib/meta";
 import { graph, organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import { SITE } from "@/lib/site";
+import { CONSENT_BOOT } from "@/lib/consent-shared";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -45,8 +46,9 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="nb" className={editorialFonts} suppressHydrationWarning>
       <head>
-        {/* Enables scroll-reveal animations only when JavaScript runs */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        {/* Enables scroll-reveal animations only when JavaScript runs, and hides the
+            cookie banner before first paint when a choice is already saved */}
+        <script dangerouslySetInnerHTML={{ __html: `document.documentElement.classList.add('js');${CONSENT_BOOT}` }} />
         <JsonLd data={graph(organizationJsonLd(), websiteJsonLd())} />
       </head>
       <body>

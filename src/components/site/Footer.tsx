@@ -68,7 +68,7 @@ export function Footer() {
                   <span className="text-sm text-nordic-muted transition-colors group-hover:text-nordic-deep">
                     {s.title}
                   </span>
-                  <span className="block text-xs text-nordic-muted/70">{s.sub}</span>
+                  <span className="block text-xs text-nordic-muted">{s.sub}</span>
                 </SmartLink>
               </li>
             ))}

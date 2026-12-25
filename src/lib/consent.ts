@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { CHOSEN_CLASS, CONSENT_KEY, CONSENT_VERSION } from "@/lib/consent-shared";
 
 // The visitor's choice about third-party services that set cookies
 // (ekomloven § 3-15: consent first, as easy to refuse as to accept).
@@ -15,10 +16,8 @@ export type Consent = {
   map: boolean;
 };
 
-export const CONSENT_KEY = "bk-consent";
-// 2: statistics added. A choice saved as version 1 never covered statistics,
-// so the banner asks again.
-const VERSION = 2;
+export { CONSENT_KEY };
+const VERSION = CONSENT_VERSION;
 /** Nothing allowed beyond what is strictly necessary */
 export const NO_CONSENT: Consent = { stats: false, chat: false, map: false };
 const CHANGE = "bk-consent-change";
@@ -57,6 +56,7 @@ export function saveConsent(c: Consent) {
   } catch {
     // private mode: the choice lasts for this page only
   }
+  document.documentElement.classList.add(CHOSEN_CLASS);
   window.dispatchEvent(new Event(CHANGE));
   // A service was allowed and is now refused: remove what it stored and reload,
   // because its script cannot be unloaded.

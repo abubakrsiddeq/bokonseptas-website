@@ -21,6 +21,8 @@ const mono = Fragment_Mono({
   subsets: ["latin"],
   weight: "400",
   display: "swap",
+  // Only small labels use it: not worth competing with the hero image for bandwidth
+  preload: false,
   variable: "--font-fragment-mono",
 });
 
