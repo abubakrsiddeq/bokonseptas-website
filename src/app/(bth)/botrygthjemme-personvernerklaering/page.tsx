@@ -8,7 +8,8 @@ import { bthOg } from "@/lib/meta";
 import { breadcrumbJsonLd, graph } from "@/lib/seo";
 
 // https://bokonseptas.no/botrygthjemme-personvernerklaering/ – the privacy policy linked from Google Play.
-// Text is unchanged from the published page (Norwegian and English); only the layout is new.
+// Text is as published (Norwegian and English), with æ, ø and å restored where the
+// original spelled them out as ae, oe and aa; the layout is new.
 
 const META: BthMeta = {
   no: {
@@ -36,7 +37,7 @@ const TOC: [n: number, no: string, en: string][] = [
   [5, "Tredjepartstjenester og deling av data", "Third-Party Services and Data Sharing"],
   [6, "Lagringstid", "Data Retention"],
   [7, "Sikkerhet", "Security"],
-  [8, "Internasjonale overfoeringer", "International Data Transfers"],
+  [8, "Internasjonale overføringer", "International Data Transfers"],
   [9, "Dine rettigheter", "Your Privacy Rights"],
   [10, "Barns personvern", "Children's Privacy"],
   [11, "Endringer i erklæringen", "Changes to This Policy"],
@@ -166,9 +167,9 @@ export default function PrivacyPage() {
               <div className="policy-body">
               <div data-l="no">
                 <p>
-                  Denne personvernerklaeringen gjelder for mobilapplikasjonen{" "}
+                  Denne personvernerklæringen gjelder for mobilapplikasjonen{" "}
                   <strong>Bo Trygt Hjemme</strong>
-                  {" "}("appen", "vi", "oss" eller "vaar"). Erklaeringen er laget for brukere av appen og for krav knyttet til publisering i appbutikker, inkludert Google Play.
+                  {" "}("appen", "vi", "oss" eller "vår"). Erklæringen er laget for brukere av appen og for krav knyttet til publisering i appbutikker, inkludert Google Play.
                 </p>
               </div>
               <div data-l="en">
@@ -193,32 +194,32 @@ export default function PrivacyPage() {
               <div className="policy-body">
               <div data-l="no">
                 <h3>1.1 Konto- og identitetsopplysninger</h3>
-                <p>Naar du oppretter og bruker en konto, kan vi behandle:</p>
+                <p>Når du oppretter og bruker en konto, kan vi behandle:</p>
                 <ul>
                   <li>Fullt navn</li>
                   <li>E-postadresse</li>
-                  <li>Foedselsnummer eller annet ID-nummer som brukeren selv legger inn</li>
+                  <li>Fødselsnummer eller annet ID-nummer som brukeren selv legger inn</li>
                   <li>Telefonnummer</li>
                   <li>Adresse</li>
-                  <li>Kjoenn, dersom dette oppgis</li>
+                  <li>Kjønn, dersom dette oppgis</li>
                   <li>Brukerrolle i gruppe, for eksempel administrator, medlem eller spesialrolle</li>
                 </ul>
                 <h3>1.2 Lokasjonsdata</h3>
                 <p>
-                  Appen behandler presise lokasjonsdata, inkludert breddegrad, lengdegrad og tilknyttet metadata, for sikkerhetsfunksjoner og gruppeoversikt. Avhengig av rolle og innstillinger kan lokasjon behandles baade i forgrunn og bakgrunn, ogsaa naar appen ikke er aktivt aapen.
+                  Appen behandler presise lokasjonsdata, inkludert breddegrad, lengdegrad og tilknyttet metadata, for sikkerhetsfunksjoner og gruppeoversikt. Avhengig av rolle og innstillinger kan lokasjon behandles både i forgrunn og bakgrunn, også når appen ikke er aktivt åpen.
                 </p>
                 <ul>
                   <li>Tidspunkt for siste lokasjonsoppdatering</li>
                   <li>Status for deling av lokasjon</li>
-                  <li>Tilstedevaerelses- eller heartbeat-tidspunkt for online/offline-status</li>
+                  <li>Tilstedeværelses- eller heartbeat-tidspunkt for online/offline-status</li>
                 </ul>
                 <h3>1.3 Samtale- og kommunikasjonsdata</h3>
-                <p>For aa stoette sanntidssamtaler og varslingsfunksjoner behandler vi:</p>
+                <p>For å støtte sanntidssamtaler og varslingsfunksjoner behandler vi:</p>
                 <ul>
                   <li>
                     Samtalemetadata, som samtale-ID, gruppe-ID, kanalnavn, innringer-ID, deltakere, status og tidsstempler
                   </li>
-                  <li>Data om innkommende samtaler, som navn paa innringer, gruppenavn, mottaker og samtalestatus</li>
+                  <li>Data om innkommende samtaler, som navn på innringer, gruppenavn, mottaker og samtalestatus</li>
                   <li>Tilgang til mikrofon for taleanrop</li>
                   <li>Tilgang til kamera der dette er relevant for samtale- eller mediefunksjoner</li>
                 </ul>
@@ -227,14 +228,14 @@ export default function PrivacyPage() {
                   {" "}Selve lyd- og videotransporten for samtaler leveres via integrerte tredjepartstjenester, se punkt 5.
                 </p>
                 <h3>1.4 Varsler og enhetstoken</h3>
-                <p>For aa sende sikkerhetsvarsler og samtalevarsler behandler vi:</p>
+                <p>For å sende sikkerhetsvarsler og samtalevarsler behandler vi:</p>
                 <ul>
                   <li>Push-token, for eksempel FCM-token</li>
-                  <li>Interaksjoner med varsler, for eksempel godta eller avslaa innkommende samtale</li>
+                  <li>Interaksjoner med varsler, for eksempel godta eller avslå innkommende samtale</li>
                   <li>Brukerens varslingsinnstillinger</li>
                 </ul>
                 <h3>1.5 Gruppedata og sikkerhetsvarsler</h3>
-                <p>Naar du bruker gruppe- og sikkerhetsfunksjoner, kan vi behandle:</p>
+                <p>Når du bruker gruppe- og sikkerhetsfunksjoner, kan vi behandle:</p>
                 <ul>
                   <li>Gruppedetaljer, som gruppenavn, gruppekode, medlemskap og administratorroller</li>
                   <li>Sikkerhetsvarsler, inkludert type varsel, avsender, tidsstempel og eventuell lokasjon</li>
@@ -242,7 +243,7 @@ export default function PrivacyPage() {
                   <li>Valgfrie gruppebilder eller bilder lastet opp av autoriserte brukere</li>
                 </ul>
                 <h3>1.6 Tillatelser og enhetsstatus</h3>
-                <p>For driftssikkerhet og paalitelig funksjon kan vi lagre:</p>
+                <p>For driftssikkerhet og pålitelig funksjon kan vi lagre:</p>
                 <ul>
                   <li>Status for lokasjonstillatelse</li>
                   <li>Status for varslingstillatelse</li>
@@ -327,7 +328,7 @@ export default function PrivacyPage() {
               </div>
               <div className="policy-body">
               <div data-l="no">
-                <p>Vi bruker personopplysningene for aa:</p>
+                <p>Vi bruker personopplysningene for å:</p>
                 <ul>
                   <li>Opprette og administrere brukerkontoer</li>
                   <li>Autentisere brukere og sikre tilgang til appen</li>
@@ -335,7 +336,7 @@ export default function PrivacyPage() {
                   <li>Tilby lokasjonsdeling for trygghet og sikkerhet</li>
                   <li>Aktivere sanntidsfunksjoner for samtaler og deltakelse</li>
                   <li>Sende push-varsler for samtaler og sikkerhetshendelser</li>
-                  <li>Vise oppdatert tilstedevaerelsesstatus i en sikkerhetskontekst</li>
+                  <li>Vise oppdatert tilstedeværelsesstatus i en sikkerhetskontekst</li>
                   <li>Vedlikeholde tjenesten, feilsoke og forebygge misbruk</li>
                 </ul>
               </div>
@@ -367,10 +368,10 @@ export default function PrivacyPage() {
               <div className="policy-body">
               <div data-l="no">
                 <p>
-                  Der personvernregelverk som GDPR gjelder, behandler vi personopplysninger basert paa ett eller flere av foelgende grunnlag:
+                  Der personvernregelverk som GDPR gjelder, behandler vi personopplysninger basert på ett eller flere av følgende grunnlag:
                 </p>
                 <ul>
-                  <li>Avtaleoppfyllelse, for aa levere appens kjernefunksjoner</li>
+                  <li>Avtaleoppfyllelse, for å levere appens kjernefunksjoner</li>
                   <li>Berettigede interesser, som sikkerhet, stabilitet og forebygging av misbruk</li>
                   <li>Samtykke, der dette kreves, spesielt ved enkelte tillatelser</li>
                   <li>Rettslige forpliktelser, der dette er aktuelt</li>
@@ -402,17 +403,17 @@ export default function PrivacyPage() {
               <div className="policy-body">
               <div data-l="no">
                 <p>
-                  Avhengig av enhet, plattform og funksjoner du velger aa bruke, kan appen be om foelgende tillatelser:
+                  Avhengig av enhet, plattform og funksjoner du velger å bruke, kan appen be om følgende tillatelser:
                 </p>
                 <ul>
                   <li>Presis eller omtrentlig lokasjon, inkludert bakgrunnslokasjon</li>
                   <li>Mikrofon</li>
                   <li>Kamera</li>
                   <li>Varsler</li>
-                  <li>Forgrunns- og bakgrunnstjenester som er noedvendige for lokasjon og samtalefunksjoner</li>
+                  <li>Forgrunns- og bakgrunnstjenester som er nødvendige for lokasjon og samtalefunksjoner</li>
                 </ul>
                 <p>
-                  Du kan naar som helst trekke tilbake tillatelser via innstillingene paa enheten din. Enkelte funksjoner kan da bli utilgjengelige eller fungere begrenset.
+                  Du kan når som helst trekke tilbake tillatelser via innstillingene på enheten din. Enkelte funksjoner kan da bli utilgjengelige eller fungere begrenset.
                 </p>
               </div>
               <div data-l="en">
@@ -445,7 +446,7 @@ export default function PrivacyPage() {
               <div className="policy-body">
               <div data-l="no">
                 <p>
-                  Vi bruker betrodde tjenesteleverandoerer for aa drifte appen. Opplysninger deles bare i den grad det er noedvendig for aa levere funksjonaliteten.
+                  Vi bruker betrodde tjenesteleverandører for å drifte appen. Opplysninger deles bare i den grad det er nødvendig for å levere funksjonaliteten.
                 </p>
                 <ul>
                   <li>
@@ -458,7 +459,7 @@ export default function PrivacyPage() {
                   </li>
                   <li><strong>Agora</strong>: sanntids transport av lyd og video ved samtaler</li>
                 </ul>
-                <p>Basert paa dagens implementasjon bruker appen ikke tredjeparts annonse-SDK-er.</p>
+                <p>Basert på dagens implementasjon bruker appen ikke tredjeparts annonse-SDK-er.</p>
               </div>
               <div data-l="en">
                 <p>
@@ -492,12 +493,12 @@ export default function PrivacyPage() {
               <div className="policy-body">
               <div data-l="no">
                 <p>
-                  Vi lagrer personopplysninger saa lenge det er noedvendig for aa levere tjenesten, opprettholde sikkerhetsfunksjoner, loese tvister og oppfylle lovkrav. Lagringstiden kan variere mellom ulike datatyper:
+                  Vi lagrer personopplysninger så lenge det er nødvendig for å levere tjenesten, opprettholde sikkerhetsfunksjoner, løse tvister og oppfylle lovkrav. Lagringstiden kan variere mellom ulike datatyper:
                 </p>
                 <ul>
-                  <li>Konto- og profildata lagres saa lenge kontoen er aktiv</li>
+                  <li>Konto- og profildata lagres så lenge kontoen er aktiv</li>
                   <li>
-                    Gruppe-, samtale- og varslingshistorikk lagres saa lenge det er relevant for drift og sikkerhet
+                    Gruppe-, samtale- og varslingshistorikk lagres så lenge det er relevant for drift og sikkerhet
                   </li>
                   <li>
                     Lokasjons- og statusfelt oppdateres eller slettes i henhold til appens logikk og gruppens livssyklus
@@ -533,7 +534,7 @@ export default function PrivacyPage() {
               <div className="policy-body">
               <div data-l="no">
                 <p>
-                  Vi bruker rimelige tekniske og organisatoriske tiltak for aa beskytte personopplysninger, inkludert tilgangskontroll, autentisering og rollebaserte tilganger der det er relevant. Ingen overfoering eller lagring er likevel hundre prosent sikker.
+                  Vi bruker rimelige tekniske og organisatoriske tiltak for å beskytte personopplysninger, inkludert tilgangskontroll, autentisering og rollebaserte tilganger der det er relevant. Ingen overføring eller lagring er likevel hundre prosent sikker.
                 </p>
               </div>
               <div data-l="en">
@@ -549,14 +550,14 @@ export default function PrivacyPage() {
                 <span className="num" aria-hidden="true">8</span>
                 <h2>
                   <span className="sr-only">8. </span>
-                  <span data-l="no">Internasjonale overfoeringer</span>
+                  <span data-l="no">Internasjonale overføringer</span>
                   <span data-l="en">International Data Transfers</span>
                 </h2>
               </div>
               <div className="policy-body">
               <div data-l="no">
                 <p>
-                  Opplysningene dine kan bli behandlet i andre land enn landet du befinner deg i, avhengig av hvor infrastrukturen og tjenesteleverandoerene vaare opererer. Ved behov bruker vi egnede sikkerhetstiltak etter gjeldende regelverk.
+                  Opplysningene dine kan bli behandlet i andre land enn landet du befinner deg i, avhengig av hvor infrastrukturen og tjenesteleverandørene våre opererer. Ved behov bruker vi egnede sikkerhetstiltak etter gjeldende regelverk.
                 </p>
               </div>
               <div data-l="en">
@@ -579,9 +580,9 @@ export default function PrivacyPage() {
               <div className="policy-body">
               <div data-l="no">
                 <p>
-                  Avhengig av hvilket land eller hvilken region du tilhoerer, kan du ha rett til innsyn, retting, sletting, begrensning, dataportabilitet eller aa protestere mot behandling. Der behandlingen bygger paa samtykke, kan dette trekkes tilbake.
+                  Avhengig av hvilket land eller hvilken region du tilhører, kan du ha rett til innsyn, retting, sletting, begrensning, dataportabilitet eller å protestere mot behandling. Der behandlingen bygger på samtykke, kan dette trekkes tilbake.
                 </p>
-                <p>Kontakt oss via opplysningene nedenfor dersom du vil utoeve rettighetene dine.</p>
+                <p>Kontakt oss via opplysningene nedenfor dersom du vil utøve rettighetene dine.</p>
               </div>
               <div data-l="en">
                 <p>
@@ -627,7 +628,7 @@ export default function PrivacyPage() {
               <div className="policy-body">
               <div data-l="no">
                 <p>
-                  Vi kan oppdatere denne personvernerklaeringen fra tid til annen. Ved vesentlige endringer oppdaterer vi datoen for siste oppdatering og gir eventuelt ytterligere varsel der dette kreves.
+                  Vi kan oppdatere denne personvernerklæringen fra tid til annen. Ved vesentlige endringer oppdaterer vi datoen for siste oppdatering og gir eventuelt ytterligere varsel der dette kreves.
                 </p>
               </div>
               <div data-l="en">
