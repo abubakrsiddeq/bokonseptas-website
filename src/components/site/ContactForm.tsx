@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { Check, Send } from "@/components/icons";
+import { trackEvent } from "@/lib/analytics";
 
 // Messages are the same as the Elementor form on the WordPress site.
 const MSG = {
@@ -51,6 +52,8 @@ export function ContactForm() {
       if (res.ok && data?.ok) {
         setStatus("success");
         form.reset();
+        // Counted only if the visitor allowed statistics; no form content is sent
+        trackEvent("generate_lead", { form_name: "kontakt" });
       } else {
         setStatus("error");
       }

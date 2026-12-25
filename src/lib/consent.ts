@@ -7,6 +7,8 @@ import { useSyncExternalStore } from "react";
 // Stored in localStorage; storing the choice itself needs no consent.
 
 export type Consent = {
+  /** Visitor statistics (Google Analytics through Google Tag Manager) */
+  stats: boolean;
   /** Tawk.to live chat */
   chat: boolean;
   /** Google Maps on the contact page */
@@ -14,7 +16,11 @@ export type Consent = {
 };
 
 export const CONSENT_KEY = "bk-consent";
-const VERSION = 1;
+// 2: statistics added. A choice saved as version 1 never covered statistics,
+// so the banner asks again.
+const VERSION = 2;
+/** Nothing allowed beyond what is strictly necessary */
+export const NO_CONSENT: Consent = { stats: false, chat: false, map: false };
 const CHANGE = "bk-consent-change";
 /** Event that opens the settings panel (footer button, links to #cookie-innstillinger) */
 export const OPEN_SETTINGS = "bk-consent-open";
@@ -36,7 +42,7 @@ export function readConsent(): Consent | null {
   if (raw) {
     try {
       const v = JSON.parse(raw) as Partial<Consent> & { v?: number };
-      if (v.v === VERSION) cached = { chat: v.chat === true, map: v.map === true };
+      if (v.v === VERSION) cached = { stats: v.stats === true, chat: v.chat === true, map: v.map === true };
     } catch {
       // unreadable: ask again
     }
@@ -52,30 +58,41 @@ export function saveConsent(c: Consent) {
     // private mode: the choice lasts for this page only
   }
   window.dispatchEvent(new Event(CHANGE));
-  // Chat was allowed and is now refused: remove what Tawk.to stored and reload,
+  // A service was allowed and is now refused: remove what it stored and reload,
   // because its script cannot be unloaded.
-  if (before?.chat && !c.chat) {
-    clearTawk();
-    window.location.reload();
-  }
+  const stopChat = before?.chat && !c.chat;
+  const stopStats = before?.stats && !c.stats;
+  if (stopChat) clearStorage(/^(__)?tawk|^twk_|^TawkConnectionTime/i, /^(twk_|tawk)/i);
+  if (stopStats) clearStorage(/^_ga(_|$)|^_gid$|^_gat/, null);
+  if (stopChat || stopStats) window.location.reload();
+}
+
+/** Allow one more service, keeping the rest of the saved choice */
+export function allow(key: keyof Consent) {
+  saveConsent({ ...(readConsent() ?? NO_CONSENT), [key]: true });
 }
 
 export function openConsentSettings() {
   window.dispatchEvent(new Event(OPEN_SETTINGS));
 }
 
-function clearTawk() {
+function clearStorage(cookies: RegExp, keys: RegExp | null) {
+  // Analytics cookies sit on the registrable domain (.bokonseptas.no), not the host
+  const host = location.hostname;
+  const base = host.split(".").slice(-2).join(".");
+  const domains = ["", `; domain=${host}`, `; domain=.${host}`, `; domain=.${base}`];
   for (const cookie of document.cookie.split(";")) {
     const name = cookie.split("=")[0].trim();
-    if (/^(__)?tawk|^twk_|^TawkConnectionTime/i.test(name)) {
-      for (const domain of ["", `; domain=${location.hostname}`, `; domain=.${location.hostname}`]) {
+    if (cookies.test(name)) {
+      for (const domain of domains) {
         document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${domain}`;
       }
     }
   }
+  if (!keys) return;
   for (const store of [localStorage, sessionStorage]) {
     for (const key of Object.keys(store)) {
-      if (/^(twk_|tawk)/i.test(key)) store.removeItem(key);
+      if (keys.test(key)) store.removeItem(key);
     }
   }
 }

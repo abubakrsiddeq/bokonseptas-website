@@ -3,11 +3,11 @@ title: "Personvernerklæring"
 seoTitle: "Personvernerklæring"
 description: "Slik behandler vi personopplysninger når du besøker bokonseptas.no, skriver til oss eller bruker chatten. Du kan når som helst be om innsyn og sletting."
 intro: "Slik behandler vi personopplysninger når du besøker bokonseptas.no."
-updated: "2026-12-23"
+updated: "2026-12-25"
 kind: "legal"
 cta: "none"
 summary:
-  - "Vi bruker ikke analyseverktøy eller annonsesporing."
+  - "Statistikk (Google Analytics) brukes bare hvis du sier ja, og vi bruker ingen annonsesporing."
   - "Kontaktskjemaet behandler navn, e-post, telefonnummer og meldingen din."
   - "Chat (Tawk.to) og kart (Google) lastes bare når du sier ja."
   - "Du har rett til innsyn, retting og sletting."
@@ -31,6 +31,14 @@ For å stoppe automatiske spam-meldinger tillater vi høyst fem meldinger per ti
 
 Behandlingsgrunnlaget er vår berettigede interesse i å besvare henvendelser og beskytte skjemaet (personvernforordningen artikkel 6 nr. 1 bokstav f), eller at du ber om informasjon før en eventuell avtale (artikkel 6 nr. 1 bokstav b). Vi oppbevarer henvendelser så lenge det er nødvendig for å svare deg og følge opp saken.
 
+## Statistikk
+
+Hvis du sier ja til statistikk i banneret om informasjonskapsler, bruker vi Google Analytics, lastet gjennom Google Tag Manager. Vi ser da hvor mange som besøker nettstedet, hvilke sider som leses, hvor besøkende kommer fra og hvilken type enhet og nettleser de bruker. Vi registrerer også at kontaktskjemaet ble sendt, men ikke hva du skrev.
+
+Google Analytics setter informasjonskapsler og behandler opplysningene på våre vegne. Ifølge Google lagres ikke IP-adressen din i Google Analytics. Vi bruker ikke statistikken til annonser eller til å finne ut hvem du er, og annonsefunksjonene er slått av. Opplysningene slettes etter 14 måneder.
+
+Google kan behandle opplysningene i USA. Google er sertifisert under rammeverket for personvern mellom EU og USA (EU–US Data Privacy Framework). Behandlingsgrunnlaget er samtykket ditt (personvernforordningen artikkel 6 nr. 1 bokstav a). Les mer i [Googles personvernerklæring](https://policies.google.com/privacy).
+
 ## Chat
 
 Nettstedet har en chat fra Tawk.to. Chatten lastes bare hvis du har sagt ja til den, i banneret om informasjonskapsler eller ved å trykke «Start chat». Det du skriver i chatten, behandles av Tawk.to på våre vegne. Tawk.to bruker informasjonskapsler og lokal lagring for at chatten skal fungere. Les mer i [Tawk.tos personvernerklæring](https://www.tawk.to/privacy-policy/).
@@ -44,7 +52,7 @@ Nettstedet har en chat fra Tawk.to. Chatten lastes bare hvis du har sagt ja til 
 
 Nettstedet driftes av leverandører av webhotell og nettverkstjenester. Når du besøker siden, kan de registrere tekniske opplysninger som IP-adresse, nettleser, tidspunkt og hvilke sider som ble hentet. Opplysningene brukes til å levere siden og til sikkerhet.
 
-Vi bruker ikke analyseverktøy eller annonsesporing på nettstedet.
+Vi bruker ikke annonsesporing på nettstedet.
 
 ## Informasjonskapsler
 

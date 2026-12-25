@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Close, Message } from "@/components/icons";
-import { readConsent, saveConsent, useConsent } from "@/lib/consent";
+import { allow, useConsent } from "@/lib/consent";
 
 // Tawk.to live chat (same widget as the WordPress plugin). It sets cookies, so it
 // loads only after the visitor has allowed the chat in the cookie banner. Then it
@@ -66,7 +66,7 @@ export function TawkTo() {
   const start = () => {
     openOnLoad.current = true;
     setAsking(false);
-    saveConsent({ ...(readConsent() ?? { map: false }), chat: true });
+    allow("chat");
   };
 
   return (

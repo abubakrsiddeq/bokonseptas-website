@@ -1,7 +1,7 @@
 "use client";
 
 import { MapPin } from "@/components/icons";
-import { readConsent, saveConsent, useConsent } from "@/lib/consent";
+import { allow, useConsent } from "@/lib/consent";
 
 // Google Maps sets cookies, so the map loads only after the visitor allows it.
 export function ConsentMap({ src, title, address }: { src: string; title: string; address: string }) {
@@ -32,7 +32,7 @@ export function ConsentMap({ src, title, address }: { src: string; title: string
         </p>
         <button
           type="button"
-          onClick={() => saveConsent({ ...(readConsent() ?? { chat: false }), map: true })}
+          onClick={() => allow("map")}
           className="btn btn-light"
         >
           Vis kart

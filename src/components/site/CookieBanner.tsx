@@ -2,9 +2,14 @@
 
 import { useEffect, useId, useState } from "react";
 import { SmartLink } from "@/components/SmartLink";
-import { type Consent, OPEN_SETTINGS, readConsent, saveConsent, SETTINGS_HASH, useConsent } from "@/lib/consent";
+import { type Consent, NO_CONSENT, OPEN_SETTINGS, readConsent, saveConsent, SETTINGS_HASH, useConsent } from "@/lib/consent";
 
 const CHOICES: { key: keyof Consent; title: string; text: string }[] = [
+  {
+    key: "stats",
+    title: "Statistikk (Google Analytics)",
+    text: "Viser oss hvor mange som besøker sidene og hva de leser, uten navn. Google setter informasjonskapsler.",
+  },
   {
     key: "chat",
     title: "Chat (Tawk.to)",
@@ -23,13 +28,13 @@ export function CookieBanner() {
   const consent = useConsent();
   const [open, setOpen] = useState(false);
   const [custom, setCustom] = useState(false);
-  const [draft, setDraft] = useState<Consent>({ chat: false, map: false });
+  const [draft, setDraft] = useState<Consent>(NO_CONSENT);
   const titleId = useId();
 
   // Reopen from the footer button or any link to #cookie-innstillinger
   useEffect(() => {
     const show = () => {
-      setDraft(readConsent() ?? { chat: false, map: false });
+      setDraft(readConsent() ?? NO_CONSENT);
       setCustom(true);
       setOpen(true);
     };
@@ -68,8 +73,8 @@ export function CookieBanner() {
         Vi bruker informasjonskapsler
       </h2>
       <p className="mt-2 text-sm leading-relaxed text-nordic-muted">
-        Nettstedet har ingen analyse eller annonsesporing. Chatten og kartet kommer fra andre og setter
-        informasjonskapsler, så vi spør deg først. Les mer om{" "}
+        Vi vil gjerne se hvordan nettstedet brukes, og chatten og kartet kommer fra andre. Alt dette setter
+        informasjonskapsler, så vi spør deg først. Vi bruker ikke annonsesporing. Les mer om{" "}
         <SmartLink href="/informasjonskapsler/" className="font-medium text-nordic-teal underline underline-offset-4">
           informasjonskapsler
         </SmartLink>
@@ -121,10 +126,10 @@ export function CookieBanner() {
           </button>
         )}
         {/* Refuse and accept look the same: refusing must be as easy as accepting */}
-        <button type="button" onClick={() => choose({ chat: false, map: false })} className="btn btn-dark">
+        <button type="button" onClick={() => choose(NO_CONSENT)} className="btn btn-dark">
           Bare nødvendige
         </button>
-        <button type="button" onClick={() => choose({ chat: true, map: true })} className="btn btn-dark">
+        <button type="button" onClick={() => choose({ stats: true, chat: true, map: true })} className="btn btn-dark">
           Godta alle
         </button>
       </div>
